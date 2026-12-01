@@ -55,6 +55,7 @@ Sub-problems I framed (record, evolving through the logs):
 **Phase 3: audit the behavior layer (2026-11-18, `evals/drafts/`).** Mapped what exists against what a complete eval needs (spec, metrics, taxonomy, dataset, rubric, trace, invariants); found contradictions between docs and code (for example the trust machine allows COMMITMENT without a buying signal while `soul.md` forbids it); wrote success metrics, 24 candidate invariants, a failure taxonomy limited to my own reported failures, a trace schema and a layer map.
 **Phase 4: first eval run, config A (2026-11-19, `evals/REPORT_A.md`).** Mapped scenario placeholders to the real code, built an adapter, a runner (free-text and structured modes, which separate extraction misses from logic bugs), a static audit of the template bank and a classified report. **Measured:** 146 failed checks: 117 missing feature, 18 extraction miss, 7 repetition, 4 bad expectation; 0 invariant violations in 82 checks per mode and 0 hits in 59 templates; "Let me talk to someone" was never recognized in 6 of 6 runs. The result was not "tests failing": it was a map of what to build.
 **Phase 5: decisions and plans (2026-11-22 to 23).** Rethought handoff (alert, relay, qualified), knowledge-first rule, missing-feature backlog ranked by evidence, persona-driven demo plan, job-requirements consolidation (`evals/PLAN_*`, `JD_*`).
+**Impact analysis before iteration 1 (2026-12-01, `evals/IMPACT_ANALYSIS.md`).** Before changing any source I attributed each of the 146 failed checks to its primary blocker and simulated the three planned rule fixes with runtime patches (no source change). **Measured/simulated:** rule fixes reach 15 of 146 (10%); missing features account for 103 (71%), open decisions 24 (16%). One simulated fix exposed a coincidental pass (a keyword that happened to match), and the held-out guard turned out to be blind to the planned fixes, so iteration 1 needs new held-out items. Decision made: treat iteration 1 as a safety and honest-measurement step, not a pass-rate step.
 **Next (planned, `evals/ITERATIONS.md`):** iterations 1–4 close rule and feature gaps with a re-run each; iteration 5 runs an LLM-as-judge on config A replies, calibrated against my human labels; iterations 6–7 prototype LLM extraction and phrasing behind a validator, compared with the config A baseline.
 
 ### Eval method (what I would explain in an interview)
@@ -80,6 +81,7 @@ Sub-problems I framed (record, evolving through the logs):
 | Architecture map (board 1) | Design canvas | Layers, gaps, relationships | Done (update at milestones) |
 | Three handoffs (board 2) | Design canvas | The framework | Done |
 | Evidence (board 3), Order of work (board 4), Demo plan (board 5) | Design canvas | First-run result classes, sequence, demo scenarios | Done; board 5 superseded by personas plan |
+| Impact analysis (board 8; `evals/IMPACT_ANALYSIS.md`) | Design canvas + eval folder | How missing features drive failures; what rule fixes can and cannot reach | New, 2026-12-01 |
 | Design story timeline (board 6) | Design canvas | How the design evolved, decision by decision | New, 2026-11-23 |
 | Case-study storyboard by target role (board 7) | Design canvas | Which sections and exhibits lead for each target role | New, 2026-11-23 |
 | Failure list and taxonomy | `northstar/FAILURE_LIST.md`, `evals/drafts/FAILURE_TAXONOMY.md` | Findings from my testing | Living |
@@ -114,3 +116,4 @@ Emphasis by role: Genesys-type leads with the handoff framework, recovery and tr
 | Date | Milestone | What changed in this document |
 |---|---|---|
 | 2026-11-23 | First draft consolidated from the full session record | Created; artifact index and timeline boards added |
+| 2026-12-01 | Impact analysis before iteration 1 | Added the impact paragraph to section 6 and the artifact row; canvas board 8 added |

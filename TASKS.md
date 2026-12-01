@@ -2,6 +2,7 @@
 
 ## Active
 - [ ] **Confirm personas A–F and give wording for A and F** (`evals/PLAN_V3_PERSONAS.md` P1)
+- [ ] **Read `evals/IMPACT_ANALYSIS.md`, then decide iteration 1 scope** (new held-out items; whether negotiation/commitment/contract rules are in; which decisions in section 0 to resolve first)
 - [ ] **Go-ahead for iteration 1 rule fixes** in `intent-agent-v2/` (P2): human-request phrases, keyword false alarms, follow-up variants
 - [ ] Answer relay and knowledge-miss questions Q-H1, Q-K1 (`evals/PLAN_BEHAVIOR_LAYER.md`) before iterations 3–4
 - [ ] Send more job postings; refine `evals/JD_REQUIREMENTS_CONSOLIDATED.md`
@@ -11,6 +12,7 @@
 - [x] 2026-11-18 Failure list from owner testing; eval audit drafts (`evals/drafts/`)
 - [x] 2026-11-19 Config A eval run: 146 failed checks classified (`evals/REPORT_A.md`)
 - [x] 2026-11-22 Handoff model, knowledge-first rule, demo and persona plans
+- [x] 2026-12-01 Impact analysis: rule fixes reach 15 of 146 failed checks (simulated)
 - [x] 2026-11-23 Consolidated requirements from three postings; case study drafted
 - [ ] Iteration 1: rule fixes, re-run, log
 - [ ] Iteration 2: handoff_type and terminal outcome in trace
