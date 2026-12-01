@@ -10,6 +10,7 @@
 - [ ] Review the first draft of `evals/portfolio/CASE_STUDY.md` and fill the [your input] placeholders
 
 ## Milestones (update the case study at each)
+- [x] 2026-12-01 Widget replay re-run on `main`: identical to 2026-11-17 apart from brand name (`evals/widget/replay-main-2026-12-01.md`)
 - [x] 2026-12-01 Widget work ported onto `main`'s `leadwise/` folder (branch `claude/widget-conversation-quality`, 43/43 tests); case study, tasks and `evals/` stay off `main` by owner decision
 - [x] 2026-11-18 Failure list from owner testing; eval audit drafts (`evals/drafts/`)
 - [x] 2026-11-19 Config A eval run: 146 failed checks classified (`evals/REPORT_A.md`)
