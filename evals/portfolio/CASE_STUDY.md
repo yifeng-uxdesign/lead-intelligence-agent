@@ -66,6 +66,7 @@ Sub-problems I framed (record, evolving through the logs):
 - **Guards against fooling myself:** held-out paraphrase set kept separate and never tuned on; v0 results always shown next to any new case set.
 
 ## 7. Outcomes so far
+- **Measured, widget on `main` (2026-12-01, `evals/widget/replay-main-2026-12-01.md`):** replay of the merged widget gives replies identical to the step 2 replay (2026-11-17); only the brand name changed. The step 2 "still failing" list stands (S6 turns 3–5, S10, S11 early hold, S2 turn 5 repeat, S4 repeated privacy reply). Not re-scored against the rubric.
 - **Measured:** the numbers above (section 6, phase 4). A baseline to improve against, with iteration rows in `evals/ITERATIONS.md` (iteration 0 recorded).
 - **Not yet claimed:** any improvement over baseline (iterations 1+ are planned), any user study result, any LLM result. **[your input: add anything you can honestly evidence, such as the observed change in the widget after the pacing fix]**
 
@@ -117,3 +118,7 @@ Emphasis by role: Genesys-type leads with the handoff framework, recovery and tr
 |---|---|---|
 | 2026-11-23 | First draft consolidated from the full session record | Created; artifact index and timeline boards added |
 | 2026-12-01 | Impact analysis before iteration 1 | Added the impact paragraph to section 6 and the artifact row; canvas board 8 added |
+| 2026-12-01 | Widget work ported to `main` as its own branch | Decision (owner): `main` shows the product, not the case-study process, so this document, `TASKS.md` and `evals/` stay on this branch (`claude/bold-heisenberg-lvt224`) and are not merged to `main`. The widget changes (Phase 1) were ported onto `main`'s renamed `leadwise/` folder as `claude/widget-conversation-quality`: 43 of 43 widget tests pass, replay runs, both pages load with no console errors (from the run, this session). Paths in this document still say `northstar/` (this branch's old folder name); on `main` the same files are under `leadwise/`. |
+| 2026-12-01 | Widget replay re-run on `main` after PR #13 | Added `evals/widget/replay-main-2026-12-01.md` and the outcome line in section 7. Result: replies identical to the 2026-11-17 replay (brand name only). Correction: an earlier statement that the step 2 replay predated the merged copy was wrong. Also recorded that the widget is scripted JS with no network calls (checked in `northstar/*.js`), so the 146 failed checks of config A measure the backend, not widget replies. |
+| 2026-12-01 | Decision (owner): use the widget conversation design to show the agent's behavior design | Evals should monitor that the agent acts as the behavior rules say, not only reply quality. Found that `intent-agent-v2/conformance/` already scores widget and backend against one behavior taxonomy; ran it (`evals/widget/conformance-2026-12-01.md`): widget route accuracy 0.745, false escalation 0.137, missed intervention 0.111; backend 0.447, 0.038, 0.0. Corrects my earlier statement that the widget and backend evals are unrelated. Next step proposed in `TASKS.md`. |
+
