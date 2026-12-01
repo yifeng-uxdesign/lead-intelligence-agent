@@ -114,3 +114,4 @@ Emphasis by role: Genesys-type leads with the handoff framework, recovery and tr
 | Date | Milestone | What changed in this document |
 |---|---|---|
 | 2026-11-23 | First draft consolidated from the full session record | Created; artifact index and timeline boards added |
+| 2026-12-01 | Widget work ported to `main` as its own branch | Decision (owner): `main` shows the product, not the case-study process, so this document, `TASKS.md` and `evals/` stay on this branch (`claude/bold-heisenberg-lvt224`) and are not merged to `main`. The widget changes (Phase 1) were ported onto `main`'s renamed `leadwise/` folder as `claude/widget-conversation-quality`: 43 of 43 widget tests pass, replay runs, both pages load with no console errors (from the run, this session). Paths in this document still say `northstar/` (this branch's old folder name); on `main` the same files are under `leadwise/`. |

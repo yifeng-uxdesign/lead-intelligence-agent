@@ -1,6 +1,8 @@
 # Tasks
 
 ## Active
+- [ ] **Merge the widget PR into `main`** (owner go-ahead; `main` deploys to GitHub Pages) and re-create the Vercel project from `main`
+- [ ] Decide the long-term home of this branch (case-study branch that never merges), and whether `northstar/` paths in the docs should be renamed to `leadwise/`
 - [ ] **Confirm personas A–F and give wording for A and F** (`evals/PLAN_V3_PERSONAS.md` P1)
 - [ ] **Go-ahead for iteration 1 rule fixes** in `intent-agent-v2/` (P2): human-request phrases, keyword false alarms, follow-up variants
 - [ ] Answer relay and knowledge-miss questions Q-H1, Q-K1 (`evals/PLAN_BEHAVIOR_LAYER.md`) before iterations 3–4
@@ -8,6 +10,7 @@
 - [ ] Review the first draft of `evals/portfolio/CASE_STUDY.md` and fill the [your input] placeholders
 
 ## Milestones (update the case study at each)
+- [x] 2026-12-01 Widget work ported onto `main`'s `leadwise/` folder (branch `claude/widget-conversation-quality`, 43/43 tests); case study, tasks and `evals/` stay off `main` by owner decision
 - [x] 2026-11-18 Failure list from owner testing; eval audit drafts (`evals/drafts/`)
 - [x] 2026-11-19 Config A eval run: 146 failed checks classified (`evals/REPORT_A.md`)
 - [x] 2026-11-22 Handoff model, knowledge-first rule, demo and persona plans
