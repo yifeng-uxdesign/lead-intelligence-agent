@@ -1,6 +1,7 @@
 # Tasks
 
 ## Active
+- [ ] **Choose how the widget shows behavior design** (owner direction 2026-12-01): A) behavior-rule scorecard from existing replay + conformance, no source change; B) add a per-turn decision trace to the widget (change in `leadwise/`, needs go-ahead); C) wire widget to the backend (larger, later)
 - [ ] **Merge the widget PR into `main`** (owner go-ahead; `main` deploys to GitHub Pages) and re-create the Vercel project from `main`
 - [ ] Decide the long-term home of this branch (case-study branch that never merges), and whether `northstar/` paths in the docs should be renamed to `leadwise/`
 - [ ] **Confirm personas A–F and give wording for A and F** (`evals/PLAN_V3_PERSONAS.md` P1)
