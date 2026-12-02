@@ -136,3 +136,43 @@ def test_human_request_always_triggers_regardless_of_sentiment(manager, ctx, sen
         {"human_request": True, "sentiment": sentiment, "sentiment_target": sentiment_target}, ctx
     )
     assert (triggered, kind) == (True, "human_request")
+
+
+# --- Iteration 1 (F-a, F-b): human-request phrases and keyword false alarms -----
+
+@pytest.mark.parametrize("text", [
+    "Let me talk to someone.", "I still want to talk to someone.", "Can someone call me back today?",
+    "Please put me through to a person.", "Is there a salesperson I can talk to?",
+    "Could I get a person on the line?", "I need to talk to somebody about this.",
+])
+def test_f_a_human_request_phrases(text):
+    from src.signals.extractor import detect_human_request
+    assert detect_human_request(text)
+
+
+@pytest.mark.parametrize("text", [
+    "I talked to someone in finance and they were fine with it.",
+    "I need to talk to someone in my own team before I can answer that.",
+    "I need to talk to someone on my side first.",
+    "Let me talk to my team and come back.",
+])
+def test_f_a_prospect_side_talk_is_not_a_human_request(text):
+    from src.signals.extractor import detect_human_request
+    assert not detect_human_request(text)
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("We have budget approved.", False),
+    ("Is the scoring model approved for regulated industries?", False),
+    ("I'd need approval from my CFO.", True),
+    ("Procurement has to approve it.", True),
+    ("Our security team approved a similar tool last year.", False),
+])
+def test_f_b_stakeholder_cue_needs_pending_approval(text, expected):
+    from src.signals.extractor import detect_stakeholder_signal
+    assert detect_stakeholder_signal(text) is expected
+
+
+def test_f_b_budget_alone_is_not_pricing_interest():
+    from src.application.signal_adapters import _PRICING_LEXEMES
+    assert "budget" not in _PRICING_LEXEMES

@@ -216,6 +216,31 @@ _HUMAN_REQUEST_PATTERNS = (
         r"\b(?:talk|speak|chat)\s+(?:to|with)\s+(?:someone|somebody)\s+"
         r"(?:on|from|at|in)\s+(?:your|the)\s+(?:sales\s+)?(?:team|company|staff)\b"
     ),
+    # Iteration 1 (F-a): first-person asks for a person without naming "agent"/"rep".
+    # "someone" is a request only when it is not about the prospect's own side
+    # ("someone in finance", "someone on my team"), which stays discovery material.
+    re.compile(
+        r"\b(?:let me|i want to|i would like to|i'd like to|i need to|i'd prefer to|i would prefer to|"
+        r"can i|could i|may i|i still want to|i just want to)\s+(?:still\s+|just\s+)?"
+        r"(?:talk|speak|chat)\s+(?:to|with)\s+(?:someone|somebody)\b"
+        r"(?!\s+(?:in|at|on|within|else|internally|from\s+(?:my|our|finance|legal|it|the\s+(?:team|finance|legal))))"
+        r"(?!\s+(?:in\s+)?(?:my|our)\b)"
+    ),
+    re.compile(
+        r"\b(?:can|could|will|would)\s+(?:someone|somebody)\s+(?:from\s+(?:your|the)\s+\w+\s+)?"
+        r"(?:call|phone|ring)\s+me\b"
+    ),
+    re.compile(
+        r"\b(?:put|get|patch)\s+me\s+(?:through\s+)?(?:to|with)\s+(?:an?\s+|your\s+|the\s+)?"
+        r"(?:real\s+|live\s+|human\s+)?(?:agent|human|person|rep|representative|salesperson|someone)\b"
+    ),
+    re.compile(
+        r"\b(?:is there|do you have)\s+(?:an?\s+)?(?:salesperson|sales\s?rep|sales\s+person|person|human|rep)"
+        r"\s+(?:i can|that i can|who can)\s+(?:talk|speak|chat)\b"
+    ),
+    re.compile(
+        r"\b(?:get|have)\s+(?:an?\s+)?(?:real\s+|live\s+|human\s+)?(?:person|human|rep|salesperson)\s+on\s+the\s+(?:line|phone)\b"
+    ),
     re.compile(r"\b(?:live|human)\s+agent\b"),
     re.compile(r"\bget\s+me\s+(?:an?\s+)?(?:real\s+|live\s+|human\s+)?(?:agent|human|person|rep|representative)\b"),
     re.compile(
@@ -323,6 +348,10 @@ def detect_competitor_mention(text: str) -> bool:
                 "competition",
                 "alternative to",
                 "instead of",
+                # Iteration 1 (F-b), DEFERRED: dropping "we use"/"hubspot" removes a false
+                # alarm (GD-S2 t2) but exposes conformance P2-eager-buyer t2, which only
+                # passed not_fallback because HubSpot fired the competitor template. Held
+                # back until a reply selector exists (iterations 3-4); see ITERATIONS.md.
                 "we use",
                 "salesforce",
                 "hubspot",
@@ -353,25 +382,36 @@ def detect_buying_signal(text: str) -> bool:
     )
 
 
+_STAKEHOLDER_PHRASES: FrozenSet[str] = frozenset(
+    {
+        "my boss",
+        "my manager",
+        "legal",
+        "procurement",
+        "committee",
+        "board",
+        "cfo",
+        "need sign-off",
+        "sign off",
+    }
+)
+
+# Iteration 1 (F-b): bare "approval"/"approve" fired on "we have budget approved"
+# and "approved for regulated industries". It is a stakeholder cue only when
+# someone else's approval is needed or pending.
+_STAKEHOLDER_APPROVAL_PATTERNS = (
+    re.compile(r"\b(?:need|needs|needed|require|requires|required|requiring)\b.{0,25}\bapproval\b"),
+    re.compile(r"\bapproval\s+(?:from|by|of)\b"),
+    re.compile(r"\b(?:has|have|need|needs)\s+to\s+(?:be\s+)?approve[ds]?\b"),
+    re.compile(r"\b(?:get|getting)\s+(?:it|this|that|the\s+\w+)\s+approved\b"),
+    re.compile(r"\b(?:waiting|wait)\s+(?:on|for)\b.{0,25}\bapproval\b"),
+)
+
+
 def detect_stakeholder_signal(text: str) -> bool:
     t = _normalize(text)
-    return _contains_any(
-        t,
-        frozenset(
-            {
-                "my boss",
-                "my manager",
-                "approval",
-                "approve",
-                "legal",
-                "procurement",
-                "committee",
-                "board",
-                "cfo",
-                "need sign-off",
-                "sign off",
-            }
-        ),
+    return _contains_any(t, _STAKEHOLDER_PHRASES) or any(
+        p.search(t) for p in _STAKEHOLDER_APPROVAL_PATTERNS
     )
 
 

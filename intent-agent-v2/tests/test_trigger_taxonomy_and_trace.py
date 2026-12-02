@@ -219,3 +219,14 @@ def test_every_holding_response_passes_the_claims_scorer():
     from conformance.scoring import unsupported_claims
     for text in APPROVED_HOLDING_RESPONSES:
         assert unsupported_claims(text) == [], text
+
+
+# --- Iteration 1 (F-c): follow-up holding copy varies, stays approved -----------
+
+def test_follow_up_holding_copy_rotates_and_is_approved(deps):
+    from src.customer_layer.holding_responses import APPROVED_HOLDING_RESPONSES
+    turn(deps, "Can I talk to a real person?")
+    replies = [turn(deps, m).customer_message for m in ("ok", "thanks", "also one more thing", "hello?")]
+    assert all(r in APPROVED_HOLDING_RESPONSES for r in replies)
+    assert all(a != b for a, b in zip(replies, replies[1:]))
+    assert len(set(replies[:3])) == 3 and replies[3] == replies[0]

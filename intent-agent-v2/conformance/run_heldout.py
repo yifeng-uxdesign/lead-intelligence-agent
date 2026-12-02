@@ -1,6 +1,6 @@
 """Report-only: score the backend on conformance/heldout.json (never gates CI).
 
-usage: python3 conformance/run_heldout.py
+usage: python3 conformance/run_heldout.py [path/to/heldout.json]
 """
 from __future__ import annotations
 
@@ -18,8 +18,8 @@ from conformance.scoring import load_cases, score_run  # noqa: E402
 HERE = Path(__file__).parent
 
 
-def main() -> dict:
-    doc = load_cases(HERE / "heldout.json")
+def main(path: str | None = None) -> dict:
+    doc = load_cases(Path(path) if path else HERE / "heldout.json")
     obs = {c["id"]: run_backend.observe_case(c) for c in doc["cases"]}
     run = score_run(doc, obs, ("understanding",))
     by_group = Counter()
@@ -38,4 +38,4 @@ def main() -> dict:
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

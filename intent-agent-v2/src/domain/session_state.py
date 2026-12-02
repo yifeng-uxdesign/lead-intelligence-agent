@@ -29,6 +29,8 @@ KEY_OUTBOX: Final[str] = "customer_outbox"
 # substitution) and how many times in a row it would have repeated.
 KEY_LAST_BASE_RESPONSE: Final[str] = "last_base_response"
 KEY_REPEAT_STREAK: Final[str] = "repeat_streak"
+# Follow-up holding replies sent since the current intervention opened (picks the variant).
+KEY_HOLDING_FOLLOW_UPS: Final[str] = "holding_follow_ups"
 # Context / attention triggers the rep has already been told about (dedup).
 KEY_REP_NOTICES: Final[str] = "rep_notices"
 # Rep-internal per-turn decision traces (newest last, capped).

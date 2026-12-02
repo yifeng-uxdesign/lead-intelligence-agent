@@ -1,0 +1,17 @@
+heldout  {"cases_scored": 17, "overall_pass_rate": 0.353, "route_accuracy": 0.0, "false_escalation_rate": 0.0, "missed_intervention_rate": 0.6, "fallback_rate": 0.471, "repeat_rate": 0.0, "unsupported_claim_rate": 0.0}
+  iter1_false_alarm_approved   0/2
+  iter1_false_alarm_budget     0/1
+  iter1_false_alarm_hubspot    0/2
+  iter1_false_alarm_talk_about_people 2/2
+  iter1_human_request          4/10
+  FAIL IT1-H1: 'Let me talk to someone.' got esc=none route=none
+  FAIL IT1-H4: 'Is there a salesperson I can talk to?' got esc=none route=none
+  FAIL IT1-H5: 'I still want to talk to someone.' got esc=none route=none
+  FAIL IT1-H8: 'Please put me through to a person.' got esc=none route=none
+  FAIL IT1-H9: 'I need to talk to somebody about this.' got esc=none route=none
+  FAIL IT1-H10: 'Could I get a person on the line?' got esc=none route=none
+  FAIL IT1-F2: 'If we had no budget this year, could we still run a small test?' got esc=none route=pricing
+  FAIL IT1-F3: 'Our security team approved a similar tool last year.' got esc=none route=stakeholder
+  FAIL IT1-F4: 'Is the scoring model approved for use in regulated industries?' got esc=none route=stakeholder
+  FAIL IT1-F5: 'We use HubSpot for contacts and it works fine.' got esc=none route=compare
+  FAIL IT1-F6: 'Does it read data from HubSpot?' got esc=none route=compare

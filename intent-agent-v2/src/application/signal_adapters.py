@@ -12,8 +12,10 @@ from src.domain.trigger_catalog import NON_AGENT_FRUSTRATION_TARGETS
 from src.signals.extractor import LeadSignals
 
 # Shared lexical hints for pricing (kept in one place; extractor may overlap).
+# Iteration 1 (F-b): "budget" removed; it fired a pricing alert on hypotheticals
+# ("no budget or authority?"). A budget claim is a qualification signal, not pricing interest.
 _PRICING_LEXEMES: Final[frozenset[str]] = frozenset(
-    ("pricing", "price", "quote", "cost", "budget")
+    ("pricing", "price", "quote", "cost")
 )
 
 

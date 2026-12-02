@@ -47,6 +47,7 @@ from src.domain.decision_trace import (
 from src.domain.session_state import (
     KEY_COLLABORATION_MODE,
     KEY_LAST_BASE_RESPONSE,
+    KEY_HOLDING_FOLLOW_UPS,
     KEY_REPEAT_STREAK,
     append_decision_trace,
     discard_relay_drafts,
@@ -531,12 +532,17 @@ def run_turn(
         # soul.md value 4: this moment belongs to a human. Approved static copy
         # only — never unrestricted generation, never silence.
         holding_trigger = intervention_trigger or earlier_human_trigger or trigger_type
+        follow_up_index = 0 if newly_opened else int(ctx.metadata.get(KEY_HOLDING_FOLLOW_UPS, 0))
         customer_message = holding_response(
             holding_trigger,
             follow_up=not newly_opened,
             identity_question=lead_signals.identity_question,
+            follow_up_index=follow_up_index,
         )
-        response_source = "holding:" + holding_copy_id(holding_trigger, follow_up=not newly_opened)
+        response_source = "holding:" + holding_copy_id(
+            holding_trigger, follow_up=not newly_opened, follow_up_index=follow_up_index
+        )
+        ctx.metadata[KEY_HOLDING_FOLLOW_UPS] = 0 if newly_opened else follow_up_index + 1
     else:
         base_text = run_customer_response_path(
             customer_engine,
