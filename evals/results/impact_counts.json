@@ -1,0 +1,41 @@
+{
+ "counts": {
+  "FIX": {
+   "free_text": 4,
+   "perturbation": 11
+  },
+  "RULES+": {
+   "free_text": 4
+  },
+  "M4": {
+   "free_text": 27,
+   "structured": 11
+  },
+  "M2": {
+   "free_text": 26,
+   "structured": 7
+  },
+  "M3": {
+   "free_text": 7,
+   "structured": 6,
+   "perturbation": 2
+  },
+  "M5": {
+   "free_text": 4,
+   "structured": 3
+  },
+  "M1M6": {},
+  "DEC": {
+   "free_text": 11,
+   "structured": 13
+  },
+  "M8": {
+   "perturbation": 6
+  },
+  "CONTENT": {
+   "perturbation": 4
+  }
+ },
+ "total": 146,
+ "reach": 15
+}

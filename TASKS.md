@@ -1,18 +1,25 @@
 # Tasks
 
 ## Active
+- [ ] **Choose how the widget shows behavior design** (owner direction 2026-12-01): A) behavior-rule scorecard from existing replay + conformance, no source change; B) add a per-turn decision trace to the widget (change in `leadwise/`, needs go-ahead); C) wire widget to the backend (larger, later)
+- [ ] **Merge the widget PR into `main`** (owner go-ahead; `main` deploys to GitHub Pages) and re-create the Vercel project from `main`
+- [ ] Decide the long-term home of this branch (case-study branch that never merges), and whether `northstar/` paths in the docs should be renamed to `leadwise/`
 - [ ] **Review `evals/drafts/llm_seam/LLM_CONTRACT.md` open questions 1–6**, then give go-ahead (or not) to move the validator and gate into `intent-agent-v2/`
 - [ ] Add your own held-out phrasings to `evals/drafts/llm_seam/seam_heldout.json` (current set is not blind)
 - [ ] **Confirm personas A–F and give wording for A and F** (`evals/PLAN_V3_PERSONAS.md` P1)
+- [ ] **Read `evals/IMPACT_ANALYSIS.md`, then decide iteration 1 scope** (new held-out items; whether negotiation/commitment/contract rules are in; which decisions in section 0 to resolve first)
 - [ ] **Go-ahead for iteration 1 rule fixes** in `intent-agent-v2/` (P2): human-request phrases, keyword false alarms, follow-up variants
 - [ ] Answer relay and knowledge-miss questions Q-H1, Q-K1 (`evals/PLAN_BEHAVIOR_LAYER.md`) before iterations 3–4
 - [ ] Send more job postings; refine `evals/JD_REQUIREMENTS_CONSOLIDATED.md`
 - [ ] Review the first draft of `evals/portfolio/CASE_STUDY.md` and fill the [your input] placeholders
 
 ## Milestones (update the case study at each)
+- [x] 2026-12-01 Widget replay re-run on `main`: identical to 2026-11-17 apart from brand name (`evals/widget/replay-main-2026-12-01.md`)
+- [x] 2026-12-01 Widget work ported onto `main`'s `leadwise/` folder (branch `claude/widget-conversation-quality`, 43/43 tests); case study, tasks and `evals/` stay off `main` by owner decision
 - [x] 2026-11-18 Failure list from owner testing; eval audit drafts (`evals/drafts/`)
 - [x] 2026-11-19 Config A eval run: 146 failed checks classified (`evals/REPORT_A.md`)
 - [x] 2026-11-22 Handoff model, knowledge-first rule, demo and persona plans
+- [x] 2026-12-01 Impact analysis: rule fixes reach 15 of 146 failed checks (simulated)
 - [x] 2026-12-02 Code↔LLM contract, response validator, interpretation gate and seam tests drafted, no LLM (`evals/drafts/llm_seam/`)
 - [x] 2026-11-23 Consolidated requirements from three postings; case study drafted
 - [ ] Iteration 1: rule fixes, re-run, log

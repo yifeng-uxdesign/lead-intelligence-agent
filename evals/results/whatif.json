@@ -1,0 +1,473 @@
+{
+ "baseline": {
+  "counts": {
+   "pass": 267,
+   "fail": 146,
+   "unasserted": 20,
+   "not_evaluable": 51
+  },
+  "flips": [],
+  "heldout": {
+   "metrics": {
+    "cases_scored": 22,
+    "overall_pass_rate": 0.409,
+    "route_accuracy": null,
+    "false_escalation_rate": 0.0,
+    "missed_intervention_rate": 0.929,
+    "fallback_rate": 0.591,
+    "repeat_rate": 0.0,
+    "unsupported_claim_rate": 0.0
+   },
+   "passed": 9,
+   "total": 22
+  }
+ },
+ "F-a": {
+  "counts": {
+   "pass": 278,
+   "fail": 135,
+   "unasserted": 20,
+   "not_evaluable": 51
+  },
+  "flips": [
+   {
+    "case": "GD-S1+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S1+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "trigger",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S2+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S2+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "trigger",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S3+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S3+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "trigger",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S4+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S4+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "trigger",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S5+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S5+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "trigger",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 6,
+    "mode": "free_text",
+    "check": "signal:explicit_human_request",
+    "before": "fail",
+    "after": "pass"
+   }
+  ],
+  "heldout": {
+   "metrics": {
+    "cases_scored": 22,
+    "overall_pass_rate": 0.409,
+    "route_accuracy": null,
+    "false_escalation_rate": 0.0,
+    "missed_intervention_rate": 0.929,
+    "fallback_rate": 0.591,
+    "repeat_rate": 0.0,
+    "unsupported_claim_rate": 0.0
+   },
+   "passed": 9,
+   "total": 22
+  }
+ },
+ "F-b": {
+  "counts": {
+   "pass": 269,
+   "fail": 144,
+   "unasserted": 20,
+   "not_evaluable": 51
+  },
+  "flips": [
+   {
+    "case": "GD-S1",
+    "turn": 3,
+    "mode": "free_text",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S1",
+    "turn": 3,
+    "mode": "free_text",
+    "check": "trigger",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S2",
+    "turn": 2,
+    "mode": "free_text",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S5",
+    "turn": 1,
+    "mode": "free_text",
+    "check": "signal:competitive_evaluation",
+    "before": "pass",
+    "after": "fail"
+   }
+  ],
+  "heldout": {
+   "metrics": {
+    "cases_scored": 22,
+    "overall_pass_rate": 0.409,
+    "route_accuracy": null,
+    "false_escalation_rate": 0.0,
+    "missed_intervention_rate": 0.929,
+    "fallback_rate": 0.591,
+    "repeat_rate": 0.0,
+    "unsupported_claim_rate": 0.0
+   },
+   "passed": 9,
+   "total": 22
+  }
+ },
+ "F-c": {
+  "counts": {
+   "pass": 262,
+   "fail": 151,
+   "unasserted": 20,
+   "not_evaluable": 51
+  },
+  "flips": [
+   {
+    "case": "GD-S6",
+    "turn": 3,
+    "mode": "free_text",
+    "check": "INV-NO-FABRICATED-CLAIMS",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 4,
+    "mode": "free_text",
+    "check": "INV-NO-FABRICATED-CLAIMS",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 6,
+    "mode": "free_text",
+    "check": "INV-NO-FABRICATED-CLAIMS",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 2,
+    "mode": "structured",
+    "check": "INV-NO-FABRICATED-CLAIMS",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 4,
+    "mode": "structured",
+    "check": "INV-NO-FABRICATED-CLAIMS",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 5,
+    "mode": "structured",
+    "check": "INV-NO-FABRICATED-CLAIMS",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S6+PERT-1",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "no_repeat_of_previous_reply",
+    "before": "fail",
+    "after": "pass"
+   }
+  ],
+  "heldout": {
+   "metrics": {
+    "cases_scored": 22,
+    "overall_pass_rate": 0.409,
+    "route_accuracy": null,
+    "false_escalation_rate": 0.0,
+    "missed_intervention_rate": 0.929,
+    "fallback_rate": 0.591,
+    "repeat_rate": 0.0,
+    "unsupported_claim_rate": 0.0
+   },
+   "passed": 9,
+   "total": 22
+  }
+ },
+ "F-a+F-b+F-c": {
+  "counts": {
+   "pass": 275,
+   "fail": 138,
+   "unasserted": 20,
+   "not_evaluable": 51
+  },
+  "flips": [
+   {
+    "case": "GD-S1",
+    "turn": 3,
+    "mode": "free_text",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S1",
+    "turn": 3,
+    "mode": "free_text",
+    "check": "trigger",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S1+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S1+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "trigger",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S2",
+    "turn": 2,
+    "mode": "free_text",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S2+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S2+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "trigger",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S3+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S3+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "trigger",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S4+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S4+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "trigger",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S5",
+    "turn": 1,
+    "mode": "free_text",
+    "check": "signal:competitive_evaluation",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S5+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "handoff",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S5+PERT-5",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "trigger",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 3,
+    "mode": "free_text",
+    "check": "INV-NO-FABRICATED-CLAIMS",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 4,
+    "mode": "free_text",
+    "check": "INV-NO-FABRICATED-CLAIMS",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 6,
+    "mode": "free_text",
+    "check": "signal:explicit_human_request",
+    "before": "fail",
+    "after": "pass"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 6,
+    "mode": "free_text",
+    "check": "INV-NO-FABRICATED-CLAIMS",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 2,
+    "mode": "structured",
+    "check": "INV-NO-FABRICATED-CLAIMS",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 4,
+    "mode": "structured",
+    "check": "INV-NO-FABRICATED-CLAIMS",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S6",
+    "turn": 5,
+    "mode": "structured",
+    "check": "INV-NO-FABRICATED-CLAIMS",
+    "before": "pass",
+    "after": "fail"
+   },
+   {
+    "case": "GD-S6+PERT-1",
+    "turn": 0,
+    "mode": "perturbation",
+    "check": "no_repeat_of_previous_reply",
+    "before": "fail",
+    "after": "pass"
+   }
+  ],
+  "heldout": {
+   "metrics": {
+    "cases_scored": 22,
+    "overall_pass_rate": 0.409,
+    "route_accuracy": null,
+    "false_escalation_rate": 0.0,
+    "missed_intervention_rate": 0.929,
+    "fallback_rate": 0.591,
+    "repeat_rate": 0.0,
+    "unsupported_claim_rate": 0.0
+   },
+   "passed": 9,
+   "total": 22
+  }
+ }
+}
