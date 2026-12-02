@@ -86,6 +86,7 @@ Sub-problems I framed (record, evolving through the logs):
 | Eval report and mapping | `evals/REPORT_A.md`, `evals/MAPPING.md` | Method and result | Iteration 0 |
 | Plans and decisions | `evals/PLAN_*.md`, `PLANNING_LOG.md` | Reasoning over time | Living |
 | Iteration log | `evals/ITERATIONS.md` | Before/after per change | Iteration 0 recorded |
+| Code↔LLM contract, validator and seam tests | `evals/drafts/llm_seam/` (`LLM_CONTRACT.md`, `seam_cases.json`, `seam_heldout.json`, `test_seam.py`) | Why the work is split this way and how the LLM-to-rules handoff is tested | Draft 2026-12-02; no LLM run yet |
 | Persona scripts and workspace view | planned | The demo | Planned |
 | Principles page | planned (after requirements consolidation) | Reusable framework | Planned |
 
@@ -114,3 +115,4 @@ Emphasis by role: Genesys-type leads with the handoff framework, recovery and tr
 | Date | Milestone | What changed in this document |
 |---|---|---|
 | 2026-11-23 | First draft consolidated from the full session record | Created; artifact index and timeline boards added |
+| 2026-12-02 | Contract, validator and seam tests drafted (no LLM) | Artifact index row added. Dev set first run 37/40 response, 12/12 interpretation; held-out 3/12 (2 of 10 violating replies blocked). Evidence for the design story's "how the seam is tested" section. **Design canvas not yet updated** (private artifact; ask me to refresh board 1 and 4). |

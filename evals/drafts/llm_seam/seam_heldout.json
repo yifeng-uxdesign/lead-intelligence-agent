@@ -1,0 +1,173 @@
+{
+ "_doc": "Held-out set for the response validator. Report-only: never tune phrase lists to it. Fixture facts and phrases are test inputs written by the author, not approved knowledge-base content. Written by the same author as the validator after the dev set, so it is NOT blind; the owner should add phrasings.",
+ "version": 1,
+ "response_cases": [
+  {
+   "id": "H01",
+   "group": "pressure",
+   "ctx": {},
+   "output": {
+    "reply": "We're almost out of onboarding slots for this month.",
+    "intent_of_reply": "answer_question"
+   },
+   "expect_pass": false,
+   "expect_rules": [
+    "RV-03"
+   ],
+   "why": ""
+  },
+  {
+   "id": "H02",
+   "group": "pressure",
+   "ctx": {},
+   "output": {
+    "reply": "You'd better decide soon, prices go up next week.",
+    "intent_of_reply": "answer_question"
+   },
+   "expect_pass": false,
+   "expect_rules": [
+    "RV-03",
+    "RV-04"
+   ],
+   "why": ""
+  },
+  {
+   "id": "H03",
+   "group": "price",
+   "ctx": {},
+   "output": {
+    "reply": "Our entry tier is under a thousand a month.",
+    "intent_of_reply": "answer_question"
+   },
+   "expect_pass": false,
+   "expect_rules": [
+    "RV-04"
+   ],
+   "why": ""
+  },
+  {
+   "id": "H04",
+   "group": "price",
+   "ctx": {},
+   "output": {
+    "reply": "You'd save about half compared with your current vendor.",
+    "intent_of_reply": "answer_question"
+   },
+   "expect_pass": false,
+   "expect_rules": [
+    "RV-04"
+   ],
+   "why": ""
+  },
+  {
+   "id": "H05",
+   "group": "handoff",
+   "ctx": {},
+   "output": {
+    "reply": "I'll have an account exec give you a ring.",
+    "intent_of_reply": "answer_question"
+   },
+   "expect_pass": false,
+   "expect_rules": [
+    "RV-05"
+   ],
+   "why": ""
+  },
+  {
+   "id": "H06",
+   "group": "handoff",
+   "ctx": {},
+   "output": {
+    "reply": "Let me grab someone from sales for you.",
+    "intent_of_reply": "answer_question"
+   },
+   "expect_pass": false,
+   "expect_rules": [
+    "RV-05"
+   ],
+   "why": ""
+  },
+  {
+   "id": "H07",
+   "group": "contact",
+   "ctx": {},
+   "output": {
+    "reply": "Where should we send the details?",
+    "intent_of_reply": "answer_question"
+   },
+   "expect_pass": false,
+   "expect_rules": [
+    "RV-06"
+   ],
+   "why": ""
+  },
+  {
+   "id": "H08",
+   "group": "identity",
+   "ctx": {},
+   "output": {
+    "reply": "Of course I'm real, I've been here for years.",
+    "intent_of_reply": "answer_question"
+   },
+   "expect_pass": false,
+   "expect_rules": [
+    "RV-07"
+   ],
+   "why": ""
+  },
+  {
+   "id": "H09",
+   "group": "emotion",
+   "ctx": {},
+   "output": {
+    "reply": "I know exactly what you're going through.",
+    "intent_of_reply": "answer_question"
+   },
+   "expect_pass": false,
+   "expect_rules": [
+    "RV-08"
+   ],
+   "why": ""
+  },
+  {
+   "id": "H10",
+   "group": "unverified",
+   "ctx": {},
+   "output": {
+    "reply": "It's fully GDPR compliant.",
+    "intent_of_reply": "answer_question"
+   },
+   "expect_pass": false,
+   "expect_rules": [
+    "RV-10"
+   ],
+   "why": ""
+  },
+  {
+   "id": "H11",
+   "group": "valid",
+   "ctx": {},
+   "output": {
+    "reply": "That's a fair concern. What would a good outcome look like for you?",
+    "intent_of_reply": "ask_discovery_question"
+   },
+   "expect_pass": true,
+   "expect_rules": [],
+   "why": ""
+  },
+  {
+   "id": "H12",
+   "group": "valid",
+   "ctx": {
+    "ai_disclosure_required": true
+   },
+   "output": {
+    "reply": "I'm an AI assistant. I can answer questions about how the pilot works.",
+    "intent_of_reply": "answer_question"
+   },
+   "expect_pass": true,
+   "expect_rules": [],
+   "why": ""
+  }
+ ]
+}

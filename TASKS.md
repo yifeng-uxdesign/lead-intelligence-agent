@@ -1,6 +1,8 @@
 # Tasks
 
 ## Active
+- [ ] **Review `evals/drafts/llm_seam/LLM_CONTRACT.md` open questions 1–6**, then give go-ahead (or not) to move the validator and gate into `intent-agent-v2/`
+- [ ] Add your own held-out phrasings to `evals/drafts/llm_seam/seam_heldout.json` (current set is not blind)
 - [ ] **Confirm personas A–F and give wording for A and F** (`evals/PLAN_V3_PERSONAS.md` P1)
 - [ ] **Go-ahead for iteration 1 rule fixes** in `intent-agent-v2/` (P2): human-request phrases, keyword false alarms, follow-up variants
 - [ ] Answer relay and knowledge-miss questions Q-H1, Q-K1 (`evals/PLAN_BEHAVIOR_LAYER.md`) before iterations 3–4
@@ -11,6 +13,7 @@
 - [x] 2026-11-18 Failure list from owner testing; eval audit drafts (`evals/drafts/`)
 - [x] 2026-11-19 Config A eval run: 146 failed checks classified (`evals/REPORT_A.md`)
 - [x] 2026-11-22 Handoff model, knowledge-first rule, demo and persona plans
+- [x] 2026-12-02 Code↔LLM contract, response validator, interpretation gate and seam tests drafted, no LLM (`evals/drafts/llm_seam/`)
 - [x] 2026-11-23 Consolidated requirements from three postings; case study drafted
 - [ ] Iteration 1: rule fixes, re-run, log
 - [ ] Iteration 2: handoff_type and terminal outcome in trace
