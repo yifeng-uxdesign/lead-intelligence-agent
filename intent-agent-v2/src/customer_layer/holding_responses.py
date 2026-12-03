@@ -67,6 +67,22 @@ _FOLLOW_UP: Final[str] = (
     "anything that should come from them."
 )
 
+# Iteration 1 (F-c): variants so a customer who writes several times while a handoff
+# is open does not get the identical sentence each turn. Same rules as above: no
+# promised time, no question, no claim beyond "a person will follow up".
+_FOLLOW_UP_2: Final[str] = (
+    "Thanks for adding that. It's with our team now, along with our conversation "
+    "so far, and a person will follow up with you. I'll leave it with them rather "
+    "than guess."
+)
+
+_FOLLOW_UP_3: Final[str] = (
+    "I've noted that for our team. A person will follow up with you, and they "
+    "can see what you've shared here."
+)
+
+_FOLLOW_UP_VARIANTS: Final[tuple[str, ...]] = (_FOLLOW_UP, _FOLLOW_UP_2, _FOLLOW_UP_3)
+
 _BY_TRIGGER: Final[dict[str, str]] = {
     HandoffTriggerType.HUMAN_REQUEST.value: _HUMAN_REQUEST,
     HandoffTriggerType.FRUSTRATION.value: _FRUSTRATION,
@@ -81,26 +97,34 @@ AI_DISCLOSURE_PREFIX: Final[str] = "I'm an AI assistant, not a person. "
 
 APPROVED_HOLDING_RESPONSES: Final[frozenset[str]] = frozenset(
     {_HUMAN_REQUEST, _FRUSTRATION, _GENERIC, _FOLLOW_UP,
-     _PRICING_NEGOTIATION, _COMMITMENT, _CONTRACT_LEGAL}
+     _PRICING_NEGOTIATION, _COMMITMENT, _CONTRACT_LEGAL, _FOLLOW_UP_2, _FOLLOW_UP_3}
 )
 
 
 def holding_response(
-    trigger_type: str, *, follow_up: bool = False, identity_question: bool = False
+    trigger_type: str,
+    *,
+    follow_up: bool = False,
+    identity_question: bool = False,
+    follow_up_index: int = 0,
 ) -> str:
     """Return the approved holding copy for a trigger.
 
     ``follow_up=True`` means a handoff for this customer is already open and
     they have written again; the first-contact copy would be misleading.
+    ``follow_up_index`` counts earlier follow-up replies and picks the variant.
     """
-    text = _FOLLOW_UP if follow_up else _BY_TRIGGER.get(trigger_type, _GENERIC)
+    text = _FOLLOW_UP_VARIANTS[follow_up_index % len(_FOLLOW_UP_VARIANTS)] if follow_up else _BY_TRIGGER.get(trigger_type, _GENERIC)
     if identity_question and "AI assistant" not in text:
         return AI_DISCLOSURE_PREFIX + text
     return text
 
 
-def holding_copy_id(trigger_type: str, *, follow_up: bool = False) -> str:
+def holding_copy_id(
+    trigger_type: str, *, follow_up: bool = False, follow_up_index: int = 0
+) -> str:
     """Stable name of the copy ``holding_response`` picks (for the decision trace)."""
     if follow_up:
-        return "follow_up"
+        n = follow_up_index % len(_FOLLOW_UP_VARIANTS)
+        return "follow_up" if n == 0 else f"follow_up_v{n + 1}"
     return trigger_type if trigger_type in _BY_TRIGGER else "generic"

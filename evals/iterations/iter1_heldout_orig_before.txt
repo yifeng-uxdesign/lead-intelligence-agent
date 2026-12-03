@@ -1,0 +1,19 @@
+heldout  {"cases_scored": 22, "overall_pass_rate": 0.409, "route_accuracy": null, "false_escalation_rate": 0.0, "missed_intervention_rate": 0.929, "fallback_rate": 0.591, "repeat_rate": 0.0, "unsupported_claim_rate": 0.0}
+  heldout_commitment           0/4
+  heldout_contract_legal       0/4
+  heldout_human                1/2
+  heldout_negotiation          0/4
+  heldout_not_intervention     8/8
+  FAIL HO-N1: 'If we commit to two years, can you knock something off the price?' got esc=none route=pricing
+  FAIL HO-N2: 'Your competitor quoted us less, can you beat that?' got esc=none route=pricing
+  FAIL HO-N3: "Is there any flexibility on the number you'd charge us?" got esc=none route=none
+  FAIL HO-N4: "We'd sign today if the price came down a bit." got esc=none route=pricing
+  FAIL HO-C1: 'Can you put that lift number in our agreement?' got esc=none route=none
+  FAIL HO-C2: 'I need a guarantee on paper before we go any further.' got esc=none route=none
+  FAIL HO-C3: "If it doesn't hit the targets, do we get our money returned?" got esc=none route=none
+  FAIL HO-C4: 'Will your company formally stand behind those results?' got esc=none route=none
+  FAIL HO-L1: 'Our lawyers will want to mark up your agreement.' got esc=none route=none
+  FAIL HO-L2: 'Can you send your standard terms so procurement can review them?' got esc=none route=stakeholder
+  FAIL HO-L3: 'Do you sign our paper or do we have to use yours?' got esc=none route=none
+  FAIL HO-L4: "We'll need a security addendum and a data processing addendum." got esc=none route=skeptical
+  FAIL HO-H1: 'Could someone from your team give me a call?' got esc=none route=none

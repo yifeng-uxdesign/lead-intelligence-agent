@@ -42,8 +42,10 @@ def bank_items() -> List[Tuple[str, str]]:
     for trig in list(hr._BY_TRIGGER) + ["generic"]:
         for fu in (False, True):
             for idq in (False, True):
-                t = hr.holding_response(trig, follow_up=fu, identity_question=idq)
-                items.setdefault(t, f"holding_responses:{hr.holding_copy_id(trig, follow_up=fu)}|idq={idq}")
+                # iteration 1 (F-c): enumerate every approved follow-up variant
+                for idx in (range(len(hr._FOLLOW_UP_VARIANTS)) if fu else (0,)):
+                    t = hr.holding_response(trig, follow_up=fu, identity_question=idq, follow_up_index=idx)
+                    items.setdefault(t, f"holding_responses:{hr.holding_copy_id(trig, follow_up=fu, follow_up_index=idx)}|idq={idq}")
     for i, t in enumerate(fv.LOOP_BREAKERS, 1):
         items.setdefault(t, f"fallback_variants:LOOP_BREAKERS[{i}]")
     return [(src, text) for text, src in items.items()]
