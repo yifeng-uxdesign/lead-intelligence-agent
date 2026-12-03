@@ -13,6 +13,8 @@
 - [ ] Send more job postings; refine `evals/JD_REQUIREMENTS_CONSOLIDATED.md`
 - [ ] Review the first draft of `evals/portfolio/CASE_STUDY.md` and fill the [your input] placeholders
 
+- [ ] **Review `evals/drafts/CHATGPT_PLAN_REVIEW.md`**: answer Q-R1 (dashboard as next deliverable?), Q-R2 (is a CRM record an input?), Q-R3 (rep-brief quality in scope?), and approve or edit the promotion rule (section 8)
+
 ## Milestones (update the case study at each)
 - [x] 2026-12-01 Widget replay re-run on `main`: identical to 2026-11-17 apart from brand name (`evals/widget/replay-main-2026-12-01.md`)
 - [x] 2026-12-01 Widget work ported onto `main`'s `leadwise/` folder (branch `claude/widget-conversation-quality`, 43/43 tests); case study, tasks and `evals/` stay off `main` by owner decision
@@ -20,6 +22,7 @@
 - [x] 2026-11-19 Config A eval run: 146 failed checks classified (`evals/REPORT_A.md`)
 - [x] 2026-11-22 Handoff model, knowledge-first rule, demo and persona plans
 - [x] 2026-12-01 Impact analysis: rule fixes reach 15 of 146 failed checks (simulated)
+- [x] 2026-12-03 ChatGPT eval-plan review compared with ours: 6 gaps, seed cases, no run (`evals/drafts/CHATGPT_PLAN_REVIEW.md`)
 - [x] 2026-12-02 Code↔LLM contract, response validator, interpretation gate and seam tests drafted, no LLM (`evals/drafts/llm_seam/`)
 - [x] 2026-11-23 Consolidated requirements from three postings; case study drafted
 - [ ] Iteration 1: rule fixes, re-run, log

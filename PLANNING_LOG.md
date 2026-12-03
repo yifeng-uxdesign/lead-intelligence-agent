@@ -27,6 +27,9 @@ entry that says what changed and why, and mark the old one `superseded`.
 
 ## Log
 
+### 2026-12-03 — Reviewed an external (ChatGPT) eval-architecture plan against ours
+Compared in `evals/drafts/CHATGPT_PLAN_REVIEW.md`. Its structure and its main point (evaluate policy and language separately) match what we already have. Applied now: nothing in source. Proposed, awaiting owner: G1 evidence and conflict cases (blocked on Q4/Q-R2), G2 failure-source tag, G3 intervals and pass^k, G4 promotion rule, G5 rep-brief checks, G6 judge calibration stats, and a read-only scorecard dashboard as next deliverable (Q-R1). Not adopted: any claim about LLM or cost results, since none exist.
+
 ### 2026-11-18 — Failure list written from the owner's testing
 
 **Context:** The owner asked for a written failure list based on their test feedback.
