@@ -1,6 +1,7 @@
 # Tasks
 
 ## Active
+- [ ] **Case study 3b: confirm the business metrics and add any real business context** (target customer numbers, response targets, rep capacity); fill the bracketed after-numbers when iteration 1 runs
 - [ ] **Choose how the widget shows behavior design** (owner direction 2026-12-01): A) behavior-rule scorecard from existing replay + conformance, no source change; B) add a per-turn decision trace to the widget (change in `leadwise/`, needs go-ahead); C) wire widget to the backend (larger, later)
 - [ ] **Merge the widget PR into `main`** (owner go-ahead; `main` deploys to GitHub Pages) and re-create the Vercel project from `main`
 - [ ] Decide the long-term home of this branch (case-study branch that never merges), and whether `northstar/` paths in the docs should be renamed to `leadwise/`
@@ -15,6 +16,7 @@
 - [ ] **Review `evals/drafts/CHATGPT_PLAN_REVIEW.md`**: answer Q-R1 (dashboard as next deliverable?), Q-R2 (is a CRM record an input?), Q-R3 (rep-brief quality in scope?), and approve or edit the promotion rule (section 8)
 
 ## Milestones (update the case study at each)
+- [x] 2026-12-07 Case study reframed: product problem vs design problem, business-value metric tree (section 3b)
 - [x] 2026-12-01 Widget replay re-run on `main`: identical to 2026-11-17 apart from brand name (`evals/widget/replay-main-2026-12-01.md`)
 - [x] 2026-12-01 Widget work ported onto `main`'s `leadwise/` folder (branch `claude/widget-conversation-quality`, 43/43 tests); case study, tasks and `evals/` stay off `main` by owner decision
 - [x] 2026-11-18 Failure list from owner testing; eval audit drafts (`evals/drafts/`)

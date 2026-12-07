@@ -20,8 +20,13 @@ I designed the decision rules of a customer-facing conversational agent (when to
 - **The product problem (record, `PLANNING_LOG.md`, "Intelligent Intake & Decision Routing"):** inbound inquiries are slow and inconsistent to triage; reps lose time on unqualified leads; fast, honest first conversations matter. Target customer and ICP: `northstar/ICP_DRAFT.md` (marketing and revenue leaders, smaller teams with heavy inbound, EMEA and the Americas; draft, with decisions marked).
 - **Starting point (measured, `northstar/EVALUATION_PLAN.md`, 2026-11-14):** the demo widget failed or partly failed 5 of 6 test scenarios; in four interruption tests, 24 of 24 replies were the same canned fallback.
 
-## 3. The design problem
-How should an AI first-contact agent behave so that a visitor is helped honestly and a rep receives the right lead at the right time?
+## 3. The product problem and the design problem
+**Product problem (the business's; section 2).** Inbound leads are answered slowly and inconsistently, reps spend time on leads that are not ready, and an AI that talks to prospects can damage trust if it over-claims or mishandles a human request. It is judged by business outcomes: how fast the right person reaches a ready lead, how many handed-off leads reps accept, how much rep time is saved, and what risk the AI adds.
+**Design problem (mine).** The business wants those outcomes; the design question is what the agent should *decide and say* in each situation so that they become likely, and so that I can test the answer before launch:
+
+> How should an AI first-contact agent behave so that a visitor is helped honestly and a rep receives the right lead at the right time?
+
+The difference in one line: the product problem says *what must improve for the business*; the design problem says *which behaviors (rules, flows, copy) I control that could make it improve, and how I will know before launch*. Business metrics are the outcomes, design levers are my work, and leading indicators (measurable in evals) bridge them. Section 3b sets this out.
 
 Sub-problems I framed (record, evolving through the logs):
 1. **Handoff:** not one thing. Three kinds with different customer experience and rep action: **alert** (a human is needed), **relay** (the agent cannot tell if the lead qualifies, a rep decides), **qualified** (hand to the AE). Decided 2026-11-22 (`evals/PLAN_BEHAVIOR_LAYER.md`).
@@ -29,6 +34,23 @@ Sub-problems I framed (record, evolving through the logs):
 3. **Qualification without pressure:** what counts as qualified, and what the agent may ask, in what order, without re-asking (`evals/drafts/QUALIFICATION_CRITERIA.md`).
 4. **Recovery and turn-taking:** interruptions, repeats, "that's not what I asked" (`northstar/CONVERSATION_DESIGN.md`).
 5. **Measurability:** every rule should be checkable, so a change can be shown to help or harm.
+
+## 3b. Business value: the metrics the design is meant to move
+How I state value without over-claiming. Three tiers: **measured now** (proxies from my evals, config A), **hypothesis with a measurement plan** (needs real traffic), **not claimed** (revenue lift, conversion, ROI: no production data exists, and the ICP evidence for response speed is vendor-authored; `northstar/ICP_DRAFT.md` §2.1 says not to present it as a result Northstar delivers).
+
+| Business outcome | Design lever | Leading indicator (measured in evals) | Baseline today (measured) | Production measure (hypothesis, not measured) |
+|---|---|---|---|---|
+| **A person reaches a ready or asking lead fast** (speed to the right human) | Alert path, trigger rules, holding copy, response times per trigger | Missed-intervention rate; human request recognized | "Let me talk to someone" recognized 0 of 6 runs (`REPORT_A.md`); held-out interventions missed 13 of 14 (`IMPACT_ANALYSIS.md`); conformance missed-intervention backend 0.0, widget 0.111 (`evals/widget/conformance-2026-12-01.md`) | Time from first message to a person's first reply when a human is needed; share answered within the response target (`trigger_catalog.py` SLAs: 15 to 120 minutes) |
+| **Reps get leads worth their time** (qualified yield, less rep time on unready leads) | Qualification evaluator, question policy, memory, relay | Qualification precision and recall against my blind labels; unneeded-handoff rate | **Not measurable yet:** no qualification state exists, so 0 sessions can reach a qualified handoff (feature missing) | Rep acceptance rate of handed-off leads; leads to meetings booked; rep minutes per handed-off lead (long-term outcome measures; not used in evals by my decision) |
+| **No harm to trust or the brand** (no invented claims, no wrongful escalation) | Invariants, knowledge-first answering, fail-closed delivery | Invariant violations; unsupported-claim rate; false-escalation rate | 0 violations in 82 runtime checks per mode and 0 in 59 templates; unsupported claims 0; false escalation backend 0.038, widget 0.137 | Complaints or escalations traced to a wrong answer; compliance review outcomes |
+| **Conversations that do not dead-end** (customer experience) | Recovery rules, router, question policy | Canned loop-breaker turns; repeated replies; fallback rate | Loop-breakers on 4 of 5 turns in GD-S3, 2 turns each in S1, S4, S5 (`IMPACT_ANALYSIS.md` §5); widget fallback behavior in `evals/widget/` | Abandonment and completion rate; satisfaction; handoff-quality feedback from reps |
+
+**How I would word it in the portfolio (template; fill the bracketed numbers only after the iteration runs):**
+- *Baseline:* "My first eval run showed the agent did not recognise a human request phrased as 'Let me talk to someone' in any of six scenarios, so a visitor asking for a person would have been answered by the bot."
+- *After a change:* "After iteration 1 the same check passes in [x of 6] scenarios; the held-out phrasing set moved from [a] to [b]; business meaning: [fewer asks for a person left unrouted]."
+- *Claim boundary:* "I did not measure pipeline or conversion; this is a design and evaluation study, and the production metrics above are the measurement plan."
+
+**Emphasis by audience (inferred from the postings):** design leadership cares about trust, task completion and the quality of the handoff; product leadership about qualified yield, rep time and risk; engineering and evaluation roles about reliability, safety and measurability. Each row of the table serves one of these.
 
 ## 4. My role and decisions
 **[your input: confirm wording and add prior experience.]** I owned problem framing, product and design decisions, test judgments and the plan; I used Claude Code as an implementation and analysis partner for code, test harnesses and drafts, and reviewed what it produced. Evidence of my decisions (record, `PLANNING_LOG.md` and `evals/PLAN_*`):
@@ -84,6 +106,7 @@ Sub-problems I framed (record, evolving through the logs):
 | Three handoffs (board 2) | Design canvas | The framework | Done |
 | Evidence (board 3), Order of work (board 4), Demo plan (board 5) | Design canvas | First-run result classes, sequence, demo scenarios | Done; board 5 superseded by personas plan |
 | Impact analysis (board 8; `evals/IMPACT_ANALYSIS.md`) | Design canvas + eval folder | How missing features drive failures; what rule fixes can and cannot reach | New, 2026-12-01 |
+| Metric tree: business outcomes, design levers, leading indicators (board 9; case study section 3b) | Design canvas + this document | How the design connects to business value, with measured vs hypothesised tiers | New, 2026-12-07 |
 | Design story timeline (board 6) | Design canvas | How the design evolved, decision by decision | New, 2026-11-23 |
 | Case-study storyboard by target role (board 7) | Design canvas | Which sections and exhibits lead for each target role | New, 2026-11-23 |
 | Failure list and taxonomy | `northstar/FAILURE_LIST.md`, `evals/drafts/FAILURE_TAXONOMY.md` | Findings from my testing | Living |
@@ -127,3 +150,4 @@ Emphasis by role: Genesys-type leads with the handoff framework, recovery and tr
 | 2026-12-02 | Contract, validator and seam tests drafted (no LLM) | Artifact index row added. Dev set first run 37/40 response, 12/12 interpretation; held-out 3/12 (2 of 10 violating replies blocked). Evidence for the design story's "how the seam is tested" section. **Design canvas not yet updated** (private artifact; ask me to refresh board 1 and 4). |
 | 2026-12-03 | Reviewed ChatGPT's eval-architecture suggestion against our plan | Added artifact row. Finding: its structure matches ours and its main point (policy vs language separated) is already our design; six gaps found (evidence/conflict cases, failure-source tag, no intervals on rates, no promotion rule, rep briefs unevaluated, judge calibration stats). Computed from existing numbers: held-out 1/14 interventions caught has a 95% Wilson interval of 1.3% to 31.5%. No agent source changed; no run. **Design canvas not yet updated** (ask me to refresh boards 1 and 4). |
 | 2026-12-02 | Iteration 1 rule fixes run and logged | Added the iteration 1 paragraph to section 6 and the test count in section 5. Numbers from `evals/ITERATIONS.md` row 1. **Design canvas not yet refreshed** (private artifact; ask me to update board 8 and the timeline). |
+| 2026-12-07 | Product problem vs design problem; business-value framing | Rewrote section 3 to separate the two problems; added section 3b (metric tree with measured, hypothesis and not-claimed tiers) and artifact row; canvas board 9 added |
