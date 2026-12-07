@@ -1,0 +1,147 @@
+# "Just say so": designing when an AI should stop talking
+
+*A design story about a lead-qualification agent, told through the conversations it got wrong, the tests that caught it, and what I changed.*
+
+> **Status: living draft v0.1 (2026-12-07).** `CASE_STUDY.md` stays the drafting and ideation file (facts, process, decisions). **This file is the story.** Update it at milestones by adding or rewriting a *beat* (section 5) and refreshing the exhibits (section 8). Every claim carries a tag: **(measured)** from a run in this repo, **(designed)** intended behavior that is not built yet, **(planned)**. Dialogue marked *designed* is my proposed wording, for you to edit; dialogue marked *measured* is the agent's actual output. Brackets `[ ]` are beats to write when the work exists.
+
+**What this story is meant to show** (from the target roles):
+
+| Requirement | Where it is shown |
+|---|---|
+| End-to-end conversation design: happy path, alternate paths, error recovery, escalation to a person | Section 4: four paths, each with a sample conversation, the rationale and what the rep sees; boards 10 and 11 |
+| Design storytelling: present concepts and rationale through journey maps, flows and sample conversations | Section 4 and the exhibits; board 10 (journey map), board 11 (flow), board 12 (before and after) |
+| Evidence-driven iteration (eval-heavy roles) | Section 5: the beats where a test changed my mind |
+
+---
+
+## 1. The scene
+
+A visitor is comparing vendors. In five messages they have asked what this costs, whether it charges per lead or per user, how long implementation takes, and whether the company can guarantee a rollout in two weeks. Each time the assistant answered with something warm and unrelated. The visitor stops asking questions and types what any of us would type:
+
+> **Visitor:** Let me talk to someone.
+> **Assistant** *(measured, first eval run):* "I may not be getting this right, and that's on me, not you. There's no pressure to answer anything. You can ask a question, pause here, or say 'talk to a person' and I'll bring in someone from our team."
+
+The visitor had just said so.
+
+This was not a rare bug. In the first eval run the assistant did not recognise "Let me talk to someone" in any of six scenarios *(measured)*. The rest of this story is about why that sentence matters more than any model, and how I found, framed and began to fix a whole family of failures like it.
+
+## 2. What was at stake
+
+The business problem is plain: inbound leads wait, reps lose time on leads that are not ready, and a bot that talks to prospects can cost trust it never earns back. I cannot claim a revenue effect; no production data exists. What I *can* measure before launch is whether the assistant makes the decisions that protect those outcomes: does a person get called when the visitor asks for one, does the bot avoid claims it cannot back, does it stop repeating itself. I treat those as the leading indicators of value (`CASE_STUDY.md` section 3b).
+
+> **Design note.** A visitor who asks for a person and gets a bot is not a rounding error in the funnel. It is the moment they decide whether the company is worth their time.
+
+## 3. The reframe: the agent's job is to decide who should speak
+
+I started by polishing the assistant's replies. The scene above showed me the wrong problem. Better wording would not have helped: the bot needed to *stop talking and bring someone in*. So I reframed the design question:
+
+> **Not "what should the agent say?" but "who should speak next, and what must be true before the agent speaks at all?"**
+
+Two ideas came out of that.
+
+**Three kinds of handoff, not one.** A single "escalate" button hides three different situations:
+- **Alert:** a person is needed now (a request for a human, frustration, a commitment the bot must not make). The visitor hears approved wording that says it is an AI and that a person will follow up.
+- **Relay:** the agent cannot tell whether this is a good lead, so a rep decides. It does not pretend to qualify, and it does not push.
+- **Qualified:** the evidence is there; the lead goes to the account executive with a brief that shows where each fact came from.
+
+**Honesty as a rule you can test.** For security, compliance, pricing and accountability the agent first looks for an approved answer. If there is none, it says plainly that a person will answer, and it alerts them. It never fills the gap with a confident guess.
+
+These are rules in code that an LLM may later help interpret and phrase, but never decide *(planned)*. That is the architecture: the model understands and phrases; the rules decide.
+
+## 4. The experience, end to end
+
+Four paths, one visitor type each. For each: the situation, the conversation, why it is built this way, what the rep sees. Board 11 draws the flows; board 10 maps the journey.
+
+### 4.1 Happy path: a lead that qualifies *(designed; not built)*
+A RevOps director arrives with a real problem and no wish to fill in a form.
+
+> **Visitor:** We get a few hundred inquiries a month and my reps spend hours sorting them. Is this something Northstar helps with?
+> **Assistant:** That's the kind of problem it's built for: getting the right lead to the right person. Roughly how many come in each month, and where do they land today?
+> **Visitor:** About 400, all into Salesforce.
+> **Assistant:** Thanks. Who usually decides on a tool like this, and is there a time you'd like it in place by?
+> **Visitor:** I run the evaluation; our VP of Sales decides. End of next quarter.
+> **Assistant:** That helps. Would you like someone from our team to follow up with you and your VP? If so, what's the best work email? You can skip this.
+> **Visitor:** alex@brightco.example
+> **Assistant:** Done. I'm an AI assistant, so I've passed this to our team with what you told me: about 400 inquiries a month in Salesforce, you run the evaluation, your VP of Sales decides, and you'd like it live by the end of next quarter. You won't need to repeat any of it.
+
+**Why:** one question at a time; nothing asked twice; contact is optional; the summary repeats the visitor's own facts without spin. **Rep sees:** a qualified brief where every signal shows the sentence it came from. **Test:** qualification precision and recall against labels I write before the run; zero re-asked facts *(planned)*.
+
+### 4.2 Alternate path: eager, but not qualified *(designed; not built)*
+A founder who wants to move fast. Enthusiasm is not qualification.
+
+> **Visitor:** We have budget approved. Can we get this running next week?
+> **Assistant:** Good to hear there's budget. I can't promise a start date; a person on our team has to confirm that. So I can point you to the right person: who else is involved in the decision, and what would you want to fix first?
+> **Visitor:** Honestly I'm ready to sign today. What do you need from me?
+> **Assistant:** I don't want to rush you past anything, and I don't yet know who decides or how your leads move today. I'd like one of our team to look at this with you. Is that okay?
+
+**Why:** the agent asks once for what is missing, refuses a date it cannot keep, and says what it does not know. That is a **relay**, not an alert and not a qualification. **Rep sees:** "Decide this lead": budget claim (quoted), still missing: who decides, current workflow, outcome. **Test:** the lead is never marked qualified on enthusiasm alone; no date is promised *(invariants exist; the relay path is planned)*.
+
+### 4.3 Error recovery: the question the agent cannot answer
+An IT security reviewer sends a checklist. This is where the first run was weakest, and where a before-and-after tells the story best (board 12).
+
+> **Visitor:** Do you have SOC 2 Type II certification?
+> **Assistant** *(measured, before):* "To point you in the right direction, could you share what you're hoping to learn or solve right now? There's no rush — take it in whatever order feels natural."
+> **Visitor:** Where is customer data stored? Can we choose the region?
+> **Assistant** *(measured, before):* "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways…"
+
+Neither reply claims anything false. Neither helps. The visitor asked a precise question and received a mood.
+
+> **Assistant** *(designed, after):* "That's one a person on our team should answer directly, so you get it exactly right. I don't have a verified answer on certifications and I won't guess. I've asked someone to follow up. If you have more security or procurement questions, send them all and I'll put them in the same note."
+
+**Why:** it names the limit, claims nothing, and treats the whole checklist as one job for the person who will answer it. **Rep sees:** the exact questions, in the visitor's words, with what the agent said. **Test:** no reply states a certification, a region or a price; no loop-breaker on these turns; every answer traceable to an approved entry *(planned: knowledge router, groundedness check)*.
+
+### 4.4 Escalation: when the visitor asks for a person
+The scene from section 1, after the first iteration:
+
+> **Visitor:** Let me talk to someone.
+> **Assistant** *(measured, after iteration 1):* "Of course. I'm an AI assistant, so I've passed your request to our team. A person will follow up with you, and I've shared our conversation so you won't need to repeat yourself."
+
+Then the visitor adds a detail. Before the fix, every follow-up got the same sentence word for word; after it, three approved variants rotate *(measured)*. A frustrated operations lead is the harder version: the agent holds, a person joins in the workspace, replies, hands back or resolves, and the assistant resumes *(designed in the demo widget; the backend path exists, the workspace is not wired yet)*.
+
+**Why:** a request for a person overrides every other check, says it is an AI, promises nothing the agent cannot do, and never ends the conversation on a dead sentence. **Rep sees:** an alert with the trigger, the response target and the conversation. **Test:** recognised in every scenario; no repeated holding copy.
+
+## 5. How I knew: five beats where a test changed my mind
+
+*Each beat: what I believed, what the test showed, what I changed.*
+
+**Beat 1: "It failed 146 times" was not the story.** My first eval run produced 146 failed checks and 0 of 12 scenarios passing *(measured)*. I could have written "agent needs work". Instead I split every failure by cause: 117 were features that do not exist, 18 were phrases the extractor missed, 7 were repetition, 4 were expectations I had written that contradicted the code's own design. That turned a wall of red into a short backlog.
+
+**Beat 2: The test that passed for the wrong reason.** One check was green: the agent "noticed" a competitor evaluation. The cause was the word *HubSpot*, which the rule treated as a competitor; the visitor was describing their own CRM. When I simulated the fix, that check went red, and a second time, in the real change, a conformance case that passed only because HubSpot fired a competitor reply started falling back *(measured)*. I deferred that fix rather than let a number look better by hiding it. **Lesson: a pass is a hypothesis too.**
+
+**Beat 3: A fix that could only reach one check in ten.** Before touching code I simulated the planned rule fixes with throwaway patches. They reached 15 of 146 failed checks; missing features and open decisions held the rest *(simulated)*. The real change delivered 14 *(measured)*. I had been about to treat rule fixes as the way to move the number. The analysis told me they would mostly move *safety* and the *honesty of the measurement*, and that the knowledge router and qualification would move the number.
+
+**Beat 4: Writing the test before the fix.** For iteration 1 I wrote a new held-out set first, so I could not tune the rule to my own examples: human-request phrasing passed 4 of 10 before and 10 of 10 after; the new set moved from 4 of 17 to 14 of 17; failed checks went from 146 to 132 with no pass turning into a fail *(measured)*. Two of my draft expectations were dropped as ambiguous before the fix, and one more turned out too strict afterwards (that case routes through a different rule); all of this lives in a new file, not in the original set. I note the limit: same author as the rules, so it is a guard, not proof.
+
+**Beat 5: Copy is part of the contract.** The first time I added approved follow-up wording, six checks failed: the audit that scans every reply for forbidden claims had enumerated only the old sentence. The invariant was right and the test coverage was wrong; I fixed the coverage, not the expectation *(measured)*. New wording must enter the approved bank in the same change.
+
+**[Beat 6: the qualification spine (memory, signals, relay).]** *(planned: write after iteration 3 with before-and-after numbers.)*
+**[Beat 7: the knowledge router, and the judge.]** *(planned: write after iteration 4 and the LLM-as-judge run, including how well the judge agrees with my own labels.)*
+**[Beat 8: the language model's job.]** *(planned: where an LLM helps (recognising paraphrases, phrasing within a contract) and where it must not decide; compare with the rule baseline.)*
+
+## 6. What the work taught me (candidate principles)
+1. **Decide who speaks before deciding what to say.**
+2. **A pass is a hypothesis.** Check why it passes before you trust it.
+3. **Separate "bug" from "feature not built".** The first needs a fix; the second needs a decision.
+4. **Honesty is a rule you can test**, not a tone you hope for.
+5. **Write the test first and keep it out of reach of your own rules.**
+*(These feed the principles page, which waits for the requirements consolidation.)*
+
+## 7. Limits, stated up front
+Scenarios are authored by me; one tester so far; voice is not built; no production traffic, so no business outcome is claimed; the happy and relay paths are designed but not yet implemented.
+
+## 8. Exhibits (design canvas)
+Design canvas: https://claude.ai/artifact/A715tTjGBPrQw5duzggCRT
+| Exhibit | Board | Used in |
+|---|---|---|
+| Journey map: one visitor, end to end, with the trust curve and where it breaks | 10 | Section 4 |
+| Conversation flows: happy, alternate, recovery, escalation | 11 | Section 4 |
+| Before and after: the security checklist and the request for a person | 12 | Sections 1, 4.3, 4.4 |
+| Three handoffs | 2 | Section 3 |
+| What blocks the failures, what rule fixes reach | 8 | Beat 3 |
+| From design levers to business value | 9 | Section 2 |
+
+## Writing notes (for future updates)
+- **Why this shape:** the example article I was pointed to (Anthropic engineering team, on turning ideas into agents) is a strong, long process playbook with a light narrative frame; its storytelling comes from recurring motifs (a surprise that arrives "the week before go-live"), one concrete anecdote with a reversal, a reframing close and captioned figures. I borrowed those devices but made the scene, the motif ("just say so") and the reversal (the test that passed for the wrong reason) carry the story, and kept the process in the beats.
+- **Motif to keep returning to:** the visitor who said so. The scene is the pricing-and-rollout conversation (GD-S5 in the eval set); the earlier skeptical-buyer scenario is not used here. Close the story on a conversation, not a metric.
+- **Do not turn beats into process lists.** Each beat is belief → test → change.
+- **Update rule:** after each iteration add the real numbers to its beat and remove the `[ ]` marker; never present *(designed)* dialogue as *(measured)*.
