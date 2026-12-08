@@ -1,6 +1,7 @@
 # Tasks
 
 ## Active
+- [ ] **Confirm the scan-first page structure (board 13)**, then record the widget conversation (60 to 90 s, workspace beside it) and approve the hero headline
 - [ ] **Review `DESIGN_STORY.md`:** edit the *designed* dialogues to your wording, confirm the opening scene, and tell me which beats to write next
 - [ ] **Case study 3b: confirm the business metrics and add any real business context** (target customer numbers, response targets, rep capacity); fill the bracketed after-numbers when iteration 1 runs
 - [ ] **Choose how the widget shows behavior design** (owner direction 2026-12-01): A) behavior-rule scorecard from existing replay + conformance, no source change; B) add a per-turn decision trace to the widget (change in `leadwise/`, needs go-ahead); C) wire widget to the backend (larger, later)
@@ -17,6 +18,7 @@
 - [ ] **Review `evals/drafts/CHATGPT_PLAN_REVIEW.md`**: answer Q-R1 (dashboard as next deliverable?), Q-R2 (is a CRM record an input?), Q-R3 (rep-brief quality in scope?), and approve or edit the promotion rule (section 8)
 
 ## Milestones (update the case study at each)
+- [x] 2026-12-08 Boards 1, 3, 8, 9 refreshed with iteration 1 numbers; scan-first page wireframe (board 13)
 - [x] 2026-12-07 `evals/portfolio/DESIGN_STORY.md` drafted with journey map, flows and before/after boards (10 to 12)
 - [x] 2026-12-07 Case study reframed: product problem vs design problem, business-value metric tree (section 3b)
 - [x] 2026-12-01 Widget replay re-run on `main`: identical to 2026-11-17 apart from brand name (`evals/widget/replay-main-2026-12-01.md`)

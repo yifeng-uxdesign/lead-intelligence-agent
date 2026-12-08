@@ -109,6 +109,7 @@ How I state value without over-claiming. Three tiers: **measured now** (proxies 
 | Metric tree: business outcomes, design levers, leading indicators (board 9; case study section 3b) | Design canvas + this document | How the design connects to business value, with measured vs hypothesised tiers | New, 2026-12-07 |
 | **Design story** (`evals/portfolio/DESIGN_STORY.md`) | Document | The narrative version of this case study: scene, reframe, four end-to-end paths with sample conversations, five eval beats | New, 2026-12-07 (living; add a beat per milestone) |
 | Journey map, conversation flows, before/after conversations (boards 10, 11, 12) | Design canvas | End-to-end conversation design across happy, alternate, recovery and escalation paths | New, 2026-12-07 |
+| Case-study page wireframe (board 13) | Design canvas | Scan-first page structure: hero, background, problem, solution in three situations, demo, process, outcome; say/show/proof/status per section | New, 2026-12-08 |
 | Design story timeline (board 6) | Design canvas | How the design evolved, decision by decision | New, 2026-11-23 |
 | Case-study storyboard by target role (board 7) | Design canvas | Which sections and exhibits lead for each target role | New, 2026-11-23 |
 | Failure list and taxonomy | `northstar/FAILURE_LIST.md`, `evals/drafts/FAILURE_TAXONOMY.md` | Findings from my testing | Living |
@@ -154,3 +155,4 @@ Emphasis by role: Genesys-type leads with the handoff framework, recovery and tr
 | 2026-12-02 | Iteration 1 rule fixes run and logged | Added the iteration 1 paragraph to section 6 and the test count in section 5. Numbers from `evals/ITERATIONS.md` row 1. **Design canvas not yet refreshed** (private artifact; ask me to update board 8 and the timeline). |
 | 2026-12-07 | Product problem vs design problem; business-value framing | Rewrote section 3 to separate the two problems; added section 3b (metric tree with measured, hypothesis and not-claimed tiers) and artifact row; canvas board 9 added |
 | 2026-12-07 | Design story written as its own file | Created `DESIGN_STORY.md` (narrative; this file stays the drafting and ideation record); added canvas boards 10 to 12; artifact rows added |
+| 2026-12-08 | Scan-first structure proposed; boards refreshed with iteration 1 | Boards 1, 3, 8, 9 refreshed with iteration 1 numbers (146 to 132 failed checks; human request recognized 6 of 6; new held-out set 4/17 to 14/17); board 13 wireframe added; this file and `DESIGN_STORY.md` become the "read more" layers behind a scannable page |

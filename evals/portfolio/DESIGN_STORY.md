@@ -4,6 +4,8 @@
 
 > **Status: living draft v0.1 (2026-12-07).** `CASE_STUDY.md` stays the drafting and ideation file (facts, process, decisions). **This file is the story.** Update it at milestones by adding or rewriting a *beat* (section 5) and refreshing the exhibits (section 8). Every claim carries a tag: **(measured)** from a run in this repo, **(designed)** intended behavior that is not built yet, **(planned)**. Dialogue marked *designed* is my proposed wording, for you to edit; dialogue marked *measured* is the agent's actual output. Brackets `[ ]` are beats to write when the work exists.
 
+**Layering (2026-12-08):** a hiring manager scans first, so the primary deliverable is a short, visual case-study page (structure on canvas board 13: hero, background, problem, solution in three situations, demo, process, outcome). This document is the *read more* layer behind it; `CASE_STUDY.md` is the working record behind both.
+
 **What this story is meant to show** (from the target roles):
 
 | Requirement | Where it is shown |
