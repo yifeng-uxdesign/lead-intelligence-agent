@@ -15,9 +15,11 @@
 - [ ] Send more job postings; refine `evals/JD_REQUIREMENTS_CONSOLIDATED.md`
 - [ ] Review the first draft of `evals/portfolio/CASE_STUDY.md` and fill the [your input] placeholders
 
+- [ ] **Review `evals/drafts/ANTHROPIC_PROCESS_REVIEW.md`**: answer Q-A1 (SME review UI as next deliverable?), Q-A2 (independent reviewers?), Q-A3 (which error is worse?), Q-A4 (sign acceptance criteria before iteration 2?)
 - [ ] **Review `evals/drafts/CHATGPT_PLAN_REVIEW.md`**: answer Q-R1 (dashboard as next deliverable?), Q-R2 (is a CRM record an input?), Q-R3 (rep-brief quality in scope?), and approve or edit the promotion rule (section 8)
 
 ## Milestones (update the case study at each)
+- [x] 2026-12-08 Anthropic agent-build article reviewed against our process; designer ownership map (`evals/drafts/ANTHROPIC_PROCESS_REVIEW.md`)
 - [x] 2026-12-08 Boards 1, 3, 8, 9 refreshed with iteration 1 numbers; scan-first page wireframe (board 13)
 - [x] 2026-12-07 `evals/portfolio/DESIGN_STORY.md` drafted with journey map, flows and before/after boards (10 to 12)
 - [x] 2026-12-07 Case study reframed: product problem vs design problem, business-value metric tree (section 3b)
