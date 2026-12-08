@@ -15,11 +15,14 @@
 - [ ] Send more job postings; refine `evals/JD_REQUIREMENTS_CONSOLIDATED.md`
 - [ ] Review the first draft of `evals/portfolio/CASE_STUDY.md` and fill the [your input] placeholders
 
+- [ ] **Review `evals/portfolio/AGENT_SHAPED_ASSESSMENT.md` and `ARD.md`**: correct anything wrong, fill the [owner input needed] items (current-state workflow, privacy), and decide whether to link them from the case study
+- [ ] **Acceptance criteria page:** I will draft it once you decide Q-A3 and Q-A4 (and Q4, Q5, Q12); I propose defaults for each if you want them
 - [ ] **Try the review UI** (`evals/review_ui/review.html`, or the private artifact page): label a few turns, tell me what is missing; then decide Q-A2 (who else reviews)
 - [ ] **Review `evals/drafts/ANTHROPIC_PROCESS_REVIEW.md`**: answer Q-A1 (SME review UI as next deliverable?), Q-A2 (independent reviewers?), Q-A3 (which error is worse?), Q-A4 (sign acceptance criteria before iteration 2?)
 - [ ] **Review `evals/drafts/CHATGPT_PLAN_REVIEW.md`**: answer Q-R1 (dashboard as next deliverable?), Q-R2 (is a CRM record an input?), Q-R3 (rep-brief quality in scope?), and approve or edit the promotion rule (section 8)
 
 ## Milestones (update the case study at each)
+- [x] 2026-12-08 Agent-shaped assessment and ARD drafted (`evals/portfolio/`), retroactive and labelled
 - [x] 2026-12-08 Canvas board 14 (process review) and first version of the SME review UI (`evals/review_ui/`)
 - [x] 2026-12-08 Anthropic agent-build article reviewed against our process; designer ownership map (`evals/drafts/ANTHROPIC_PROCESS_REVIEW.md`)
 - [x] 2026-12-08 Boards 1, 3, 8, 9 refreshed with iteration 1 numbers; scan-first page wireframe (board 13)
