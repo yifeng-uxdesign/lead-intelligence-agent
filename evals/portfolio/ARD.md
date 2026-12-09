@@ -4,7 +4,7 @@
 
 No new facts were added. Every statement cites where it came from. Labels: **[code]**, **[docs]** (the owner's documents), **[eval]** (measured), **[article]**, **[proposed]** (mine, for the owner to accept), **[owner input needed]**.
 
-Companion drafts: `evals/portfolio/AGENT_SHAPED_ASSESSMENT.md` (which parts should be an agent). The acceptance criteria are **not yet written**; section 5 states what is known and what is open.
+Companion drafts: `evals/portfolio/AGENT_FIT_AND_MODEL_ROLE.md` (why this use case, and where a model fits). The acceptance criteria are **not yet written**; section 5 states what is known and what is open.
 
 ---
 
@@ -35,8 +35,8 @@ Companion drafts: `evals/portfolio/AGENT_SHAPED_ASSESSMENT.md` (which parts shou
 ### Where the agent sits in the process [proposed, target state]
 Visitor → agent conversation → (answer | ask | hold with approved copy) → handoff to a rep with a brief → rep decides, replies or approves. The agent never decides a commitment; a person does. Flows and journey are on canvas boards 10 and 11 and in `evals/portfolio/DESIGN_STORY.md`.
 
-### Which parts should be an agent
-See `evals/portfolio/AGENT_SHAPED_ASSESSMENT.md`. Short version: decisions are plain code; a model is appropriate only for recognising paraphrased meaning and for phrasing within a contract.
+### Why an agent, and where a model fits
+See `evals/portfolio/AGENT_FIT_AND_MODEL_ROLE.md`. Short version: decisions are plain code; a model is appropriate only for recognising paraphrased meaning and for phrasing within a contract.
 
 ## 4. Guardrails and human review
 
