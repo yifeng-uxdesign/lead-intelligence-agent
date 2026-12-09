@@ -17,6 +17,7 @@
 
 - [ ] **Review `evals/portfolio/AGENT_FIT_AND_MODEL_ROLE.md` and `ARD.md`**: correct anything wrong, fill the [owner input needed] items (current-state workflow, privacy), and decide whether to link them from the case study
 - [ ] **Acceptance criteria page:** I will draft it once you decide Q-A3 and Q-A4 (and Q4, Q5, Q12); I propose defaults for each if you want them
+- [ ] **Answer category questions C1 to C5** in `evals/drafts/CATEGORY_MAP.md` (accountability, security trigger vs content, decision trigger, naming, content grouping)
 - [ ] **Go-ahead for the next iteration (trust order):** confirm scope of iteration "grey-area recognition" (negotiation, commitment, contract phrasing; new held-out set first). Then decide T1 to T4 in `evals/drafts/TRUST_SIGNALS.md` before that spec is built
 - [ ] **Check board 15 with someone who runs inbound:** correct steps 5 to 8 and the roles, so the current-state workflow stops being generic (closes `ARD.md` §2 gap)
 - [ ] **Try the review UI** (`evals/review_ui/review.html`, or the private artifact page): label a few turns, tell me what is missing; then decide Q-A2 (who else reviews)
@@ -25,6 +26,7 @@
 
 ## Milestones (update the case study at each)
 - [x] 2026-12-09 Trust map (canvas board 16), trust-signals spec, trust ratings in the review UI, case study section 5b
+- [x] 2026-12-09 Category map (canvas board 17, `evals/drafts/CATEGORY_MAP.md`): categories and relationships drafted from MAPPING.md and code
 - [x] 2026-12-09 End-to-end workflow map, canvas board 15 (steps 6 to 8 generic, not observed)
 - [x] 2026-12-08 Use-case fit and model-role note, and ARD, drafted (`evals/portfolio/`), retroactive and labelled
 - [x] 2026-12-08 Canvas board 14 (process review) and first version of the SME review UI (`evals/review_ui/`)
