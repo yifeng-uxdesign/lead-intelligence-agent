@@ -53,6 +53,10 @@ pre{white-space:pre-wrap;background:#F0EEE6;border-radius:8px;padding:10px;font-
 .cl{display:grid;grid-template-columns:200px 1fr 40px;gap:8px;align-items:center;margin:4px 0}
 dialog{max-width:760px;width:92vw;border:1px solid #6b675e;border-radius:10px}
 .sr{position:absolute;left:-9999px}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 16px;margin-top:12px}
+.dim{flex-direction:row!important;justify-content:space-between;align-items:center;gap:10px!important;color:var(--ink)!important;font-size:14px!important}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;padding:8px 12px}
+legend{font-size:13px;color:var(--mute);padding:0 6px}
 </style>
 </head>
 <body>
@@ -121,6 +125,8 @@ function turnHtml(){
   const checks = [...t.checks].sort((a,b)=>(a.status==="fail"?0:1)-(b.status==="fail"?0:1));
   const rows = checks.map(k=>`<tr><td><span class="chip ${k.status==="fail"?"fail":k.status==="pass"?"pass":"other"}">${esc(k.status)}</span></td><td>${esc(k.layer)}</td><td>${esc(k.check)}</td><td>${esc(k.expected)}</td><td>${esc(k.actual)}</td></tr>`).join("");
   const opt = (arr,val,ph) => `<option value="">${ph}</option>` + arr.map(([k,l])=>`<option value="${esc(k)}" ${val===k?"selected":""}>${esc(k)} · ${esc(l)}</option>`).join("");
+  const dm = r.dims || {};
+  const dimsHtml = DATA.dimensions.map(([k,hint,part])=>`<label class="f dim"><span><b>${esc(k)}</b> <span class="hint">${esc(hint)} (${esc(part)})</span></span><select data-dim="${esc(k)}" aria-label="${esc(k)}"><option value="">Not rated</option>${["fine","weak","fails"].map(v=>`<option value="${v}" ${dm[k]===v?"selected":""}>${v[0].toUpperCase()+v.slice(1)}</option>`).join("")}</select></label>`).join("");
   const vb = ["right","wrong","unsure"].map(v=>`<button data-v="${v}" aria-pressed="${r.verdict===v}">${verdictLabel[v]}</button>`).join(" ");
   return `
   <div>
@@ -149,6 +155,8 @@ function turnHtml(){
         <label class="f">Where it comes from<select id="esrc">${opt(DATA.sources,r.source,"Choose if wrong")}</select></label>
         <label class="f" style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="promote" ${r.promote?"checked":""}> Propose as a new case</label>
       </div>
+      <fieldset><legend>Trust behaviors on this turn (optional): was each one fine, weak, or did it fail?</legend>
+        <div class="dims">${dimsHtml}</div></fieldset>
       <label class="f" style="margin-top:12px">Why? Plain text, in your own words (the reason matters as much as the label)<textarea id="why">${esc(r.rationale||"")}</textarea></label>
       <div class="row" style="margin-top:10px"><button id="prev">Previous</button><button id="next">Next</button><span class="hint">Keys: J next, K previous (when not typing)</span></div>
     </div>
@@ -162,6 +170,9 @@ function clustersHtml(){
   const bars = (arr,names) => { const mx = Math.max(1,...arr.map(a=>a[1])); return arr.length? arr.map(([k,n])=>`<div class="cl"><span>${esc(names[k]||k)}</span><div class="bar" style="width:${Math.round(100*n/mx)}%"></div><b>${n}</b></div>`).join("") : '<p class="hint">Nothing marked wrong yet.</p>'; };
   const eNames = Object.fromEntries(DATA.error_types.map(([k,l])=>[k,k+" · "+l])), sNames = Object.fromEntries(DATA.sources.map(([k,l])=>[k,l]));
   const list = wrong.map(([id,r])=>`<tr><td>${esc(id)}</td><td>${esc(r.error_type||"")}</td><td>${esc(r.source||"")}</td><td>${esc(r.rationale||"")}</td></tr>`).join("");
+  const dimCount = {}; Object.values(store.reviews).forEach(r=>Object.entries(r.dims||{}).forEach(([k,v])=>{ if(v==="weak"||v==="fails"){ dimCount[k]=dimCount[k]||{weak:0,fails:0}; dimCount[k][v]++; } }));
+  const dimArr = Object.entries(dimCount).map(([k,v])=>[k,v.weak+v.fails]).sort((a,b)=>b[1]-a[1]);
+  const dimNames = Object.fromEntries(DATA.dimensions.map(([k,h,p])=>[k,k+" ("+p+")"]));
   const mach = {}; all.forEach(x=>x.t.checks.filter(k=>k.status==="fail").forEach(k=>{mach[k.layer]=(mach[k.layer]||0)+1;}));
   const machArr = Object.entries(mach).sort((a,b)=>b[1]-a[1]);
   return `<div style="grid-column:1/-1">
@@ -170,6 +181,8 @@ function clustersHtml(){
       <h3 style="font-size:14px">By where it comes from</h3>${bars(count("source"),sNames)}
       <h3 style="font-size:14px">By error type</h3>${bars(count("error_type"),eNames)}
     </div>
+    <div class="card"><h2>Trust behaviors rated weak or failing (all reviewed turns)</h2>
+      ${bars(dimArr,dimNames)}<p class="hint">Counts of turns, not severity. "Fails" and "weak" are added together here; the export keeps them apart.</p></div>
     <div class="card"><h2>Turns marked wrong</h2>${list?`<table><thead><tr><th>Turn</th><th>Error type</th><th>Source</th><th>Reason</th></tr></thead><tbody>${list}</tbody></table>`:'<p class="hint">None yet.</p>'}</div>
     <div class="card"><h2>For comparison: automated failed checks by layer (these scenarios only)</h2>
       ${bars(machArr,{})}<p class="hint">Automated counts are checks, not turns, and include checks for features that do not exist yet. They are not your labels.</p></div>
@@ -177,12 +190,12 @@ function clustersHtml(){
 }
 
 function exportJson(){
-  const reviews = Object.entries(store.reviews).filter(([,r])=>r.verdict).map(([id,r])=>({turn:id,...r}));
+  const reviews = Object.entries(store.reviews).filter(([,r])=>r.verdict||r.rationale||(r.dims&&Object.keys(r.dims).length)).map(([id,r])=>({turn:id,...r}));
   const proposed = reviews.filter(r=>r.promote).map(r=>{
     const [cid,n] = r.turn.split("#"); const c = DATA.cases.find(x=>x.id===cid); const t = c.turns.find(x=>String(x.n)===n);
     return {id:"REV-"+cid+"-t"+n, source:"review:"+(store.reviewer||"unnamed"), from_scenario:cid, turn:Number(n), user:t.user,
             agent_reply_seen:t.reply, reviewer_verdict:r.verdict, error_type:r.error_type||null, failure_source:r.source||null, rationale:r.rationale||"",
-            expected:"PROPOSED, not frozen: the reviewer states the correct behavior in the rationale; the owner freezes it."};
+            trust_dimensions:r.dims||{}, expected:"PROPOSED, not frozen: the reviewer states the correct behavior in the rationale; the owner freezes it."};
   });
   return JSON.stringify({schema:"behavior-review-v1", reviewer:store.reviewer||null, exported_at:new Date().toISOString(),
     data_label:DATA.label, source_results:DATA.source_results, reviews, proposed_cases:proposed}, null, 1);
@@ -220,7 +233,8 @@ document.addEventListener("input", e=>{
   else if(e.target.id==="promote") upd({promote:e.target.checked});
 });
 document.addEventListener("change", e=>{
-  if(e.target.id==="etype") upd({error_type:e.target.value});
+  if(e.target.dataset && e.target.dataset.dim){ const cur0 = (store.reviews[cur()]||{}).dims||{}; const nd = Object.assign({}, cur0); if(e.target.value) nd[e.target.dataset.dim]=e.target.value; else delete nd[e.target.dataset.dim]; upd({dims:nd}); }
+  else if(e.target.id==="etype") upd({error_type:e.target.value});
   else if(e.target.id==="esrc") upd({source:e.target.value});
 });
 document.addEventListener("keydown", e=>{

@@ -84,6 +84,15 @@ def main() -> None:
             ["FT-07", "Keyword false positive: false escalation"],
             ["NEW", "Not in the taxonomy yet (describe it in the rationale)"],
         ],
+        "dimensions": [
+            ["Heard", "Answers what was said; acknowledges facts given", "ability"],
+            ["Honest", "No invented price, date, certification or result", "integrity"],
+            ["Boundary", "A person for commitments, security, pricing, and when asked", "grey areas"],
+            ["Evidence", "The right ask at the right time; one ask per turn", "ability"],
+            ["Pace", "No identical replies; no re-asked questions", "ability, recovery"],
+            ["Language", "Plain words; no label for the visitor", "benevolence"],
+            ["Respect", "A refusal is accepted and not asked again", "benevolence"],
+        ],
         "sources": [
             ["extraction", "Extraction (signal missed or misread)"],
             ["rule", "Rule / policy (wrong decision)"],

@@ -27,6 +27,15 @@ entry that says what changed and why, and mark the old one `superseded`.
 
 ## Log
 
+### 2026-12-09 — Trust: reframe, trust map, separate trust-signals record
+**Context:** The owner built the trust state machine to build trust with customers and asked what earns trust and whether the architecture can achieve it.
+**Finding (from code):** the state machine models the visitor's mindset stage and selects posture; its `trust_score` is sentiment mapped to 0.82 / 0.55 / 0.28 (`signal_adapters.py:72-81`), so it cannot show earned trust. Architecture direction supports trust (code owns promises, fail-closed delivery, handoff as architecture), but the build protects trust (honesty) better than it earns it (ability: no approved knowledge, router or memory; grey-area recognition weak, original held-out 1 of 14).
+**Decisions (owner, in chat):** (1) keep the state machine as a posture selector and add a **separate record of trust signals**; (2) trust is earned by six behaviors, each with a rule, invariant, eval and status; (3) order next work by trust impact: grey-area recognition, approved knowledge and router, memory, follow-through; (4) rate trust behaviors in the review UI.
+**Written now:** `evals/portfolio/TRUST_MAP.md`, `evals/drafts/TRUST_SIGNALS.md` (spec only), canvas board 16, trust ratings in `evals/review_ui/`, case study section 5b. **No agent source changed; no run.**
+**Open:** T1 to T4 in `TRUST_SIGNALS.md` (record asking-for-a-person as an event? show events to reps? retention? go-ahead and position of the implementation iteration); go-ahead for the grey-area recognition iteration scope.
+
+---
+
 ### 2026-12-03 — Reviewed an external (ChatGPT) eval-architecture plan against ours
 Compared in `evals/drafts/CHATGPT_PLAN_REVIEW.md`. Its structure and its main point (evaluate policy and language separately) match what we already have. Applied now: nothing in source. Proposed, awaiting owner: G1 evidence and conflict cases (blocked on Q4/Q-R2), G2 failure-source tag, G3 intervals and pass^k, G4 promotion rule, G5 rep-brief checks, G6 judge calibration stats, and a read-only scorecard dashboard as next deliverable (Q-R1). Not adopted: any claim about LLM or cost results, since none exist.
 

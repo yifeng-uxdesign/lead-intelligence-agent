@@ -126,6 +126,7 @@ Then the visitor adds a detail. Before the fix, every follow-up got the same sen
 3. **Separate "bug" from "feature not built".** The first needs a fix; the second needs a decision.
 4. **Honesty is a rule you can test**, not a tone you hope for.
 5. **Write the test first and keep it out of reach of your own rules.**
+6. **Trust is earned by behaviors, not tracked by a state.** *(From reading my own code, not from an eval: the state I built "to build trust" tracked the visitor's mindset, so I made trust six testable behaviors and kept the state as a posture selector. No trust result is claimed; see `TRUST_MAP.md`.)*
 *(These feed the principles page, which waits for the requirements consolidation.)*
 
 ## 7. Limits, stated up front
@@ -141,6 +142,7 @@ Design canvas: https://claude.ai/artifact/A715tTjGBPrQw5duzggCRT
 | Three handoffs | 2 | Section 3 |
 | What blocks the failures, what rule fixes reach | 8 | Beat 3 |
 | From design levers to business value | 9 | Section 2 |
+| Trust map: six behaviors, how each is protected and tested | 16 | Section 6, principle 6 |
 
 ## Writing notes (for future updates)
 - **Why this shape:** the example article I was pointed to (Anthropic engineering team, on turning ideas into agents) is a strong, long process playbook with a light narrative frame; its storytelling comes from recurring motifs (a surprise that arrives "the week before go-live"), one concrete anecdote with a reversal, a reframing close and captioned figures. I borrowed those devices but made the scene, the motif ("just say so") and the reversal (the test that passed for the wrong reason) carry the story, and kept the process in the beats.
