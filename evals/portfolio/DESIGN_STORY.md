@@ -144,6 +144,7 @@ Design canvas: https://claude.ai/artifact/A715tTjGBPrQw5duzggCRT
 | From design levers to business value | 9 | Section 2 |
 | Trust map: six behaviors, how each is protected and tested | 16 | Section 6, principle 6 |
 | Category map: one chain from signals to replies, built vs proposed | 17 | Section 6 (supporting) |
+| Conversation UI patterns: today's reply beside the designed pattern, four patterns | 18 | Section 6 (supporting; designed, not measured) |
 
 ## Writing notes (for future updates)
 - **Why this shape:** the example article I was pointed to (Anthropic engineering team, on turning ideas into agents) is a strong, long process playbook with a light narrative frame; its storytelling comes from recurring motifs (a surprise that arrives "the week before go-live"), one concrete anecdote with a reversal, a reframing close and captioned figures. I borrowed those devices but made the scene, the motif ("just say so") and the reversal (the test that passed for the wrong reason) carry the story, and kept the process in the beats.

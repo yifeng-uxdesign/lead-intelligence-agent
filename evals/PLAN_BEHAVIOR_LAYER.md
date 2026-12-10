@@ -140,6 +140,7 @@ Please answer or redirect; I will not assume them.
 - **Q-Q2.** How many turns/questions may the agent spend collecting signals before it declares `uncertain` and relays?
 - **Q-Q3.** Should the agent ever tell the customer they are not a fit (`disqualified` outcome), or only stop pursuing and offer resources?
 - **Q-S1.** Which items of section 3 do you want to drop from scope for now (the YAML cases they feed would be marked expected-fail)? My suggestion: nothing is dropped, but M12 and the LLM steps wait.
+- **Q-P1 (added 2026-12-10, owner direction recorded; scope not yet decided).** The owner wants the agent to answer **basic pricing** questions itself and hand off only **custom** pricing (volume, discounts, terms, quotes in writing). This differs from the owner's own known-unknowns list of 2026-11-13 (`northstar/KNOWLEDGE_BASE.md`: "Pricing, plans, discounts, trials" -> a person). It needs: (a) the owner to supply and approve the basic pricing facts (none exist in the repo); (b) a decision on what counts as basic vs custom; (c) a knowledge entry replacing the known-unknown row. Until then the design shows placeholders, not numbers. Code today: `pricing_discussion` (attention) notifies the rep and the visitor gets a template, not an answer (`MAPPING.md` section 3).
 
 ## 7. What I can do next (not started)
 1. Write the golden KB fixture format and the topic list (no source changes).

@@ -27,6 +27,9 @@
 ## Milestones (update the case study at each)
 - [x] 2026-12-09 Trust map (canvas board 16), trust-signals spec, trust ratings in the review UI, case study section 5b
 - [x] 2026-12-09 Category map (canvas board 17, `evals/drafts/CATEGORY_MAP.md`): categories and relationships drafted from MAPPING.md and code
+- [x] 2026-12-10 Conversation UI patterns (canvas board 18): knowledge answer, pricing basic/custom, clarifying question, honest "I can't answer that"
+- [ ] **Decide Q-P1 (basic pricing):** supply and approve the basic pricing facts and say what counts as basic vs custom; the pricing pattern shows placeholders until then
+- [ ] Choose real answer-chip ranges for the clarifying question (board 18 uses examples) and a reply-time target for the "person online" variant
 - [x] 2026-12-09 End-to-end workflow map, canvas board 15 (steps 6 to 8 generic, not observed)
 - [x] 2026-12-08 Use-case fit and model-role note, and ARD, drafted (`evals/portfolio/`), retroactive and labelled
 - [x] 2026-12-08 Canvas board 14 (process review) and first version of the SME review UI (`evals/review_ui/`)
