@@ -1,6 +1,7 @@
 # Tasks
 
 ## Active
+- [ ] **Confirm the brand spelling** on board 18 ("Leadwise", as on `main`, vs "Leadwize" as typed) and approve patterns 5 and 6 (welcome and first answer)
 - [ ] **Confirm the scan-first page structure (board 13)**, then record the widget conversation (60 to 90 s, workspace beside it) and approve the hero headline
 - [ ] **Review `DESIGN_STORY.md`:** edit the *designed* dialogues to your wording, confirm the opening scene, and tell me which beats to write next
 - [ ] **Case study 3b: confirm the business metrics and add any real business context** (target customer numbers, response targets, rep capacity); fill the bracketed after-numbers when iteration 1 runs
