@@ -5,6 +5,7 @@
 - [ ] **Merge the widget PR into `main`** (owner go-ahead; `main` deploys to GitHub Pages) and re-create the Vercel project from `main`
 - [ ] Decide the long-term home of this branch (case-study branch that never merges), and whether `northstar/` paths in the docs should be renamed to `leadwise/`
 - [ ] **Review `evals/drafts/llm_seam/LLM_CONTRACT.md` open questions 1–6**, then give go-ahead (or not) to move the validator and gate into `intent-agent-v2/`
+- [ ] **Review `evals/drafts/llm_seam/SYSTEM_PROMPT_V1_CORE.md` questions 1–5** (voice, bubbles, language, persona block, versioning)
 - [ ] Add your own held-out phrasings to `evals/drafts/llm_seam/seam_heldout.json` (current set is not blind)
 - [ ] **Confirm personas A–F and give wording for A and F** (`evals/PLAN_V3_PERSONAS.md` P1)
 - [ ] **Read `evals/IMPACT_ANALYSIS.md`, then decide iteration 1 scope** (new held-out items; whether negotiation/commitment/contract rules are in; which decisions in section 0 to resolve first)
@@ -25,6 +26,7 @@
 - [ ] Iteration 2: handoff_type and terminal outcome in trace
 - [ ] Iteration 3: memory + qualification spine (qualified and relay paths)
 - [ ] Iteration 4: knowledge router
+- [x] 2026-12-14 System prompt v1 stable core drafted, no LLM (`evals/drafts/llm_seam/SYSTEM_PROMPT_V1_CORE.md`)
 - [ ] Iteration 5: LLM-as-a-judge run on config A replies
 - [ ] Iterations 6–7: LLM extraction and phrasing prototypes (after rules)
 - [ ] Principles page (after requirements consolidation is final)
