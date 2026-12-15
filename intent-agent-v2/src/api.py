@@ -37,6 +37,7 @@ from src.domain.session_state import (
     has_open_human_intervention,
     hydrate_mode_machine,
     decision_traces,
+    terminal_record,
     open_interventions,
     rep_notices,
     pending_relay_drafts,
@@ -211,6 +212,8 @@ class ContextResponse(BaseModel):
     rep_notices: List[Dict[str, Any]] = []
     # Rep-internal: why each recent turn was answered / held / drafted.
     decision_trace: List[Dict[str, Any]] = []
+    # Rep-internal: session-level terminal outcome so far (iteration 2).
+    terminal: Dict[str, Any] = {}
 
 
 class BriefResponse(BaseModel):
@@ -322,6 +325,7 @@ def get_context(lead_id: str) -> ContextResponse:
         pending_relay_drafts=pending_relay_drafts(ctx.metadata),
         rep_notices=rep_notices(ctx.metadata),
         decision_trace=decision_traces(ctx.metadata),
+        terminal=terminal_record(ctx.metadata),
     )
 
 

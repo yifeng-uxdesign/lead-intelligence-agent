@@ -27,6 +27,13 @@ entry that says what changed and why, and mark the old one `superseded`.
 
 ## Log
 
+### 2026-12-15 — Decision: finish rules and missing features before prompts or LLM work
+**Context:** The owner asked what prompt v1 is for (config B phrasing vs C interpretation), whether the LLM could judge trust state and qualification, and whether rules and missing features affect that.
+**Finding (inferred from the eval and plan):** B needs allowed moves (M9), approved facts (M4) and memory (M3); C needs signal fields (34 of 44 scenario signals have no field) and settled label definitions; an LLM judge of state or qualification needs the criteria and tests the missing features define.
+**Decision (owner, in chat):** complete the rules and missing features first. Prompt v1 core stays a draft; no LLM work.
+**Open (not decided):** may the LLM propose or decide trust state and qualification (Option B "LLM proposes, code decides, disagreements logged" was described, not chosen).
+**Written now:** iteration 2 (`handoff_type`, terminal record) in `intent-agent-v2/`, logged in `evals/ITERATIONS.md`. Iterations 3 and 4 wait on the owner's answers (Q-H1, Q-Q1, Q-Q2, Q-K1, KB entries).
+
 ### 2026-12-09 — Trust: reframe, trust map, separate trust-signals record
 **Context:** The owner built the trust state machine to build trust with customers and asked what earns trust and whether the architecture can achieve it.
 **Finding (from code):** the state machine models the visitor's mindset stage and selects posture; its `trust_score` is sentiment mapped to 0.82 / 0.55 / 0.28 (`signal_adapters.py:72-81`), so it cannot show earned trust. Architecture direction supports trust (code owns promises, fail-closed delivery, handoff as architecture), but the build protects trust (honesty) better than it earns it (ability: no approved knowledge, router or memory; grey-area recognition weak, original held-out 1 of 14).

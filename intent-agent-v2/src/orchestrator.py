@@ -42,6 +42,7 @@ from src.domain.decision_trace import (
     INTERVENTION_OPENED,
     DecisionTrace,
     TriggerHit,
+    handoff_type_for,
     outcome_for_delivery_status,
 )
 from src.domain.session_state import (
@@ -50,6 +51,7 @@ from src.domain.session_state import (
     KEY_HOLDING_FOLLOW_UPS,
     KEY_REPEAT_STREAK,
     append_decision_trace,
+    update_terminal,
     discard_relay_drafts,
     first_open_human_trigger,
     has_open_human_intervention,
@@ -602,6 +604,7 @@ def run_turn(
         loop_guard_applied=loop_guard_applied,
     )
     append_decision_trace(ctx.metadata, trace.to_dict())
+    update_terminal(ctx.metadata, trace.to_dict())
     store.save(ctx)
 
     return OrchestrationResult(
@@ -671,6 +674,7 @@ def _build_trace(
         primary_class=hits[0].trigger_class if hits else None,
         intervention_action=action,
         intervention_trigger=which,
+        handoff_type=handoff_type_for(action),
         rep_notified=bool(notified),
         rep_notified_reason=why,
         mode=mode.value,

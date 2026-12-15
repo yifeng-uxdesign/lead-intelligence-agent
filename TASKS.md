@@ -51,7 +51,7 @@
 - [x] 2026-12-02 Code↔LLM contract, response validator, interpretation gate and seam tests drafted, no LLM (`evals/drafts/llm_seam/`)
 - [x] 2026-11-23 Consolidated requirements from three postings; case study drafted
 - [x] 2026-12-02 Iteration 1: rule fixes, re-run, log (132 failed checks from 146; competitor/HubSpot part deferred, see `evals/ITERATIONS.md`)
-- [ ] Iteration 2: handoff_type and terminal outcome in trace
+- [x] 2026-12-15 Iteration 2: handoff_type and terminal outcome in trace (no pass-rate change; `relay`/`qualified` reserved, not emitted)
 - [ ] Iteration 3: memory + qualification spine (qualified and relay paths)
 - [ ] Iteration 4: knowledge router
 - [x] 2026-12-14 System prompt v1 stable core drafted, no LLM (`evals/drafts/llm_seam/SYSTEM_PROMPT_V1_CORE.md`)
@@ -61,6 +61,8 @@
 
 - [ ] **Decide the deferred part of iteration 1:** HubSpot/"we use" as competitor cue (needs a reply selector) and whether Salesforce counts as a competitor; also whether iteration 1 should now cover negotiation/commitment/contract phrasing (original held-out 9/22)
 - [ ] **Go-ahead and answers for iterations 2–4** (Q-H1 to Q-H4, Q-K1 to Q-K3, Q-Q1, Q-Q2 in `evals/PLAN_BEHAVIOR_LAYER.md`)
+
+- [ ] **Decision (owner, 2026-12-15) in effect: finish rules and missing features before prompts or LLM.** Next unblocked step needs answers to Q-H1, Q-Q1, Q-Q2 (iteration 3) and Q-K1 plus approved KB entries (iteration 4); also open: who may judge trust state and qualification (LLM proposes vs code decides)
 
 ## Waiting on
 - [ ] Model API key and network access (needed for iteration 5 onward)

@@ -230,3 +230,46 @@ def test_follow_up_holding_copy_rotates_and_is_approved(deps):
     assert all(r in APPROVED_HOLDING_RESPONSES for r in replies)
     assert all(a != b for a, b in zip(replies, replies[1:]))
     assert len(set(replies[:3])) == 3 and replies[3] == replies[0]
+
+
+# --- Iteration 2: handoff_type per turn and the session terminal record ---------
+
+def test_handoff_type_alert_only_while_a_person_is_needed(deps):
+    from src.domain.decision_trace import HANDOFF_ALERT, HANDOFF_NONE
+    t1 = turn(deps, "Can I talk to a real person?").decision_trace
+    t2 = turn(deps, "ok thanks").decision_trace          # carried over: still waiting for a person
+    assert t1.handoff_type == HANDOFF_ALERT and t2.handoff_type == HANDOFF_ALERT
+
+
+def test_notice_only_triggers_are_not_handoffs(deps):
+    from src.domain.decision_trace import HANDOFF_NONE
+    t = turn(deps, "What does it cost to pilot this?").decision_trace
+    assert t.rep_notified and t.handoff_type == HANDOFF_NONE
+    t = turn(deps, "Tell me more about how this works.", lead="L2").decision_trace
+    assert t.handoff_type == HANDOFF_NONE
+
+
+def test_relay_and_qualified_are_reserved_not_emitted(deps):
+    from src.domain.decision_trace import HANDOFF_QUALIFIED, HANDOFF_RELAY
+    msgs = ["Tell me more.", "We get 3,000 leads a month and I'm ready to move forward.",
+            "Can I talk to a real person?", "this is ridiculous, you keep ignoring me"]
+    for i, m in enumerate(msgs):
+        t = turn(deps, m, lead=f"R{i}").decision_trace
+        assert t.handoff_type not in (HANDOFF_RELAY, HANDOFF_QUALIFIED)
+
+
+def test_terminal_record_tracks_first_handoff_and_fallbacks(deps):
+    from src.domain.session_state import terminal_record
+    d, _ = deps
+    turn(deps, "Tell me more about how this works.")
+    assert terminal_record(d["store"].get("L1").metadata)["outcome"] == "none"
+    turn(deps, "Can I talk to a real person?")
+    turn(deps, "also, one more thing")
+    t = terminal_record(d["store"].get("L1").metadata)
+    assert t["outcome"] == "human_handoff_on_trigger" and t["reached_at_turn"] == 2
+    assert t["trigger"] == "human_request" and t["turns"] == 3
+
+
+def test_handoff_type_is_in_the_serialized_trace_and_explanation(deps):
+    t = turn(deps, "Can I talk to a real person?").decision_trace.to_dict()
+    assert t["handoff_type"] == "alert" and "handoff type: alert" in t["explanation"]

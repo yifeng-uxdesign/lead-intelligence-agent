@@ -29,6 +29,7 @@ KEY_OUTBOX: Final[str] = "customer_outbox"
 # substitution) and how many times in a row it would have repeated.
 KEY_LAST_BASE_RESPONSE: Final[str] = "last_base_response"
 KEY_REPEAT_STREAK: Final[str] = "repeat_streak"
+KEY_TERMINAL: Final[str] = "terminal"
 # Follow-up holding replies sent since the current intervention opened (picks the variant).
 KEY_HOLDING_FOLLOW_UPS: Final[str] = "holding_follow_ups"
 # Context / attention triggers the rep has already been told about (dedup).
@@ -233,3 +234,35 @@ def drain_outbox(metadata: dict[str, Any]) -> List[Dict[str, Any]]:
     items = list(metadata.get(KEY_OUTBOX, []))
     metadata[KEY_OUTBOX] = []
     return items
+
+
+# ---------------------------------------------------------------------------
+# Session terminal record (iteration 2; schema: evals/drafts/TRACE_SCHEMA.md)
+#
+# What the code can know today: whether a person was needed (an intervention
+# opened) and how many replies were loop-breaker substitutions. It cannot yet
+# know ``qualified_handed_to_rep``, ``disqualified`` or ``informational_only``
+# (no qualification state, no session close), so those are never emitted.
+# ---------------------------------------------------------------------------
+
+TERMINAL_NONE = "none"                              # no terminal outcome reached (yet)
+TERMINAL_HUMAN_HANDOFF = "human_handoff_on_trigger"
+
+
+def update_terminal(metadata: dict[str, Any], trace: Dict[str, Any]) -> Dict[str, Any]:
+    t = metadata.setdefault(
+        KEY_TERMINAL,
+        {"outcome": TERMINAL_NONE, "reached_at_turn": None, "trigger": None,
+         "fallback_count": 0, "turns": 0},
+    )
+    t["turns"] = max(int(t.get("turns", 0)), int(trace["turn"]))
+    if trace.get("loop_guard_applied"):
+        t["fallback_count"] = int(t.get("fallback_count", 0)) + 1
+    if t["outcome"] == TERMINAL_NONE and trace.get("intervention_action") == "opened":
+        t.update(outcome=TERMINAL_HUMAN_HANDOFF, reached_at_turn=trace["turn"],
+                 trigger=trace.get("intervention_trigger"))
+    return t
+
+
+def terminal_record(metadata: dict[str, Any]) -> Dict[str, Any]:
+    return dict(metadata.get(KEY_TERMINAL, {}))

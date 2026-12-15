@@ -35,6 +35,23 @@ INTERVENTION_ALREADY_OPEN = "already_open"   # same trigger re-fired while open
 INTERVENTION_CARRIED_OVER = "carried_over"   # open from an earlier turn, no new trigger
 
 
+# Iteration 2: what kind of handoff this turn is in (plan: PLAN_BEHAVIOR_LAYER 1.2).
+# ``alert`` = a person is needed (open intervention). ``none`` = no person needed, including
+# notice-only triggers (rep notified, agent keeps answering). ``qualified`` and ``relay``
+# are reserved: nothing emits them until the qualification state exists (M2) and the
+# owner decides what RELAY means (Q-H1), so a trace never claims one today.
+HANDOFF_NONE = "none"
+HANDOFF_ALERT = "alert"
+HANDOFF_RELAY = "relay"          # reserved, not emitted yet
+HANDOFF_QUALIFIED = "qualified"  # reserved, not emitted yet
+HANDOFF_TYPES = (HANDOFF_NONE, HANDOFF_ALERT, HANDOFF_RELAY, HANDOFF_QUALIFIED)
+
+
+def handoff_type_for(intervention_action: str) -> str:
+    """Today a person is *needed* exactly when an intervention is open (this turn or carried)."""
+    return HANDOFF_NONE if intervention_action == INTERVENTION_NONE else HANDOFF_ALERT
+
+
 @dataclass(frozen=True)
 class TriggerHit:
     """One trigger that fired this turn."""
@@ -54,6 +71,7 @@ class DecisionTrace:
     primary_class: Optional[str] = None
     intervention_action: str = INTERVENTION_NONE
     intervention_trigger: Optional[str] = None
+    handoff_type: str = HANDOFF_NONE
     rep_notified: bool = False
     rep_notified_reason: str = ""
     mode: str = ""
@@ -82,6 +100,7 @@ class DecisionTrace:
             lines.append("triggers: none fired")
         if self.intervention_action != INTERVENTION_NONE:
             lines.append(f"intervention: {self.intervention_action} ({self.intervention_trigger})")
+        lines.append(f"handoff type: {self.handoff_type}")
         lines.append(
             f"rep notified: {'yes' if self.rep_notified else 'no'} — {self.rep_notified_reason}"
         )

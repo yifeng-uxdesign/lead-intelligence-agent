@@ -102,7 +102,7 @@ Then the visitor adds a detail. Before the fix, every follow-up got the same sen
 
 **Why:** a request for a person overrides every other check, says it is an AI, promises nothing the agent cannot do, and never ends the conversation on a dead sentence. **Rep sees:** an alert with the trigger, the response target and the conversation. **Test:** recognised in every scenario; no repeated holding copy.
 
-## 5. How I knew: five beats where a test changed my mind
+## 5. How I knew: six beats where a test changed my mind
 
 *Each beat: what I believed, what the test showed, what I changed.*
 
@@ -116,9 +116,11 @@ Then the visitor adds a detail. Before the fix, every follow-up got the same sen
 
 **Beat 5: Copy is part of the contract.** The first time I added approved follow-up wording, six checks failed: the audit that scans every reply for forbidden claims had enumerated only the old sentence. The invariant was right and the test coverage was wrong; I fixed the coverage, not the expectation *(measured)*. New wording must enter the approved bank in the same change.
 
-**[Beat 6: the qualification spine (memory, signals, relay).]** *(planned: write after iteration 3 with before-and-after numbers.)*
-**[Beat 7: the knowledge router, and the judge.]** *(planned: write after iteration 4 and the LLM-as-judge run, including how well the judge agrees with my own labels.)*
-**[Beat 8: the language model's job.]** *(planned: where an LLM helps (recognising paraphrases, phrasing within a contract) and where it must not decide; compare with the rule baseline.)*
+**Beat 6: A trace that only says what the code knows.** Iteration 2 gave every turn a `handoff_type` (alert, relay, qualified, none) and every session a terminal record. The temptation was to emit all four. Today the code can only know two things: a person is needed (an open intervention) or not. It has no qualification state, and what RELAY should mean is still my open question, so `relay` and `qualified` are reserved and **nothing emits them** *(from code; a test asserts it)*. Notice-only triggers such as pricing interest are `none` with a rep notice, not handoffs. Same for the session record: it can say "a person was needed at turn 2" but cannot yet say "qualified" or "disqualified". The eval result was the point: 132 failed checks before and after, no check flipped, conformance and both held-out sets unchanged *(measured)*. This iteration added vocabulary, not behavior. **Lesson: do not let the trace be more confident than the system.**
+
+**[Beat 7: the qualification spine (memory, signals, relay).]** *(planned: write after iteration 3 with before-and-after numbers.)*
+**[Beat 8: the knowledge router, and the judge.]** *(planned: write after iteration 4 and the LLM-as-judge run, including how well the judge agrees with my own labels.)*
+**[Beat 9: the language model's job.]** *(planned: where an LLM helps (recognising paraphrases, phrasing within a contract) and where it must not decide; compare with the rule baseline.)*
 
 ## 6. What the work taught me (candidate principles)
 1. **Decide who speaks before deciding what to say.**
