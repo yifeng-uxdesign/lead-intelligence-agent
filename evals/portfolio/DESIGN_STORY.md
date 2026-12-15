@@ -43,7 +43,7 @@ Two ideas came out of that.
 
 **Three kinds of handoff, not one.** A single "escalate" button hides three different situations:
 - **Alert:** a person is needed now (a request for a human, frustration, a commitment the bot must not make). The visitor hears approved wording that says it is an AI and that a person will follow up.
-- **Relay:** the agent cannot tell whether this is a good lead, so a rep decides. It does not pretend to qualify, and it does not push.
+- **Relay:** the agent cannot tell whether this is a good lead, or cannot answer a question accurately. It does not pretend. It tells the visitor plainly that a person on the team will follow up, invites them to leave a way to reach them, and sends the rep a note with what it knows and the evidence for it, while the conversation continues *(owner decision 2026-12-15; designed, not built; an earlier version of this bullet described rep approval of drafts)*.
 - **Qualified:** the evidence is there; the lead goes to the account executive with a brief that shows where each fact came from.
 
 **Honesty as a rule you can test.** For security, compliance, pricing and accountability the agent first looks for an approved answer. If there is none, it says plainly that a person will answer, and it alerts them. It never fills the gap with a confident guess.
