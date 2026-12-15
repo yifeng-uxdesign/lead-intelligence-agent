@@ -160,6 +160,12 @@ Please answer or redirect; I will not assume them.
 | Q-P1 | **Not answered** (basic vs custom pricing, and the facts) | Pricing stays a placeholder | open |
 | Q-P2 | a. inline card acceptable alongside the cluster; b. ask how to reach them when they want to talk to a person (R18 wins over R42); c. yes; d. yes, prefill from the chat | a, b, d as read. c: "yes" does not give the volume ranges or a reply-time target | **F7** need the actual ranges and target; a reply-time target also collides with R32 |
 
+**Follow-up answers, 2026-12-15 (owner, via question prompt; resolves F3 partly, F4 and F6):**
+- **Relay model (resolves the mode question under F1/F2 context):** `relay` is a new `handoff_type` and trigger. The approval-gate `CollaborationMode.RELAY` and its tests stay untouched. The relay mode stays AUTONOMOUS.
+- **F4 resolved:** security and compliance is **recorded only**. It is captured when mentioned and shown to the rep; `qualified` does not wait for it. Required for `qualified` is therefore Q-1, Q-2, Q-4, Q-5 plus budget, timeline, who decides and decision process.
+- **F6 resolved, and this changes the earlier Q-Q3 answer:** when a disqualifier is clear, the agent **honestly tells the customer the product could not meet their need**, whether or not they are leaving. Tone: soft and polite, respects their time, and invites them to come back if anything changes on their side. This supersedes the earlier "only when the customer leaves without contact details" condition and matches soul value 3 and R45. **[inferred]** it also means no contact ask once a disqualifier is clear (R45); please correct me if you still want contact requested.
+- **Still open:** F1 (wording without a time promise), F2 (agent keeps conversing in relay, assumed yes), F3 (D4 unchanged), F5 (leave-intent signal source), F7 (volume ranges, reply-time target), Q-K2, Q-P1.
+
 **What this unlocks.** Iteration 3 (memory M3, signal fields and evaluator M2, contact and leave intent M8, relay trigger M6, terminal outcomes M7) can be specified. Iteration 4 (router, M4) can be built against a fixture. **Still open:** Q-K2, Q-P1, F1 to F7, and the open points in `drafts/QUALIFICATION_CRITERIA.md` (D-4 fixture, free-mail contacts, size bands).
 
 ## 7. What I can do next (not started)

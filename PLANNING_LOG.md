@@ -32,6 +32,7 @@ entry that says what changed and why, and mark the old one `superseded`.
 **Decisions (owner):** relay = tell the customer a person will follow up, ask for contact and notify the rep with evidence while the agent continues; an explicit human request always becomes alert; a KB miss = acknowledge it does not know and alert the rep; no turn limit on collecting signals; required for `qualified` = all criteria except the scorecard plus the five readiness fields; the agent may tell a customer they are not a fit, only when the customer leaves without leaving contact; nothing dropped from scope; inline contact card acceptable.
 **Not answered:** Q-K2 (who approves KB entries, which of K01 to K15), Q-P1 (basic pricing).
 **Flagged for the owner (not resolved):** promising "soon" vs R32; mapping to the old RELAY mode; security/compliance as required; disqualification only at exit vs soul value 3 and R45; leave-intent signal source; volume ranges and reply-time target.
+**Follow-up (same day):** relay is a new handoff type and the approval-gate RELAY mode stays; security/compliance is record-only; when a disqualifier is clear the agent tells the customer honestly and politely, even if they stay (supersedes the 'only at exit' part of the Q-Q3 answer).
 **No code changed this entry.**
 
 ### 2026-12-15 — Decision: finish rules and missing features before prompts or LLM work
