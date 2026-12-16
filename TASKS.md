@@ -67,7 +67,7 @@
   - [x] 2026-12-16 backend-connected widget mode (`?backend=URL`; 54/54 widget tests; e2e run clean)
   - [ ] F-b: naming HubSpot skips the selector (seen live) -> candidate fix, needs owner go-ahead
   - [x] 2026-12-16 scripted handoff asks for contact directly (captureContact; 55/55 widget tests)
-  - [ ] owner: confirm 2 changed widget tests; approve direct-contact copy on handoff screens
+  - [x] 2026-12-16 owner approved direct-contact handoff copy and the 2 changed widget tests
   - [ ] owner: `main` still has the old `web/` widget with the cue lines and "simulated" wording
   - [ ] owner: approve contact question, idle copy; confirm the replaced contact test
   - [ ] investigate recorded conformance baseline (0.45) vs fresh run (0.636) before re-recording
