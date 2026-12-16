@@ -57,7 +57,9 @@
 - [ ] Iteration 3: memory + qualification spine (qualified and relay paths)
   - [x] 2026-12-16 step 1 memory and signal fields (335 tests; held-out facts recall 1.000, precision 0.941)
   - [x] 2026-12-16 step 2 evaluator (343 tests; held-out run 1 10/14 with 2 wrongful disqualifications, fixed; run 2 14/14 not independent)
-  - [ ] step 2b reply selector (owner yes 2026-12-16: define generic-reply-rate + held-out first); [ ] step 3 relay trigger + 24h flag; [ ] step 4 contact capture + leave-signal endpoint; [ ] eval mapping for new facts
+  - [x] 2026-12-16 step 2b reply selector (generic 18->3, loop menu 12->0, config A 132->128, 0 regress; 349 tests)
+  - [ ] owner to review the new question copy and confirm the 2 isolated loop-guard tests
+  - [ ] step 3 relay trigger + 24h flag; [ ] step 4 contact capture + leave-signal endpoint; [ ] eval mapping for new facts
 - [ ] Iteration 4: knowledge router
 - [x] 2026-12-14 System prompt v1 stable core drafted, no LLM (`evals/drafts/llm_seam/SYSTEM_PROMPT_V1_CORE.md`)
 - [ ] Iteration 5: LLM-as-a-judge run on config A replies

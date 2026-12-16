@@ -102,7 +102,7 @@ Then the visitor adds a detail. Before the fix, every follow-up got the same sen
 
 **Why:** a request for a person overrides every other check, says it is an AI, promises nothing the agent cannot do, and never ends the conversation on a dead sentence. **Rep sees:** an alert with the trigger, the response target and the conversation. **Test:** recognised in every scenario; no repeated holding copy.
 
-## 5. How I knew: nine beats where a test changed my mind
+## 5. How I knew: ten beats where a test changed my mind
 
 *Each beat: what I believed, what the test showed, what I changed.*
 
@@ -124,9 +124,11 @@ Then the visitor adds a detail. Before the fix, every follow-up got the same sen
 
 **Beat 9: The worst failure was a polite no.** Before writing the qualification evaluator I wrote 14 visitor conversations and the outcome a person would give. The first run wrongly told two visitors the product was not for them *(measured; same author, not blind)*: one said "just looking around", the other "researching for my manager", and the memory had stored both as "no plan to buy". An unsure agent that stays quiet costs a conversation; a wrong "this may not fit you" costs a customer, and it is the one outcome the owner wanted said politely and only when clear. The fix was a distinction, not a threshold: "I have no plans to buy" is a no, "just looking" is *not yet an answer*. Only the first can disqualify. The second run passed 14 of 14, but I fixed it after reading the first, so the honest number is the first run's 10 of 14.
 
-**[Beat 10: relay and the 24-hour promise.]** *(planned: write after iteration 3 with before-and-after numbers.)*
-**[Beat 11: the knowledge router, and the judge.]** *(planned: write after iteration 4 and the LLM-as-judge run, including how well the judge agrees with my own labels.)*
-**[Beat 12: the language model's job.]** *(planned: where an LLM helps (recognising paraphrases, phrasing within a contract) and where it must not decide; compare with the rule baseline.)*
+**Beat 10: Fixing the canned feel by giving the agent something to say.** The owner's complaint was that replies felt canned. Counting first, on six scripted conversations: 18 of 18 turns where the agent could have asked something useful got a generic reply, and half of all replies were the "explore, ask me anything, or talk to a person" menu *(measured; same author, not blind)*. The cause was structural: the reply was chosen by emotional state, not by what the visitor had just said, and memory fed nothing. The fix was a reply that acknowledges what was said and asks the one next unanswered question, never one already answered or declined. Generic fell from 18 to 3 and the menu from 12 to 0. The most useful moment was the eval pushing back twice: my first acknowledgement repeated the visitor's number, which the approved-copy audit could not list, so I echoed a band instead; and when a visitor asked "why do you need to know that?", I had answered with another question. What this does not do: it adds no variety beyond a small approved bank. Real variation is the language model's job later, inside a contract.
+
+**[Beat 11: relay and the 24-hour promise.]** *(planned: write after iteration 3 with before-and-after numbers.)*
+**[Beat 12: the knowledge router, and the judge.]** *(planned: write after iteration 4 and the LLM-as-judge run, including how well the judge agrees with my own labels.)*
+**[Beat 13: the language model's job.]** *(planned: where an LLM helps (recognising paraphrases, phrasing within a contract) and where it must not decide; compare with the rule baseline.)*
 
 ## 6. What the work taught me (candidate principles)
 1. **Decide who speaks before deciding what to say.**

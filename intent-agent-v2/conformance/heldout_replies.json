@@ -1,0 +1,11 @@
+{
+  "description": "Iteration 3 step 2b. Scripted visitor conversations for the reply-selector metrics. Written BEFORE the selector. Report-only, same author as the rules, not blind. No expected reply text: the runner measures three things from the replies the agent actually sent. See run_heldout_replies.py for the definitions.",
+  "conversations": [
+    {"id": "R1-engaged", "messages": ["Hi", "I'm curious how this works for qualifying leads.", "We use HubSpot and get about 300 inquiries a month.", "Not sure about budget yet.", "We want to start this quarter."]},
+    {"id": "R2-answers-fast", "messages": ["Tell me about your product.", "We use Salesforce.", "About 500 a month.", "I decide myself.", "We'd do a demo, then a pilot."]},
+    {"id": "R3-declines", "messages": ["What does this do?", "I'd rather not say how many inquiries we get.", "Okay, go on.", "Fine."]},
+    {"id": "R4-hesitant", "messages": ["I'm not sure this is for us.", "We have a small team.", "Not sure."]},
+    {"id": "R5-asks-first", "messages": ["How does pricing work?", "We use HubSpot.", "Thanks."]},
+    {"id": "R6-terse", "messages": ["ok", "ok", "ok", "ok"]}
+  ]
+}

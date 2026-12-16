@@ -46,6 +46,7 @@ from src.domain.decision_trace import (
     outcome_for_delivery_status,
 )
 from src.domain.session_state import (
+    KEY_TURN_COUNT,
     KEY_COLLABORATION_MODE,
     KEY_LAST_BASE_RESPONSE,
     KEY_HOLDING_FOLLOW_UPS,
@@ -67,6 +68,7 @@ from src.domain.session_state import (
 )
 from src.domain.trigger_catalog import HandoffTriggerType, TriggerClass, rep_brief_key_for_handoff
 from src.rep_layer.rep_assist_engine import AlertBrief, RepAssistEngine
+from src.customer_layer.question_policy import select_discovery_reply
 from src.domain.qualification import evaluate_qualification
 from src.domain.lead_facts import clear_pending_question, pending_question, record_fact
 from src.signals.fact_extractor import extract_facts
@@ -257,6 +259,7 @@ def run_customer_response_path(
     lead_signals: LeadSignals,
     fit_criteria: Optional[FitCriteria] = None,
     notice_trigger: Optional[str] = None,
+    visitor_text: str = "",
 ) -> str:
     """Generate the next customer-visible message (warm, non-pushy).
 
@@ -300,6 +303,16 @@ def run_customer_response_path(
 
     if fit_confirmed:
         context.metadata.pop("fit_mismatch_detected", None)
+
+    # Iteration 3 step 2b: answer what the visitor said and ask the one next open question
+    # before falling back to the state template. Not used when a notice topic is in play.
+    if not notice_trigger and not lead_signals.identity_question:
+        picked = select_discovery_reply(
+            context.metadata, trust_state, int(context.metadata.get(KEY_TURN_COUNT, 0)), visitor_text
+        )
+        if picked is not None:
+            context.metadata["_selector_field"] = picked[1]
+            return picked[0]
 
     return engine.generate_response(
         context,
@@ -551,6 +564,7 @@ def run_turn(
         )
         ctx.metadata[KEY_HOLDING_FOLLOW_UPS] = 0 if newly_opened else follow_up_index + 1
     else:
+        ctx.metadata.pop("_selector_field", None)
         base_text = run_customer_response_path(
             customer_engine,
             ctx,
@@ -558,6 +572,7 @@ def run_turn(
             lead_signals,
             fit_criteria=fit_criteria,
             notice_trigger=notice_hits[0].trigger_type if notice_hits else None,
+            visitor_text=raw_message,
         )
         agent_text = guard_against_repetition(
             ctx.metadata,
@@ -579,6 +594,9 @@ def run_turn(
         if decision.customer_gets_agent_text:
             customer_message = agent_text
             response_source = "agent"
+            asked_field = ctx.metadata.get("_selector_field")
+            if asked_field:
+                response_source = "agent:ask:" + str(asked_field)
         elif decision.status == DeliveryStatus.PENDING_APPROVAL:
             # RELAY: the draft goes to the rep, never to the customer.
             pending_draft = agent_text

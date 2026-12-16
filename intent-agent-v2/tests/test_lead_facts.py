@@ -39,3 +39,11 @@ def test_extractor_reads_statements_not_questions() -> None:
 def test_extractor_email_is_not_split_by_sentence_rules() -> None:
     got = {f.field: f for f in extract_facts("Reach me at jo@acme.com please.")}
     assert "contact_email" in got or any("email" in k for k in got)
+
+
+def test_named_non_answers_close_their_own_field() -> None:
+    got = {f.field: f.status for f in extract_facts("Not sure about budget yet.")}
+    assert got["budget"] == "unknown"
+    got = {f.field: f.status for f in extract_facts("I'd rather not say how many inquiries we get.")}
+    assert got["inquiry_volume_band"] == "declined"
+    assert not extract_facts("We have budget approved.") or all(f.status == "stated" for f in extract_facts("We have budget approved."))

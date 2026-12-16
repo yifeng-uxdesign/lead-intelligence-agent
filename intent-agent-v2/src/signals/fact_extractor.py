@@ -16,6 +16,8 @@ import re
 from dataclasses import dataclass
 from typing import Any, List, Optional
 
+from src.domain.lead_facts import STATUS_DECLINED, STATUS_UNKNOWN
+
 _TOOLS = ("salesforce|hubspot|pipedrive|zoho|dynamics|close\\.com|copper|freshsales|"
           "insightly|monday sales crm|sugar\\s?crm|nutshell")
 _FREEMAIL = frozenset({"gmail.com", "googlemail.com", "yahoo.com", "outlook.com", "hotmail.com",
@@ -236,6 +238,28 @@ def _declined_contact(s: str) -> List[Fact]:
 _STATEMENT_ONLY = (_volume, _crm, _size, _budget, _timeline, _who_decides, _process, _region)
 
 
+_NAMED_FIELDS = {
+    "budget": r"budget|funding|spend",
+    "timeline": r"timing|timeline|time ?frame|when we (?:would )?start",
+    "inquiry_volume_band": r"how many (?:inquiries|leads)|inquiry volume|volume|numbers?",
+    "who_decides": r"who (?:decides|signs off|approves)|decision[- ]makers?",
+}
+_NAMED_UNKNOWN = r"(?:not (?:really )?sure|unsure|don'?t (?:really )?know|no idea|not clear|undecided)"
+_NAMED_DECLINE = r"(?:rather not (?:say|share|discuss)|prefer not to (?:say|share|discuss)|can'?t share|not able to share)"
+
+
+def _named_non_answers(text: str):
+    out = []
+    for fld, words in _NAMED_FIELDS.items():
+        for status, lead in ((STATUS_UNKNOWN, _NAMED_UNKNOWN), (STATUS_DECLINED, _NAMED_DECLINE)):
+            m = (re.search(rf"\b{lead}\b[^.?!]{{0,30}}\b(?:{words})\b", text, re.I)
+                 or re.search(rf"\b(?:{words})\b[^.?!]{{0,20}}\b(?:is|are)?\s*{lead}\b", text, re.I))
+            if m:
+                out.append((fld, m.group(0), status))
+                break
+    return out
+
+
 def extract_facts(text: str, *, pending_field: Optional[str] = None) -> List[Fact]:
     facts: List[Fact] = []
     for s in _sentences(text):
@@ -246,6 +270,12 @@ def extract_facts(text: str, *, pending_field: Optional[str] = None) -> List[Fac
         facts += _declined_contact(s)
     # Contact details run on the whole message: splitting on "." cuts an email address apart.
     facts += _contact(text)
+
+    # "Not sure about budget", "rather not say how many inquiries": the answer names its own field,
+    # so it closes that question even when we did not just ask it (R39: unknown is an answer).
+    for fld, word, status in _named_non_answers(text):
+        if not any(f.field == fld for f in facts):
+            facts.append(Fact(fld, None, word, status=status))
 
     if pending_field and not any(f.field == pending_field for f in facts):
         if _REFUSAL.search(text):

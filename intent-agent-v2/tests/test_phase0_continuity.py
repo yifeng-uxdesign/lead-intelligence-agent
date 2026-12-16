@@ -49,7 +49,16 @@ def test_vague_replies_never_get_identical_consecutive_responses(deps) -> None:
         assert prev != cur, f"verbatim repeat: {cur[:60]!r}"
 
 
-def test_first_response_is_the_normal_script_and_loop_starts_on_first_repeat(deps) -> None:
+def _without_selector(monkeypatch) -> None:
+    """Iteration 3 step 2b: the discovery selector now answers vague turns with a question, so the
+    state-template loop these two tests exercise only occurs once the selector has nothing to ask.
+    Isolate the loop guard (expectations unchanged). Owner-visible change, logged in ITERATIONS.md."""
+    import src.orchestrator as orch
+    monkeypatch.setattr(orch, "select_discovery_reply", lambda *a, **k: None)
+
+
+def test_first_response_is_the_normal_script_and_loop_starts_on_first_repeat(deps, monkeypatch) -> None:
+    _without_selector(monkeypatch)
     r1 = turn(deps, "ok")
     r2 = turn(deps, "hmm")
     assert r1.customer_message not in LOOP_BREAKERS
@@ -64,8 +73,9 @@ def test_no_aba_loop_between_script_and_loop_breaker(deps) -> None:
     assert script not in msgs[1:], "scripted question must not reappear while the loop continues"
 
 
-def test_loop_breaker_offers_a_human_and_accepting_it_triggers_handoff(deps) -> None:
+def test_loop_breaker_offers_a_human_and_accepting_it_triggers_handoff(deps, monkeypatch) -> None:
     """The escape hatch must work: the invitation wording is something the extractor honors."""
+    _without_selector(monkeypatch)
     turn(deps, "ok"); r = turn(deps, "hmm")
     assert "talk to a person" in r.customer_message
     accept = turn(deps, "talk to a person")

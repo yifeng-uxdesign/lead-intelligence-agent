@@ -18,6 +18,7 @@ from src.core.lead_context import LeadContext
 from src.customer_layer import behavior_engine as be
 from src.customer_layer import fallback_variants as fv
 from src.customer_layer import holding_responses as hr
+from src.customer_layer import question_policy as qp
 from src.customer_layer.trust_state_machine import TrustState
 from src.orchestrator import NOTICE_TOPIC_PHRASES
 
@@ -48,6 +49,9 @@ def bank_items() -> List[Tuple[str, str]]:
                     items.setdefault(t, f"holding_responses:{hr.holding_copy_id(trig, follow_up=fu, follow_up_index=idx)}|idq={idq}")
     for i, t in enumerate(fv.LOOP_BREAKERS, 1):
         items.setdefault(t, f"fallback_variants:LOOP_BREAKERS[{i}]")
+    # iteration 3 step 2b: discovery questions and acknowledgements (coverage change, no expectation edited)
+    for t in qp.all_approved_texts():
+        items.setdefault(t, "question_policy")
     return [(src, text) for text, src in items.items()]
 
 
