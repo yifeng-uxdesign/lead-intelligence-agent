@@ -76,7 +76,8 @@
 - [x] 2026-12-16 Iteration 4a: knowledge router + question guard, fixture KB (370 tests; question held-out 10 -> 0 asked; only 2 of 10 answered)
   - [x] 2026-12-16 qualitative assessment (13/27 pass; ceiling estimate ~21 with rules)
   - [x] 2026-12-16 router gap fixed (held-out 2 -> 10 of 10); six interruptions tested (11 -> 18 of 18, my criteria); repair module (372 tests)
-  - [ ] owner: approve the repair copy in the backend; pricing-depends-on-scope wording; Q-P2b (ask how to reach them on a human request)
+  - [x] 2026-12-16 owner approved the repair copy and the pricing-depends-on-scope sentence (added)
+  - [ ] Q-P2b (ask how to reach them on a human request)
   - [ ] owner: decide human-hold exit (D2), fit-mismatch criteria beyond region/budget, pricing-scope wording; reconcile S3 expected terminal with the disqualification rule
   - [ ] owner: approve/extend KB entries (K01-K15 are draft) and the kb_miss wording; decide whether one miss should relay
   - [ ] KB coverage: near-miss questions become relays; widen matching only with a new held-out first

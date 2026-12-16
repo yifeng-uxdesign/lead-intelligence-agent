@@ -25,10 +25,10 @@ from src.customer_layer.question_policy import is_visitor_question
 
 _KB_PATH = os.path.join(os.path.dirname(__file__), "fixture_kb.json")
 
-# Owner-confirmed "known unknowns" sentences (KNOWLEDGE_BASE.md). Patterns are proposed by me (narrow).
+# Owner-confirmed "known unknowns" sentences (KNOWLEDGE_BASE.md); the pricing sentence about scope was approved by the owner on 2026-12-16. Patterns are proposed by me (narrow).
 _EXTRA_UNVERIFIED = [
     ("kb_pricing", r"\b(price|prices|pricing|cost|costs|how much|plans?|discounts?|free trial|trial|per (seat|user|month))\b",
-     "I don't have verified pricing, and I won't guess. A person on the team can tell you."),
+     "I don't have verified pricing, and I won't guess. A person on the team can tell you. Pricing usually depends on the scope, like how many inquiries you handle and what you need it to do, so a person can give you a number that fits your situation."),
     ("kb_security", r"\b(security|secure|safe|privacy|compliance|complian\w+|gdpr|soc ?2|iso ?27001|data (storage|retention|residency|location)|retention|encrypt\w*|stored|hosted|hosting)\b",
      "That's one a person should answer directly, so you get it right."),
     ("kb_setup", r"\b(set ?up|implementation|implement|onboarding|roll.?out|go.?live|how long (does|would|will) (it|this|setup|implementation))\b",

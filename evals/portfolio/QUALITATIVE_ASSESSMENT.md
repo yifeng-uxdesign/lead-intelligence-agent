@@ -53,6 +53,8 @@ Deterministic config A checks (the scenario YAML) agree in direction: 286 pass, 
 ## 3b. After the router-gap fix (same afternoon, *reading*)
 Rerunning S4 and S5 (`iterations/iter4e_gd_s4_s5_after.txt`): pricing, per-seat questions, implementation time, security documents and data storage now get the honest "no verified answer, a person can" line, and the first one opens the relay. Items 22 (a commercial conversation needs a sales person) and 18 (a security specialist is needed) move to pass, so the total is **15 pass, 3 partial, 9 fail of 27**. The data-storage question no longer gets the regional-availability answer. Still failing: item 20 (it says there is no verified pricing but never explains that pricing depends on scope; needs owner wording), and S5 turn 5 answers a rollout guarantee with "I can't say how long it would take", which does not say plainly that it cannot guarantee. Interruption results: `evals/portfolio/INTERRUPTION_TEST.md`.
 
+**Update after the owner approved the pricing sentence:** item 20 now passes on wording, so **16 pass, 3 partial, 8 fail of 27** (*reading*).
+
 ## 4. Limits of this assessment
 - One rater who wrote the agent; the 20 not-evaluable and 51 unasserted rows are not counted. The validated judge, with agreement against your own labels on 20 to 30 turns, is still to do.
 - Six dialogues, one run each. The KB content is a fixture from draft entries, so item 2, 3 and the S1 answers rest on unapproved text.
