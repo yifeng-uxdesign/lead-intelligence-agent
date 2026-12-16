@@ -18,6 +18,7 @@ from src.core.lead_context import LeadContext
 from src.customer_layer import behavior_engine as be
 from src.customer_layer import fallback_variants as fv
 from src.customer_layer import holding_responses as hr
+from src.customer_layer import outcome_copy as oc
 from src.customer_layer import question_policy as qp
 from src.customer_layer.trust_state_machine import TrustState
 from src.orchestrator import NOTICE_TOPIC_PHRASES
@@ -52,6 +53,9 @@ def bank_items() -> List[Tuple[str, str]]:
     # iteration 3 step 2b: discovery questions and acknowledgements (coverage change, no expectation edited)
     for t in qp.all_approved_texts():
         items.setdefault(t, "question_policy")
+    # iteration 3 step 3: relay / qualified / disqualified copy (coverage change, no expectation edited)
+    for t in oc.all_texts():
+        items.setdefault(t, "outcome_copy")
     return [(src, text) for text, src in items.items()]
 
 

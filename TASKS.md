@@ -59,8 +59,11 @@
   - [x] 2026-12-16 step 2 evaluator (343 tests; held-out run 1 10/14 with 2 wrongful disqualifications, fixed; run 2 14/14 not independent)
   - [x] 2026-12-16 step 2b reply selector (generic 18->3, loop menu 12->0, config A 132->128, 0 regress; 349 tests)
   - [x] 2026-12-16 design canvas refreshed (board 19 Iteration log; Evidence subtitle). Timeline board still has no December phase
-  - [ ] owner to review the new question copy and confirm the 2 isolated loop-guard tests
-  - [ ] step 3 relay trigger + 24h flag; [ ] step 4 contact capture + leave-signal endpoint; [ ] eval mapping for new facts
+  - [x] 2026-12-16 owner approved the question copy and confirmed the 2 isolated loop-guard tests
+  - [x] 2026-12-16 step 3 relay/qualified/disqualified + 24h flag (358 tests; held-out 4 -> 11 of 12; config A 128, 0 flips; conformance baseline re-recorded)
+  - [ ] owner: approve outcome copy (`outcome_copy.py`); confirm the replaced iteration-2 test and the claim-scorer exemption for the two relay sentences
+  - [ ] ready-to-buy detector is narrow (O-READY miss): extend with a new held-out first? needs owner go-ahead
+  - [ ] step 3 (done above) relay trigger + 24h flag; [ ] step 4 contact capture + leave-signal endpoint; [ ] eval mapping for new facts
 - [ ] Iteration 4: knowledge router
 - [x] 2026-12-14 System prompt v1 stable core drafted, no LLM (`evals/drafts/llm_seam/SYSTEM_PROMPT_V1_CORE.md`)
 - [ ] Iteration 5: LLM-as-a-judge run on config A replies

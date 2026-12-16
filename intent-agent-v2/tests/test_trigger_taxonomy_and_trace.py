@@ -249,13 +249,15 @@ def test_notice_only_triggers_are_not_handoffs(deps):
     assert t.handoff_type == HANDOFF_NONE
 
 
-def test_relay_and_qualified_are_reserved_not_emitted(deps):
-    from src.domain.decision_trace import HANDOFF_QUALIFIED, HANDOFF_RELAY
-    msgs = ["Tell me more.", "We get 3,000 leads a month and I'm ready to move forward.",
-            "Can I talk to a real person?", "this is ridiculous, you keep ignoring me"]
-    for i, m in enumerate(msgs):
-        t = turn(deps, m, lead=f"R{i}").decision_trace
-        assert t.handoff_type not in (HANDOFF_RELAY, HANDOFF_QUALIFIED)
+def test_relay_is_emitted_only_when_no_human_hold(deps):
+    """Iteration 2 reserved relay/qualified; iteration 3 step 3 emits them (owner-approved). An open
+    intervention still reports alert, never relay."""
+    from src.domain.decision_trace import HANDOFF_ALERT, HANDOFF_RELAY
+    turn(deps, "Tell me more.", lead="R0")
+    t = turn(deps, "We get 3,000 leads a month and I'm ready to move forward.", lead="R0").decision_trace
+    assert t.handoff_type == HANDOFF_RELAY and t.outcome_event == "relay"
+    t = turn(deps, "Can I talk to a real person?", lead="R0").decision_trace
+    assert t.handoff_type == HANDOFF_ALERT
 
 
 def test_terminal_record_tracks_first_handoff_and_fallbacks(deps):

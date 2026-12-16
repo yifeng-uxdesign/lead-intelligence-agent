@@ -21,6 +21,10 @@ class MemoryStore:
         """Return lead context by ID when present."""
         return self._store.get(lead_id)
 
+    def all_contexts(self) -> list:
+        """Every stored lead context (rep-side queues, e.g. overdue relay follow-ups)."""
+        return list(self._store.values())
+
     def delete(self, lead_id: str) -> None:
         """Remove lead context from store."""
         self._store.pop(lead_id, None)

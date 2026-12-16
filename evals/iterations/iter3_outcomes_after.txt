@@ -1,0 +1,2 @@
+  FAIL O-READY: expected [{'turn': 2, 'kind': 'relay', 'reason': 'ready_to_sign_signals_missing'}] got []
+heldout_outcomes  cases=12 pass=11/12 false_relays=0

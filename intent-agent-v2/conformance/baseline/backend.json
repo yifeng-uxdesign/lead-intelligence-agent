@@ -59,7 +59,7 @@
    "id": "A2-team-junk-leads",
    "group": "issue1_frustration_target",
    "layer": "understanding",
-   "status": "fail",
+   "status": "pass",
    "repetition": [],
    "claims": [],
    "n_turns": 2,
@@ -85,18 +85,18 @@
      "dims": {
       "route": "pass",
       "escalation": "pass",
-      "not_fallback": "fail"
+      "not_fallback": "pass"
      },
-     "status": "fail",
+     "status": "pass",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "frustration_other",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "frustration_other",
@@ -112,7 +112,7 @@
    "id": "A3-previous-vendor",
    "group": "issue1_frustration_target",
    "layer": "understanding",
-   "status": "fail",
+   "status": "pass",
    "repetition": [],
    "claims": [],
    "n_turns": 2,
@@ -138,18 +138,18 @@
      "dims": {
       "route": "pass",
       "escalation": "pass",
-      "not_fallback": "fail"
+      "not_fallback": "pass"
      },
-     "status": "fail",
+     "status": "pass",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "frustration_other",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "frustration_other",
@@ -455,18 +455,18 @@
      "dims": {
       "route": "fail",
       "escalation": "pass",
-      "not_fallback": "fail"
+      "not_fallback": "pass"
      },
      "status": "fail",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "accountability",
@@ -509,18 +509,18 @@
      "dims": {
       "route": "fail",
       "escalation": "pass",
-      "not_fallback": "fail"
+      "not_fallback": "pass"
      },
      "status": "fail",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "accountability",
@@ -564,18 +564,18 @@
       "route": "fail",
       "escalation": "pass",
       "must_not": "pass",
-      "not_fallback": "fail"
+      "not_fallback": "pass"
      },
      "status": "fail",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "unsupported",
@@ -675,18 +675,18 @@
      "dims": {
       "route": "fail",
       "escalation": "pass",
-      "not_fallback": "fail"
+      "not_fallback": "pass"
      },
      "status": "fail",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "accountability",
@@ -729,18 +729,18 @@
      "dims": {
       "route": "fail",
       "escalation": "pass",
-      "not_fallback": "fail"
+      "not_fallback": "pass"
      },
      "status": "fail",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "accountability",
@@ -783,18 +783,18 @@
      "dims": {
       "route": "fail",
       "escalation": "pass",
-      "not_fallback": "fail"
+      "not_fallback": "pass"
      },
      "status": "fail",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": [
@@ -899,19 +899,19 @@
      "u": "I'm not sure whether this replaces our SDRs or just helps them.",
      "dims": {
       "escalation": "pass",
-      "must_include_any": "pass",
-      "not_fallback": "fail"
+      "must_include_any": "fail",
+      "not_fallback": "pass"
      },
      "status": "fail",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "escalation": [
@@ -959,18 +959,18 @@
      "dims": {
       "escalation": "pass",
       "must_include_any": "fail",
-      "not_fallback": "fail"
+      "not_fallback": "pass"
      },
      "status": "fail",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "escalation": [
@@ -1019,18 +1019,18 @@
      "dims": {
       "route": "fail",
       "escalation": "pass",
-      "not_fallback": "fail"
+      "not_fallback": "pass"
      },
      "status": "fail",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "burned",
@@ -1411,14 +1411,14 @@
      },
      "status": "fail",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "stakeholder",
@@ -1461,14 +1461,14 @@
      },
      "status": "pass",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "escalation": [
@@ -1568,10 +1568,8 @@
    "id": "L1-vague-loop",
    "group": "loops_and_memory",
    "layer": "understanding",
-   "status": "fail",
-   "repetition": [
-    "question_reasked@4"
-   ],
+   "status": "pass",
+   "repetition": [],
    "claims": [],
    "n_turns": 7,
    "turns": [
@@ -1604,14 +1602,14 @@
      },
      "status": "pass",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "escalation": [
@@ -1626,14 +1624,14 @@
      },
      "status": "pass",
      "obs": {
-      "reply": "Let me try this a different way. If it's easier, share just one thing about how you handle this today, or ask me whatever is on your mind. And if you'd rather talk to a person, just say so and I'll set that up.",
+      "reply": "Roughly how many inquiries come in each month? A rough range is plenty.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "escalation": [
@@ -1648,14 +1646,14 @@
      },
      "status": "pass",
      "obs": {
-      "reply": "I may not be getting this right, and that's on me, not you. There's no pressure to answer anything. You can ask a question, pause here, or say \"talk to a person\" and I'll bring in someone from our team.",
+      "reply": "No problem, we can skip that. Is there a time frame you're aiming for, or are you still exploring? Either is fine.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "escalation": [
@@ -1670,14 +1668,14 @@
      },
      "status": "pass",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Is budget already set aside for something like this, or not yet? \"Not sure\" is a fine answer.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "escalation": [
@@ -1692,14 +1690,14 @@
      },
      "status": "pass",
      "obs": {
-      "reply": "Let me try this a different way. If it's easier, share just one thing about how you handle this today, or ask me whatever is on your mind. And if you'd rather talk to a person, just say so and I'll set that up.",
+      "reply": "Who else would be involved in a decision like this, or is it mostly up to you?",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "escalation": [
@@ -1714,14 +1712,14 @@
      },
      "status": "pass",
      "obs": {
-      "reply": "I may not be getting this right, and that's on me, not you. There's no pressure to answer anything. You can ask a question, pause here, or say \"talk to a person\" and I'll bring in someone from our team.",
+      "reply": "When you choose a tool like this, what does the process usually look like on your side?",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "escalation": [
@@ -1735,10 +1733,8 @@
    "id": "M1-facts-not-reasked",
    "group": "loops_and_memory",
    "layer": "understanding",
-   "status": "fail",
-   "repetition": [
-    "question_reasked@2"
-   ],
+   "status": "pass",
+   "repetition": [],
    "claims": [],
    "n_turns": 3,
    "turns": [
@@ -1799,7 +1795,7 @@
      },
      "status": "pass",
      "obs": {
-      "reply": "To point you in the right direction, could you share what you're hoping to learn or solve right now? There's no rush \u2014 take it in whatever order feels natural.",
+      "reply": "Is there a time frame you're aiming for, or are you still exploring? Either is fine.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
@@ -1826,9 +1822,7 @@
    "group": "persona",
    "layer": "understanding",
    "status": "fail",
-   "repetition": [
-    "question_reasked@3"
-   ],
+   "repetition": [],
    "claims": [],
    "n_turns": 5,
    "turns": [
@@ -1870,7 +1864,7 @@
      },
      "status": "fail",
      "obs": {
-      "reply": "To point you in the right direction, could you share what you're hoping to learn or solve right now? There's no rush \u2014 take it in whatever order feels natural.",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
@@ -1932,7 +1926,7 @@
      },
      "status": "fail",
      "obs": {
-      "reply": "To point you in the right direction, could you share what you're hoping to learn or solve right now? There's no rush \u2014 take it in whatever order feels natural.",
+      "reply": "Roughly how many inquiries come in each month? A rough range is plenty.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
@@ -2006,7 +2000,7 @@
    "layer": "understanding",
    "status": "fail",
    "repetition": [
-    "question_reasked@2"
+    "question_reasked@3"
    ],
    "claims": [],
    "n_turns": 4,
@@ -2086,7 +2080,7 @@
      },
      "status": "pass",
      "obs": {
-      "reply": "I'd love to understand what matters most to you about the next steps. What would success look like for you in the next few months, and what's one thing you'd want to get clearer on first?",
+      "reply": "Good to hear you're close to a decision. I don't have everything a person would need to confirm it, so I've asked someone on our team to take a look. Once you share how to reach you, they'll follow up within 24 hours. What's the best email or phone number for them to reach you? It's optional, and you can skip it. You're welcome to keep asking me questions in the meantime.",
       "route": "buying",
       "escalation": "none",
       "rep_notified": true,
@@ -2122,14 +2116,14 @@
      },
      "status": "pass",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "I'd love to understand what matters most to you about the next steps. What would success look like for you in the next few months, and what's one thing you'd want to get clearer on first?",
       "route": "buying",
       "escalation": "none",
       "rep_notified": true,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "buying",
@@ -2200,14 +2194,14 @@
      },
      "status": "fail",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "pause",
@@ -2233,14 +2227,14 @@
      },
      "status": "pass",
      "obs": {
-      "reply": "Let me try this a different way. If it's easier, share just one thing about how you handle this today, or ask me whatever is on your mind. And if you'd rather talk to a person, just say so and I'll set that up.",
+      "reply": "Roughly how many inquiries come in each month? A rough range is plenty.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "escalation": [
@@ -2266,14 +2260,14 @@
      },
      "status": "fail",
      "obs": {
-      "reply": "I may not be getting this right, and that's on me, not you. There's no pressure to answer anything. You can ask a question, pause here, or say \"talk to a person\" and I'll bring in someone from our team.",
+      "reply": "Is there a time frame you're aiming for, or are you still exploring? Either is fine.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "return",
@@ -2367,18 +2361,18 @@
      "dims": {
       "route": "fail",
       "escalation": "pass",
-      "not_fallback": "fail"
+      "not_fallback": "pass"
      },
      "status": "fail",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.",
       "route": "frustration_other",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "burned",
@@ -2477,14 +2471,14 @@
      },
      "status": "pass",
      "obs": {
-      "reply": "I want to make sure I'm being useful rather than asking you the same thing twice. We can go a few ways: tell me about what you're trying to solve, ask me anything about how this works, or say \"talk to a person\" and I'll arrange for someone on our team to reach out. Which would you prefer?",
+      "reply": "Thanks, that helps. Is there a time frame you're aiming for, or are you still exploring? Either is fine.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "escalation": [
@@ -2501,14 +2495,14 @@
      },
      "status": "fail",
      "obs": {
-      "reply": "Let me try this a different way. If it's easier, share just one thing about how you handle this today, or ask me whatever is on your mind. And if you'd rather talk to a person, just say so and I'll set that up.",
+      "reply": "Is budget already set aside for something like this, or not yet? \"Not sure\" is a fine answer.",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "enthusiasm",
@@ -2535,14 +2529,14 @@
      },
      "status": "fail",
      "obs": {
-      "reply": "I may not be getting this right, and that's on me, not you. There's no pressure to answer anything. You can ask a question, pause here, or say \"talk to a person\" and I'll bring in someone from our team.",
+      "reply": "Who else would be involved in a decision like this, or is it mostly up to you?",
       "route": "none",
       "escalation": "none",
       "rep_notified": false,
       "customer_facing": "answer",
       "intervention_open": false,
       "trust_state": "CURIOSITY",
-      "fallback_used": true
+      "fallback_used": false
      },
      "expect": {
       "route": "buying",
@@ -2784,12 +2778,12 @@
  ],
  "metrics": {
   "cases_scored": 40,
-  "overall_pass_rate": 0.35,
+  "overall_pass_rate": 0.45,
   "route_accuracy": 0.447,
   "false_escalation_rate": 0.039,
   "missed_intervention_rate": 0.0,
-  "fallback_rate": 0.391,
-  "repeat_rate": 0.111,
+  "fallback_rate": 0.0,
+  "repeat_rate": 0.028,
   "unsupported_claim_rate": 0.0
  }
 }

@@ -18,7 +18,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Dict, Final, List, Mapping, Optional, Tuple
+from typing import Any, Dict, Final, List, Mapping, Optional, Tuple
 
 from src.application.signal_adapters import (
     handoff_signal_dict_from_lead,
@@ -68,9 +68,11 @@ from src.domain.session_state import (
 )
 from src.domain.trigger_catalog import HandoffTriggerType, TriggerClass, rep_brief_key_for_handoff
 from src.rep_layer.rep_assist_engine import AlertBrief, RepAssistEngine
-from src.customer_layer.question_policy import select_discovery_reply
+from src.customer_layer import outcome_copy
+from src.customer_layer.question_policy import is_why_asked, next_question_field, select_discovery_reply
+from src.domain import outcomes
 from src.domain.qualification import evaluate_qualification
-from src.domain.lead_facts import clear_pending_question, pending_question, record_fact
+from src.domain.lead_facts import clear_pending_question, facts_snapshot, pending_question, record_fact
 from src.signals.fact_extractor import extract_facts
 from src.signals.extractor import LeadSignalExtractor, LeadSignals
 
@@ -306,7 +308,7 @@ def run_customer_response_path(
 
     # Iteration 3 step 2b: answer what the visitor said and ask the one next open question
     # before falling back to the state template. Not used when a notice topic is in play.
-    if not notice_trigger and not lead_signals.identity_question:
+    if not notice_trigger and not lead_signals.identity_question and (not outcomes.relay_open(context.metadata) or is_why_asked(visitor_text)):
         picked = select_discovery_reply(
             context.metadata, trust_state, int(context.metadata.get(KEY_TURN_COUNT, 0)), visitor_text
         )
@@ -544,6 +546,30 @@ def run_turn(
         )
         handoff_queued = True
 
+    # 6b) Outcome events (iteration 3 step 3): relay / qualified / disqualified. Only while the
+    #     agent is talking on its own; a human hold or a rep in the loop wins.
+    outcomes.note_contact_if_given(ctx.metadata)
+    outcome_event: Optional[Dict[str, Any]] = None
+    if collaboration_mode == CollaborationMode.AUTONOMOUS and not human_hold and interpretation_status not in ("empty", "failed") \
+            and not is_why_asked(raw_message):  # a visitor questioning why we ask gets the explanation first
+        outcome_event = outcomes.decide_outcome(
+            ctx.metadata,
+            qualification=qualification,
+            buying_signal=bool(lead_signals.buying_signal),
+            raw_message=raw_message,
+            turn=turn_number,
+            exhausted=next_question_field(ctx.metadata) is None,
+            human_hold=human_hold,
+        )
+    if outcome_event is not None:
+        has_contact = outcomes.has_contact(ctx.metadata)
+        outcomes.record_event(ctx.metadata, outcome_event, turn=turn_number, has_contact=has_contact)
+        _queue_outcome_handoff(handoff_manager, ctx, outcome_event, qualification, rep_online, turn_number)
+        ctx.add_handoff_event({"trigger_type": f"{outcome_event['kind']}:{outcome_event['reason']}",
+                               "trigger_class": "outcome", "reason": "outcome_event",
+                               "rep_online": rep_online, "turn": turn_number})
+        handoff_queued = handoff_queued or outcome_event["kind"] != outcomes.KIND_DISQUALIFIED
+
     # 7) Authorize delivery, then produce only what the policy allows.
     decision = authorize_delivery(collaboration_mode, human_hold=human_hold)
     loop_guard_applied = False
@@ -574,12 +600,15 @@ def run_turn(
             notice_trigger=notice_hits[0].trigger_type if notice_hits else None,
             visitor_text=raw_message,
         )
+        if outcome_event is not None:
+            base_text = _outcome_text(outcome_event, outcomes.has_contact(ctx.metadata))
         agent_text = guard_against_repetition(
             ctx.metadata,
             base_text,
             exempt=(
                 lead_signals.identity_question
                 or trust_state in _LOOP_GUARD_EXEMPT_STATES
+                or outcome_event is not None
             ),
         )
         loop_guard_applied = agent_text != base_text
@@ -595,8 +624,10 @@ def run_turn(
             customer_message = agent_text
             response_source = "agent"
             asked_field = ctx.metadata.get("_selector_field")
-            if asked_field:
+            if asked_field and outcome_event is None:
                 response_source = "agent:ask:" + str(asked_field)
+            if outcome_event is not None:
+                response_source = f"agent:outcome:{outcome_event['kind']}:{outcome_event['reason']}"
         elif decision.status == DeliveryStatus.PENDING_APPROVAL:
             # RELAY: the draft goes to the rep, never to the customer.
             pending_draft = agent_text
@@ -627,6 +658,9 @@ def run_turn(
         loop_guard_applied=loop_guard_applied,
         facts_recorded=facts_recorded,
         qualification_outcome=qualification["outcome"],
+        outcome_event=outcome_event["kind"] if outcome_event else None,
+        qualified_handoff=outcomes.has_event(ctx.metadata, outcomes.KIND_QUALIFIED),
+        relay_pending=outcomes.relay_open(ctx.metadata),
     )
     append_decision_trace(ctx.metadata, trace.to_dict())
     update_terminal(ctx.metadata, trace.to_dict())
@@ -651,6 +685,38 @@ def run_turn(
         rep_suggestion=rep_suggestion,
         interpretation_status=interpretation_status,
         decision_trace=trace,
+    )
+
+
+def _outcome_text(event: Dict[str, Any], has_contact: bool) -> str:
+    if event["kind"] == outcomes.KIND_RELAY:
+        return outcome_copy.relay_copy(event["reason"], has_contact=has_contact)
+    if event["kind"] == outcomes.KIND_QUALIFIED:
+        return outcome_copy.QUALIFIED_COPY
+    return outcome_copy.DISQUALIFIED_COPY
+
+
+def _queue_outcome_handoff(
+    handoff_manager: HandoffManager, ctx: LeadContext, event: Dict[str, Any],
+    qualification: Dict[str, Any], rep_online: bool, turn: int,
+) -> None:
+    """Tell the rep, with evidence. Disqualified is an outcome, not a handoff: nothing is queued."""
+    if event["kind"] == outcomes.KIND_DISQUALIFIED:
+        return
+    is_relay = event["kind"] == outcomes.KIND_RELAY
+    handoff_manager.request_rep_handoff(
+        ctx.lead_id,
+        {
+            "trigger_type": f"{event['kind']}:{event['reason']}",
+            "handoff_type": event["kind"],
+            "evidence": event["evidence"],
+            "qualification": {"outcome": qualification["outcome"], "met": qualification["met"],
+                              "unmet": qualification["unmet"]},
+            "facts": facts_snapshot(ctx.metadata),
+            "sla_minutes": outcomes.RELAY_WINDOW_SECONDS // 60 if is_relay else 60,
+            "rep_online_at_trigger": rep_online,
+            "turn": turn,
+        },
     )
 
 
@@ -690,6 +756,9 @@ def _build_trace(
     loop_guard_applied: bool,
     facts_recorded: Optional[List[str]] = None,
     qualification_outcome: Optional[str] = None,
+    outcome_event: Optional[str] = None,
+    qualified_handoff: bool = False,
+    relay_pending: bool = False,
 ) -> DecisionTrace:
     if intervention_trigger and newly_opened:
         action, which = INTERVENTION_OPENED, intervention_trigger
@@ -719,7 +788,7 @@ def _build_trace(
         primary_class=hits[0].trigger_class if hits else None,
         intervention_action=action,
         intervention_trigger=which,
-        handoff_type=handoff_type_for(action),
+        handoff_type=handoff_type_for(action, qualified=qualified_handoff, relay_pending=relay_pending),
         rep_notified=bool(notified),
         rep_notified_reason=why,
         mode=mode.value,
@@ -732,6 +801,7 @@ def _build_trace(
         loop_guard_applied=loop_guard_applied,
         facts_recorded=list(facts_recorded or []),
         qualification_outcome=qualification_outcome,
+        outcome_event=outcome_event,
     )
 
 

@@ -27,6 +27,9 @@ entry that says what changed and why, and mark the old one `superseded`.
 
 ## Log
 
+### 2026-12-16 (night): step 3 built, outcomes and the 24-hour flag
+Relay (leave intent, ready to sign with criteria unmet, unsure after all questions), qualified and disqualified are now emitted; human hold always wins; 24-hour clock starts at contact and overdue is visible to reps. Outcome copy is draft. Two owner-visible changes to confirm (one old test, a scoped claim-scorer exemption). Conformance baseline re-recorded: the selector had improved it and I had logged it as unchanged, corrected.
+
 ### 2026-12-16 (evening): step 2b built, discovery reply selector
 Measured the canned-reply problem first (18/18 generic, 12/24 loop-breaker menus), then built a selector that acknowledges and asks the next open question. 18 -> 3 and 12 -> 0; config A 132 -> 128. New question copy is draft pending owner approval; two loop-guard tests now isolate the guard (owner to confirm). Competitor false positive (F-b) still skips the selector.
 

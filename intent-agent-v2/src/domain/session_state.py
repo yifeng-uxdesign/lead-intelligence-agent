@@ -247,6 +247,8 @@ def drain_outbox(metadata: dict[str, Any]) -> List[Dict[str, Any]]:
 
 TERMINAL_NONE = "none"                              # no terminal outcome reached (yet)
 TERMINAL_HUMAN_HANDOFF = "human_handoff_on_trigger"
+TERMINAL_QUALIFIED = "qualified_handed_to_rep"
+TERMINAL_DISQUALIFIED = "disqualified"
 
 
 def update_terminal(metadata: dict[str, Any], trace: Dict[str, Any]) -> Dict[str, Any]:
@@ -261,6 +263,9 @@ def update_terminal(metadata: dict[str, Any], trace: Dict[str, Any]) -> Dict[str
     if t["outcome"] == TERMINAL_NONE and trace.get("intervention_action") == "opened":
         t.update(outcome=TERMINAL_HUMAN_HANDOFF, reached_at_turn=trace["turn"],
                  trigger=trace.get("intervention_trigger"))
+    if t["outcome"] == TERMINAL_NONE and trace.get("outcome_event") in ("qualified", "disqualified"):
+        t.update(outcome=TERMINAL_QUALIFIED if trace["outcome_event"] == "qualified" else TERMINAL_DISQUALIFIED,
+                 reached_at_turn=trace["turn"], trigger=trace["outcome_event"])
     return t
 
 

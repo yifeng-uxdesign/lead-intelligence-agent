@@ -47,9 +47,17 @@ HANDOFF_QUALIFIED = "qualified"  # reserved, not emitted yet
 HANDOFF_TYPES = (HANDOFF_NONE, HANDOFF_ALERT, HANDOFF_RELAY, HANDOFF_QUALIFIED)
 
 
-def handoff_type_for(intervention_action: str) -> str:
-    """Today a person is *needed* exactly when an intervention is open (this turn or carried)."""
-    return HANDOFF_NONE if intervention_action == INTERVENTION_NONE else HANDOFF_ALERT
+def handoff_type_for(intervention_action: str, *, qualified: bool = False, relay_pending: bool = False) -> str:
+    """alert = a person is needed now (intervention open); qualified = lead handed to the team;
+    relay = unsure / cannot answer, a person will follow up and the agent keeps talking.
+    Precedence: alert, qualified, relay, none."""
+    if intervention_action != INTERVENTION_NONE:
+        return HANDOFF_ALERT
+    if qualified:
+        return HANDOFF_QUALIFIED
+    if relay_pending:
+        return HANDOFF_RELAY
+    return HANDOFF_NONE
 
 
 @dataclass(frozen=True)
@@ -87,6 +95,8 @@ class DecisionTrace:
     facts_recorded: List[str] = field(default_factory=list)
     # Evaluator result after this turn: qualified / disqualified / uncertain. Report only (iteration 3 step 2).
     qualification_outcome: Optional[str] = None
+    # relay / qualified / disqualified event that fired this turn, if any (iteration 3 step 3).
+    outcome_event: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:
         d = asdict(self)

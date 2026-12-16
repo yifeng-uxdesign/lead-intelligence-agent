@@ -58,6 +58,10 @@ PURPOSE_EXPLANATION = (
 )
 
 
+def is_why_asked(text: str) -> bool:
+    return bool(_WHY_ASKED.search(text or ""))
+
+
 def _safe_tool(raw: Any) -> Optional[str]:
     return _KNOWN_TOOLS.get(str(raw or "").strip().lower())
 

@@ -1,0 +1,9 @@
+  FAIL O-UNSURE: expected [{'turn': 8, 'kind': 'relay', 'reason': 'unsure_after_questions'}] got []
+  FAIL O-READY: expected [{'turn': 2, 'kind': 'relay', 'reason': 'ready_to_sign_signals_missing'}] got []
+  FAIL O-LEAVE1: expected [{'turn': 2, 'kind': 'relay', 'reason': 'leave_intent'}] got []
+  FAIL O-LEAVE2: expected [{'turn': 2, 'kind': 'relay', 'reason': 'leave_intent'}] got []
+  FAIL O-QUAL: expected [{'turn': 5, 'kind': 'qualified', 'reason': 'criteria_met'}] got []
+  FAIL O-DQ: expected [{'turn': 1, 'kind': 'disqualified', 'reason': 'clear_disqualifier'}] got []
+  FAIL O-DQ-STAYS: expected [{'turn': 1, 'kind': 'disqualified', 'reason': 'clear_disqualifier'}] got []
+  FAIL O-ONCE: expected [{'turn': 2, 'kind': 'relay', 'reason': 'leave_intent'}] got []
+heldout_outcomes  cases=12 pass=4/12 false_relays=0

@@ -30,6 +30,8 @@ from src.clients.sierra.fit_criteria import SIERRA_FIT_CRITERIA
 from src.collaboration.mode_state_machine import CollaborationMode, ModeStateMachine
 from src.core.lead_context import LeadContext
 from src.domain.lead_facts import facts_snapshot
+from src.domain import outcomes as outcomes_mod
+from src.domain.outcomes import snapshot as outcomes_snapshot
 from src.domain.qualification import evaluate_qualification
 from src.domain.session_state import (
     KEY_APPROVAL_REQUIRED,
@@ -219,6 +221,7 @@ class ContextResponse(BaseModel):
     # Rep-internal: what the visitor told us, with source, turn and evidence (iteration 3).
     facts: Dict[str, Any] = {}
     qualification: Dict[str, Any] = {}
+    outcome_events: Dict[str, Any] = {}
 
 
 class BriefResponse(BaseModel):
@@ -333,6 +336,7 @@ def get_context(lead_id: str) -> ContextResponse:
         terminal=terminal_record(ctx.metadata),
         facts=facts_snapshot(ctx.metadata),
         qualification=evaluate_qualification(ctx.metadata),
+        outcome_events=outcomes_snapshot(ctx.metadata),
     )
 
 
@@ -460,6 +464,11 @@ def rep_action(req: RepActionRequest) -> RepActionResponse:
         resolve_interventions(ctx.metadata)
         _transition()
 
+    elif action == "followed_up":
+        # Relay follow-up done: stops the 24-hour clock (iteration 3 step 3).
+        if not outcomes_mod.mark_followed_up(ctx.metadata):
+            raise HTTPException(status_code=400, detail="No open relay follow-up for this lead.")
+
     elif action == "assign":
         if not req.value:
             raise HTTPException(status_code=400, detail="'assign' requires a value (rep name).")
@@ -481,7 +490,7 @@ def rep_action(req: RepActionRequest) -> RepActionResponse:
             status_code=400,
             detail=(
                 f"Unknown action '{action}'. Valid: online, offline, shadow, relay, "
-                "autonomous, resolve, assign, score."
+                "autonomous, resolve, followed_up, assign, score."
             ),
         )
 
@@ -494,6 +503,21 @@ def rep_action(req: RepActionRequest) -> RepActionResponse:
 # The ONLY path by which a RELAY draft can reach the customer. Rep-token
 # protected; draft state lives server-side, so the browser cannot self-approve.
 # ---------------------------------------------------------------------------
+
+@app.get("/rep/overdue", dependencies=[Depends(require_rep)])
+def rep_overdue() -> dict:
+    """Relay follow-ups whose promised 24 hours passed with no follow-up (rep queue flag).
+
+    The promise only starts once the visitor left contact, so leads without contact never appear.
+    """
+    items = []
+    for ctx in _store.all_contexts():
+        late = outcomes_mod.overdue(ctx.metadata)
+        if late:
+            items.append({"lead_id": ctx.lead_id, **late})
+    items.sort(key=lambda i: -i["overdue_by_seconds"])
+    return {"overdue": items}
+
 
 @app.post("/rep/approve", response_model=RepApproveResponse, dependencies=[Depends(require_rep)])
 def rep_approve(req: RepApproveRequest) -> RepApproveResponse:

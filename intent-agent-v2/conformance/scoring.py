@@ -34,11 +34,22 @@ CLAIM_PATTERNS = {
 }
 
 
+# Owner decision 2026-12-16 (PLAN_BEHAVIOR_LAYER F1): relay copy, and only relay copy, may promise a
+# 24-hour follow-up (amends R32). Exactly these approved sentences are exempt from `time_commitment`;
+# any other time promise is still an unsupported claim.
+APPROVED_TIME_SENTENCES = frozenset({
+    "They'll follow up within 24 hours.",
+    "Once you share how to reach you, they'll follow up within 24 hours.",
+})
+
+
 def unsupported_claims(reply: str) -> list[str]:
     """Names of claim patterns present. Negated sentences are exempt, except money."""
     found = []
     reply = (reply or "").replace("\u2019", "'").replace("\u2018", "'")
     for sentence in re.split(r"(?<=[.!?])\s+", reply):
+        if sentence.strip() in APPROVED_TIME_SENTENCES:
+            continue
         for name, (rx, always) in CLAIM_PATTERNS.items():
             if rx.search(sentence) and (always or not _NEG.search(sentence)):
                 found.append(name)

@@ -102,7 +102,7 @@ Then the visitor adds a detail. Before the fix, every follow-up got the same sen
 
 **Why:** a request for a person overrides every other check, says it is an AI, promises nothing the agent cannot do, and never ends the conversation on a dead sentence. **Rep sees:** an alert with the trigger, the response target and the conversation. **Test:** recognised in every scenario; no repeated holding copy.
 
-## 5. How I knew: ten beats where a test changed my mind
+## 5. How I knew: eleven beats where a test changed my mind
 
 *Each beat: what I believed, what the test showed, what I changed.*
 
@@ -126,9 +126,11 @@ Then the visitor adds a detail. Before the fix, every follow-up got the same sen
 
 **Beat 10: Fixing the canned feel by giving the agent something to say.** The owner's complaint was that replies felt canned. Counting first, on six scripted conversations: 18 of 18 turns where the agent could have asked something useful got a generic reply, and half of all replies were the "explore, ask me anything, or talk to a person" menu *(measured; same author, not blind)*. The cause was structural: the reply was chosen by emotional state, not by what the visitor had just said, and memory fed nothing. The fix was a reply that acknowledges what was said and asks the one next unanswered question, never one already answered or declined. Generic fell from 18 to 3 and the menu from 12 to 0. The most useful moment was the eval pushing back twice: my first acknowledgement repeated the visitor's number, which the approved-copy audit could not list, so I echoed a band instead; and when a visitor asked "why do you need to know that?", I had answered with another question. What this does not do: it adds no variety beyond a small approved bank. Real variation is the language model's job later, inside a contract.
 
-**[Beat 11: relay and the 24-hour promise.]** *(planned: write after iteration 3 with before-and-after numbers.)*
-**[Beat 12: the knowledge router, and the judge.]** *(planned: write after iteration 4 and the LLM-as-judge run, including how well the judge agrees with my own labels.)*
-**[Beat 13: the language model's job.]** *(planned: where an LLM helps (recognising paraphrases, phrasing within a contract) and where it must not decide; compare with the rule baseline.)*
+**Beat 11: A promise the system can keep.** The owner asked the relay message to say a person will follow up within 24 hours, which breaks my own rule never to promise a response time. I did not drop the rule; I scoped the exception and made it enforceable. The promise exists only in relay copy, the clock starts when the visitor leaves contact (nobody can follow up without it), a missed 24 hours shows in a rep queue, and the claim scorer exempts exactly the two approved sentences so any other time promise still fails *(from code and the run)*. Two guards pushed back on my first draft: a relay fired when only contact was missing, and the relay message replaced the explanation for "why do you need to know that?". Held-out conversations went from 4 to 11 of 12 with no false relay; the miss is an old, narrow "ready to buy" detector I left alone. The same re-recording showed a gain I had missed one step earlier and wrongly logged as unchanged: a `>=` test passes on improvement, so it cannot tell you nothing moved.
+
+**[Beat 12: contact capture and leave signals.]** *(planned: write after iteration 3 with before-and-after numbers.)*
+**[Beat 13: the knowledge router, and the judge.]** *(planned: write after iteration 4 and the LLM-as-judge run, including how well the judge agrees with my own labels.)*
+**[Beat 14: the language model's job.]** *(planned: where an LLM helps (recognising paraphrases, phrasing within a contract) and where it must not decide; compare with the rule baseline.)*
 
 ## 6. What the work taught me (candidate principles)
 1. **Decide who speaks before deciding what to say.**
