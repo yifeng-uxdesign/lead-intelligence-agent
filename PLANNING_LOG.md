@@ -27,6 +27,9 @@ entry that says what changed and why, and mark the old one `superseded`.
 
 ## Log
 
+### 2026-12-16 Iteration 4: knowledge router and question guard
+Triggered by the owner's manual test (question ignored). Built a router over a fixture KB (owner's draft K01-K15) so a question is answered or honestly handed to a person; the first miss opens a relay. Only 2 of 10 held-out questions were answered; content approval and coverage are the next owner-dependent step.
+
 ### 2026-12-16 Iteration 3 step 4: contact and leave signals
 Built the contact question (last, once, optional), `POST /session-event` (idle -> relay; close -> rep only) and the widget leave module (backend-free by default). Pending owner: approve the contact question and idle copy; confirm the contact test replacement. Open: Q-P2b, and a baseline discrepancy (0.45 recorded vs 0.636 fresh) to explain before re-recording.
 

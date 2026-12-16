@@ -1,0 +1,2 @@
+heldout_questions question_turns=10 asked_on_question=0 statement_turns=7 asked_on_statement=5
+  question turns: answered_from_kb=2 first_miss_relay=5 later_honest_no_answer=3 | false_relays_on_statements=0

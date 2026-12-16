@@ -3,7 +3,7 @@
 Owner decisions (``evals/PLAN_BEHAVIOR_LAYER.md`` 6.1):
 - ``relay`` is a handoff type, not the old approval mode. The agent says a person will
   follow up, invites contact, tells the rep with evidence, and keeps conversing.
-  Triggers: unsure whether the lead qualifies (after every askable question is closed),
+  Triggers: a knowledge-base miss (iteration 4), unsure whether the lead qualifies (after every askable question is closed),
   "ready to sign" while qualification signals are missing, leave intent. KB miss is iteration 4.
 - An explicit human request or any open intervention always wins (``alert``): no outcome
   event is decided while a human hold is open.
@@ -29,6 +29,7 @@ KIND_RELAY, KIND_QUALIFIED, KIND_DISQUALIFIED = "relay", "qualified", "disqualif
 R_UNSURE = "unsure_after_questions"
 R_READY = "ready_to_sign_signals_missing"
 R_LEAVE = "leave_intent"
+R_KB_MISS = "kb_miss"
 R_QUALIFIED = "criteria_met"
 R_DQ = "clear_disqualifier"
 
@@ -63,6 +64,13 @@ def snapshot(metadata: Dict[str, Any]) -> Dict[str, Any]:
     return {"events": [dict(e) for e in s["events"]], "relay": dict(s["relay"]) if s.get("relay") else None}
 
 
+def discovery_allowed(metadata: Dict[str, Any]) -> bool:
+    """While a relay is open the agent stops discovery questions, except after a knowledge miss: one unanswered
+    question is no reason to stop getting to know the visitor (iteration 4)."""
+    r = metadata.get(KEY_OUTCOMES, {}).get("relay")
+    return not relay_open(metadata) or bool(r and r.get("reason") == R_KB_MISS)
+
+
 def has_event(metadata: Dict[str, Any], kind: str) -> bool:
     return any(e["kind"] == kind for e in metadata.get(KEY_OUTCOMES, {}).get("events", []))
 
@@ -81,6 +89,7 @@ def decide_outcome(
     turn: int,
     exhausted: bool,
     human_hold: bool,
+    kb_miss: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
     """Return {kind, reason, evidence} for an event that should fire this turn, else None."""
     if human_hold:
@@ -103,6 +112,9 @@ def decide_outcome(
     if buying_signal and outcome != QUALIFIED:
         return {"kind": KIND_RELAY, "reason": R_READY, "evidence": "buying signal while criteria unmet: "
                 + ", ".join(qualification["unmet"][:4])}
+    # The visitor asked something the knowledge base cannot answer (owner: a KB miss triggers relay).
+    if kb_miss:
+        return {"kind": KIND_RELAY, "reason": R_KB_MISS, "evidence": f"no verified answer: {kb_miss}"}
     # Only contact missing is not "unsure": the next step is to ask for it (step 4), not to relay.
     unmet_other = [u for u in qualification["unmet"] if u != "Q-1 contact"]
     if outcome == UNCERTAIN and exhausted and turn > 1 and unmet_other:

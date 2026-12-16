@@ -1,0 +1,89 @@
+"""Knowledge router (iteration 4).
+
+A visitor question is answered from approved text, or honestly not answered. Three outcomes:
+- answer:     a KB entry matches -> its approved text (first, then the second sentence if any).
+- unverified: the owner's "known unknowns" (pricing, integrations, security ...) -> an honest
+              "I don't have a verified answer, a person can" sentence; this is a KB miss, so it opens a relay.
+- miss:       it is a question and nothing matches -> an honest no-answer sentence; also opens a relay (owner
+              decision: a KB miss triggers relay), once. Later misses get only the short honest line.
+
+CONTENT STATUS: ``fixture_kb.json`` is a FIXTURE generated from the owner's draft KB as wired into the scripted
+widget (``northstar/KNOWLEDGE_BASE.md`` K01-K15, status draft). Not approved facts. The extra unverified entries
+below use the owner's confirmed "known unknowns" sentences (KNOWLEDGE_BASE.md) with patterns I wrote (proposed).
+Matching is deterministic regex; the LLM (later) only replaces the matching, never the answer text.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import dataclass
+from typing import Dict, List, Optional
+
+from src.customer_layer.question_policy import is_visitor_question
+
+_KB_PATH = os.path.join(os.path.dirname(__file__), "fixture_kb.json")
+
+# Owner-confirmed "known unknowns" sentences (KNOWLEDGE_BASE.md). Patterns are proposed by me (narrow).
+_EXTRA_UNVERIFIED = [
+    ("kb_pricing", r"\b(price|prices|pricing|cost|costs|how much|plans?|discounts?|free trial|trial|per (seat|user|month))\b",
+     "I don't have verified pricing, and I won't guess. A person on the team can tell you."),
+    ("kb_security", r"\b(security|secure|safe|privacy|compliance|complian\w+|gdpr|soc ?2|iso ?27001|data (storage|retention|residency)|retention|encrypt\w*)\b",
+     "That's one a person should answer directly, so you get it right."),
+    ("kb_setup", r"\b(set ?up|implementation|implement|onboarding|go.?live|how long (does|would|will) (it|this|setup|implementation))\b",
+     "I can't say how long it would take for your team. A person can look at your situation."),
+    ("kb_languages", r"\b(languages?|multilingual|translate|whatsapp|sms|voice|phone channel|channels?)\b",
+     "I can't confirm that. A person can."),
+    ("kb_contract", r"\b(contracts?|sla|slas|guarantees?|warrant\w+|cancel\w*)\b",
+     "That needs a person, and I can't promise anything on it."),
+]
+
+# K01 "What the product is" from the owner's draft KB (draft, not approved). Pattern is mine (proposed), checked last.
+_K01 = ("kb_product", r"\bwhat (is|does)\b.{0,25}\b(this|northstar|it|the (agent|product|tool))\b|\bwhat do you do\b|\btell me (about|more)\b|\bwhat('?s| is) (this|northstar)\b",
+        "Northstar's Lead Intelligence Agent is an AI assistant that has the first conversation with people who show interest in a company's product. It learns what they need, answers what it can, and brings in the right person on the sales team at the right moment.")
+
+MISS_TEXT = "I don't have a verified answer to that, and I won't guess. A person on the team can answer it."
+RELAY_TAIL_NOTE = "kb_miss"  # relay reason, see domain/outcomes.py
+
+
+@dataclass(frozen=True)
+class Entry:
+    id: str
+    kind: str                      # "answer" | "unverified"
+    pattern: "re.Pattern[str]"
+    replies: List[str]
+
+
+def _load() -> List[Entry]:
+    data = json.load(open(_KB_PATH, encoding="utf-8"))
+    out: List[Entry] = []
+    for e in data["entries"]:
+        out.append(Entry(e["id"], e["kind"], re.compile(e["pattern"], re.I), list(e["replies"])))
+    for eid, pat, text in _EXTRA_UNVERIFIED:
+        out.append(Entry(eid, "unverified", re.compile(pat, re.I), [text]))
+    out.append(Entry(_K01[0], "answer", re.compile(_K01[1], re.I), [_K01[2]]))
+    return out
+
+
+ENTRIES: List[Entry] = _load()
+_BY_ID: Dict[str, Entry] = {e.id: e for e in ENTRIES}
+
+
+def entry_text(entry: Entry) -> str:
+    return " ".join(entry.replies)
+
+
+def route(text: str) -> Optional[Dict[str, str]]:
+    """None when the visitor did not ask anything. Otherwise {kind, id, text}; kind is answer / unverified / miss."""
+    if not is_visitor_question(text):
+        return None
+    t = (text or "").replace("\u2019", "'")
+    for e in ENTRIES:
+        if e.pattern.search(t):
+            return {"kind": e.kind, "id": e.id, "text": entry_text(e)}
+    return {"kind": "miss", "id": "kb_miss", "text": MISS_TEXT}
+
+
+def all_texts() -> List[str]:
+    return [entry_text(e) for e in ENTRIES] + [MISS_TEXT]

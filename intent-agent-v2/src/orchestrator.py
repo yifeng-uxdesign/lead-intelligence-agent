@@ -72,8 +72,10 @@ from src.rep_layer.rep_assist_engine import AlertBrief, RepAssistEngine
 from src.customer_layer import outcome_copy
 from src.customer_layer.question_policy import is_why_asked, next_question_field, select_discovery_reply
 from src.domain import outcomes
+from src.knowledge import router as knowledge_router
+from src.customer_layer.question_policy import SELECTOR_STATES
 from src.domain.qualification import evaluate_qualification
-from src.domain.lead_facts import clear_pending_question, facts_snapshot, pending_question, record_fact
+from src.domain.lead_facts import clear_pending_question, facts_snapshot, record_question, pending_question, record_fact
 from src.signals.fact_extractor import extract_facts
 from src.signals.extractor import LeadSignalExtractor, LeadSignals
 
@@ -309,7 +311,7 @@ def run_customer_response_path(
 
     # Iteration 3 step 2b: answer what the visitor said and ask the one next open question
     # before falling back to the state template. Not used when a notice topic is in play.
-    if not notice_trigger and not lead_signals.identity_question and (not outcomes.relay_open(context.metadata) or is_why_asked(visitor_text)):
+    if not notice_trigger and not lead_signals.identity_question and (outcomes.discovery_allowed(context.metadata) or is_why_asked(visitor_text)):
         picked = select_discovery_reply(
             context.metadata, trust_state, int(context.metadata.get(KEY_TURN_COUNT, 0)), visitor_text
         )
@@ -448,6 +450,10 @@ def run_turn(
     lead_signals, interpretation_status = interpret_message(signal_extractor, raw_message)
     facts_recorded = _remember_facts(ctx.metadata, raw_message, turn_number)
     qualification = evaluate_qualification(ctx.metadata)
+    # Iteration 4: a visitor question is answered from approved text or honestly not answered (knowledge router).
+    kb_result = None
+    if turn_number > 1 and not lead_signals.identity_question and not is_why_asked(raw_message):
+        kb_result = knowledge_router.route(raw_message)
     no_information = interpretation_status in ("empty", "failed")
     if not no_information:
         ctx.update_sentiment(lead_signals.sentiment)
@@ -561,6 +567,8 @@ def run_turn(
             turn=turn_number,
             exhausted=next_question_field(ctx.metadata) is None,
             human_hold=human_hold,
+            kb_miss=(f"{kb_result['id']} / {raw_message[:80]}"
+                     if kb_result and kb_result["kind"] != "answer" and trust_state in SELECTOR_STATES else None),
         )
     if outcome_event is not None:
         has_contact = outcomes.has_contact(ctx.metadata)
@@ -601,8 +609,18 @@ def run_turn(
             notice_trigger=notice_hits[0].trigger_type if notice_hits else None,
             visitor_text=raw_message,
         )
+        kb_source: Optional[str] = None
+        if kb_result is not None and (kb_result["kind"] == "answer" or trust_state in SELECTOR_STATES):
+            base_text = kb_result["text"]  # answered from approved text, or honestly not answered
+            kb_source = f"agent:kb:{kb_result['id']}" if kb_result["kind"] == "answer" else f"agent:{kb_result['id']}"
         if outcome_event is not None:
-            base_text = _outcome_text(outcome_event, outcomes.has_contact(ctx.metadata))
+            if not outcomes.has_contact(ctx.metadata) and outcome_event["kind"] == outcomes.KIND_RELAY:
+                record_question(ctx.metadata, "contact", turn=turn_number)  # the relay copy asks for contact
+            if outcome_event["reason"] == outcomes.R_KB_MISS and kb_result is not None:
+                base_text = outcome_copy.kb_miss_copy(kb_result["text"], has_contact=outcomes.has_contact(ctx.metadata))
+            else:
+                base_text = _outcome_text(outcome_event, outcomes.has_contact(ctx.metadata))
+                kb_source = None
         agent_text = guard_against_repetition(
             ctx.metadata,
             base_text,
@@ -610,6 +628,7 @@ def run_turn(
                 lead_signals.identity_question
                 or trust_state in _LOOP_GUARD_EXEMPT_STATES
                 or outcome_event is not None
+                or kb_source is not None
             ),
         )
         loop_guard_applied = agent_text != base_text
@@ -627,6 +646,8 @@ def run_turn(
             asked_field = ctx.metadata.get("_selector_field")
             if asked_field and outcome_event is None:
                 response_source = "agent:ask:" + str(asked_field)
+            if kb_source and not (outcome_event is not None and outcome_event["reason"] != outcomes.R_KB_MISS):
+                response_source = kb_source
             if outcome_event is not None:
                 response_source = f"agent:outcome:{outcome_event['kind']}:{outcome_event['reason']}"
         elif decision.status == DeliveryStatus.PENDING_APPROVAL:

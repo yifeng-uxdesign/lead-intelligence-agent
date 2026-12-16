@@ -44,6 +44,14 @@ def idle_copy(*, has_contact: bool) -> str:
     return f"{IDLE_LEAD_IN} {_WITHOUT_CONTACT} {RELAY_ALSO}"
 
 
+def kb_miss_copy(answer_text: str, *, has_contact: bool) -> str:
+    """First KB miss in a session: the honest no-answer sentence (from the knowledge router), then the relay promise."""
+    lead = f"{answer_text} I've asked a person on our team to follow up with you."
+    if has_contact:
+        return f"{lead} {_WITH_CONTACT} {RELAY_ALSO}"
+    return f"{lead} {_WITHOUT_CONTACT} {_ASK_CONTACT} {RELAY_ALSO}"
+
+
 def relay_copy(reason: str, *, has_contact: bool) -> str:
     lead = _LEAD_IN[reason]
     if has_contact:
@@ -52,7 +60,9 @@ def relay_copy(reason: str, *, has_contact: bool) -> str:
 
 
 def all_texts() -> List[str]:
-    out = [QUALIFIED_COPY, DISQUALIFIED_COPY, idle_copy(has_contact=True), idle_copy(has_contact=False)]
+    from src.knowledge.router import all_texts as _kb_texts  # local: avoid an import cycle
+    out = [kb_miss_copy(t, has_contact=c) for t in _kb_texts() for c in (True, False)]
+    out += [QUALIFIED_COPY, DISQUALIFIED_COPY, idle_copy(has_contact=True), idle_copy(has_contact=False)]
     for r in _LEAD_IN:
         out += [relay_copy(r, has_contact=True), relay_copy(r, has_contact=False)]
     return out
