@@ -102,7 +102,7 @@ Then the visitor adds a detail. Before the fix, every follow-up got the same sen
 
 **Why:** a request for a person overrides every other check, says it is an AI, promises nothing the agent cannot do, and never ends the conversation on a dead sentence. **Rep sees:** an alert with the trigger, the response target and the conversation. **Test:** recognised in every scenario; no repeated holding copy.
 
-## 5. How I knew: eight beats where a test changed my mind
+## 5. How I knew: nine beats where a test changed my mind
 
 *Each beat: what I believed, what the test showed, what I changed.*
 
@@ -122,9 +122,11 @@ Then the visitor adds a detail. Before the fix, every follow-up got the same sen
 
 **Beat 8: A memory test that failed on my own plumbing.** Before writing the fact extractor I wrote 35 visitor phrasings and the facts each should yield. The first run scored recall 0.875 and precision 0.757 *(measured; same author as the rules, not blind)*. Not all of that was the rules: part was a real bug (splitting sentences on "." cut email addresses in half) and part was my harness counting harmless extras as errors. After fixing those two, recall was 1.000 and precision 0.941; the two remaining false facts (a budget sentence read as a timeline, "researching for my manager" read as no timeline) I left in the report instead of tuning, because the set exists to be honest. The design point: memory stores what was *said*, with the quote and the turn, and "I'd rather not say" never overwrites an earlier answer. It feeds no reply yet, so there is no dialogue result to claim.
 
-**[Beat 9: the qualification spine (evaluator, relay).]** *(planned: write after iteration 3 with before-and-after numbers.)*
-**[Beat 10: the knowledge router, and the judge.]** *(planned: write after iteration 4 and the LLM-as-judge run, including how well the judge agrees with my own labels.)*
-**[Beat 11: the language model's job.]** *(planned: where an LLM helps (recognising paraphrases, phrasing within a contract) and where it must not decide; compare with the rule baseline.)*
+**Beat 9: The worst failure was a polite no.** Before writing the qualification evaluator I wrote 14 visitor conversations and the outcome a person would give. The first run wrongly told two visitors the product was not for them *(measured; same author, not blind)*: one said "just looking around", the other "researching for my manager", and the memory had stored both as "no plan to buy". An unsure agent that stays quiet costs a conversation; a wrong "this may not fit you" costs a customer, and it is the one outcome the owner wanted said politely and only when clear. The fix was a distinction, not a threshold: "I have no plans to buy" is a no, "just looking" is *not yet an answer*. Only the first can disqualify. The second run passed 14 of 14, but I fixed it after reading the first, so the honest number is the first run's 10 of 14.
+
+**[Beat 10: relay and the 24-hour promise.]** *(planned: write after iteration 3 with before-and-after numbers.)*
+**[Beat 11: the knowledge router, and the judge.]** *(planned: write after iteration 4 and the LLM-as-judge run, including how well the judge agrees with my own labels.)*
+**[Beat 12: the language model's job.]** *(planned: where an LLM helps (recognising paraphrases, phrasing within a contract) and where it must not decide; compare with the rule baseline.)*
 
 ## 6. What the work taught me (candidate principles)
 1. **Decide who speaks before deciding what to say.**

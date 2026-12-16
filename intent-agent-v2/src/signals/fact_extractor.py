@@ -148,6 +148,12 @@ _MONTHS = "january|february|march|april|may|june|july|august|september|october|n
 
 
 def _timeline(s: str) -> List[Fact]:
+    # An explicit "no plan to buy" is a different thing from vague browsing (R39: unknown is not a no).
+    # Only "no_plan" can ever feed a disqualifier; "none_stated" is recorded but never disqualifies.
+    m = re.search(r"\bno plans?\s+(?:to|of|for)\s+(?:buy|buying|purchase|purchasing|adopt|adopting|sign|signing)\b|"
+                  r"\bnot\s+(?:planning|going)\s+to\s+(?:buy|purchase|adopt)\b", s, re.I)
+    if m:
+        return [Fact("timeline", "no_plan", m.group(0))]
     m = re.search(r"\b(?:no rush|not in a hurry|just\s+(?:looking|exploring|researching|browsing)|no (?:set )?timeline|"
                   r"no timeframe|someday|eventually|no plans)\b", s, re.I)
     if m:
@@ -186,6 +192,7 @@ def _process(s: str) -> List[Fact]:
     m = (re.search(r"\b(?:security|legal|procurement|compliance)\s+review\b", s, re.I)
          or re.search(r"\b(?:run|do|start with)\s+(?:a\s+)?(?:small\s+)?pilot\b", s, re.I)
          or re.search(r"\bgo(?:es)?\s+through\s+(?:[\w]+\s+){0,3}(?:procurement|review|committee|approval)\b", s, re.I)
+         or re.search(r"\bdemo,?\s+(?:and\s+)?then\s+(?:a\s+)?(?:pilot|trial|contract|legal|security|procurement)\b", s, re.I)
          or re.search(r"\b(?:buying|evaluation) committee\b|\brfp\b", s, re.I))
     return [Fact("decision_process", "stated", m.group(0))] if m else []
 

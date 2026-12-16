@@ -30,6 +30,7 @@ from src.clients.sierra.fit_criteria import SIERRA_FIT_CRITERIA
 from src.collaboration.mode_state_machine import CollaborationMode, ModeStateMachine
 from src.core.lead_context import LeadContext
 from src.domain.lead_facts import facts_snapshot
+from src.domain.qualification import evaluate_qualification
 from src.domain.session_state import (
     KEY_APPROVAL_REQUIRED,
     KEY_COLLABORATION_MODE,
@@ -217,6 +218,7 @@ class ContextResponse(BaseModel):
     terminal: Dict[str, Any] = {}
     # Rep-internal: what the visitor told us, with source, turn and evidence (iteration 3).
     facts: Dict[str, Any] = {}
+    qualification: Dict[str, Any] = {}
 
 
 class BriefResponse(BaseModel):
@@ -330,6 +332,7 @@ def get_context(lead_id: str) -> ContextResponse:
         decision_trace=decision_traces(ctx.metadata),
         terminal=terminal_record(ctx.metadata),
         facts=facts_snapshot(ctx.metadata),
+        qualification=evaluate_qualification(ctx.metadata),
     )
 
 

@@ -27,6 +27,9 @@ entry that says what changed and why, and mark the old one `superseded`.
 
 ## Log
 
+### 2026-12-16 (later still): canned replies, step 2b agreed; step 2 evaluator built
+Owner agreed (yes) to add a reply selector as step 2b right after the evaluator: acknowledge what the visitor said (remembered fact), ask the one next missing question, generic template and loop-breaker only as last resort. Generic-reply-rate definition and a held-out set come first. Evaluator built; first held-out run wrongly disqualified 2 vague visitors; fixed by separating explicit no-plan from vague browsing.
+
 ### 2026-12-16 (later): iteration 3 step 1, conversation memory
 Built rule-based fact memory (source, turn, evidence; R39, R40, R43), rep-only. Held-out phrasings written first; recall 1.000, precision 0.941 after fixing an email bug; two over-extractions left unfixed. No reply uses it yet. Next: the evaluator.
 

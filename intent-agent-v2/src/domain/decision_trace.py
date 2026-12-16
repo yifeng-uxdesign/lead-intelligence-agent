@@ -85,6 +85,8 @@ class DecisionTrace:
     # Fields of conversation memory written this turn (iteration 3, step 1). Names only; values
     # live in ``GET /context`` -> ``facts`` (rep-only).
     facts_recorded: List[str] = field(default_factory=list)
+    # Evaluator result after this turn: qualified / disqualified / uncertain. Report only (iteration 3 step 2).
+    qualification_outcome: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:
         d = asdict(self)
@@ -112,6 +114,8 @@ class DecisionTrace:
         lines.append(f"response: {self.response_source}" + (" (loop guard)" if self.loop_guard_applied else ""))
         if self.facts_recorded:
             lines.append("remembered: " + ", ".join(self.facts_recorded))
+        if self.qualification_outcome:
+            lines.append(f"qualification: {self.qualification_outcome}")
         lines.append(f"outcome: {self.outcome}")
         return lines
 

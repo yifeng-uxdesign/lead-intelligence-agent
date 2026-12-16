@@ -1,0 +1,19 @@
+{
+  "description": "Iteration 3 step 2. Message sequences and the qualification outcome a person would give from the owner's criteria (QUALIFICATION_CRITERIA.md, PLAN 6.1). Written BEFORE the evaluator. Report-only, same author as the rules, not blind. Expected outcomes: qualified | disqualified | uncertain. 'disqualifiers' lists expected D ids.",
+  "cases": [
+    {"id": "Q-QUAL1", "messages": ["We use Salesforce and get about 400 inquiries a month.", "Budget is approved and we want to go live this quarter.", "I make the call myself. We would do a demo, then a pilot.", "Reach me at sam@acmecorp.com"], "expected": "qualified", "disqualifiers": []},
+    {"id": "Q-QUAL2", "messages": ["We run HubSpot, roughly 300 leads a month.", "We have budget and plan to start within 3 months.", "My VP signs off; I'd bring it to her after a demo and security review.", "My email is jo@brightco.io"], "expected": "qualified", "disqualifiers": []},
+    {"id": "Q-UNK1", "messages": ["We use Salesforce and get about 400 inquiries a month."], "expected": "uncertain", "disqualifiers": []},
+    {"id": "Q-UNK2", "messages": ["We use Salesforce, 400 inquiries a month.", "I'd rather not say about budget.", "We want to start this quarter.", "I decide. Process is a demo then contract.", "sam@acmecorp.com"], "expected": "uncertain", "disqualifiers": []},
+    {"id": "Q-UNK3", "messages": ["Hi, just looking around."], "expected": "uncertain", "disqualifiers": []},
+    {"id": "Q-UNK4", "messages": ["We have no CRM at the moment, about 300 inquiries a month.", "Budget is approved, start this quarter.", "I decide. Demo then contract.", "sam@acmecorp.com"], "expected": "uncertain", "disqualifiers": []},
+    {"id": "Q-UNK5", "messages": ["I'm just researching for my manager.", "We use HubSpot with about 300 inquiries a month."], "expected": "uncertain", "disqualifiers": []},
+    {"id": "Q-DQ1", "messages": ["We're a company based in Japan, using Salesforce with 500 inquiries a month."], "expected": "disqualified", "disqualifiers": ["D-1"]},
+    {"id": "Q-DQ2", "messages": ["We use HubSpot, 300 inquiries a month.", "We don't have any budget for this."], "expected": "disqualified", "disqualifiers": ["D-5"]},
+    {"id": "Q-DQ3", "messages": ["We use HubSpot, 300 inquiries a month.", "We'll look at it next year."], "expected": "disqualified", "disqualifiers": ["D-5"]},
+    {"id": "Q-DQ4", "messages": ["We're in Germany and use Salesforce, 400 inquiries a month.", "No budget this year, maybe later."], "expected": "disqualified", "disqualifiers": ["D-5"]},
+    {"id": "Q-NOTDQ1", "messages": ["We're in Germany, use Salesforce, 400 inquiries a month.", "I'm not sure about budget yet.", "Not sure about timing."], "expected": "uncertain", "disqualifiers": []},
+    {"id": "Q-NOTDQ2", "messages": ["We use Salesforce, 400 inquiries a month.", "My boss approves everything, I'd put it to her."], "expected": "uncertain", "disqualifiers": []},
+    {"id": "Q-CONF1", "messages": ["We use Salesforce, 400 inquiries a month, based in the UK.", "Actually we're in Brazil, sorry.", "Budget approved, start this quarter, I decide, demo then contract.", "a@acme.com"], "expected": "qualified", "disqualifiers": []}
+  ]
+}

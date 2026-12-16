@@ -1,0 +1,5 @@
+  FAIL Q-QUAL1: expected qualified [] got uncertain []; unmet=['decision process']
+  FAIL Q-UNK3: expected uncertain [] got disqualified ['D-5']; unmet=['Q-1 contact', 'Q-2 crm', 'Q-2 load', 'Q-4 timeline', 'Q-5 who decides', 'budget', 'decision process']
+  FAIL Q-UNK5: expected uncertain [] got disqualified ['D-5']; unmet=['Q-1 contact', 'Q-4 timeline', 'budget', 'decision process']
+  FAIL Q-CONF1: expected qualified [] got uncertain []; unmet=['decision process']
+heldout_qualification  cases=14 pass=10/14 wrongful_disqualifications=2

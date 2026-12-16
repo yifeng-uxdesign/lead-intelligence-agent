@@ -111,7 +111,7 @@ def test_chat_response_never_exposes_rep_internals(api) -> None:
     assert body["handoff_triggered"] is True
     forbidden = {"rep_alert_brief", "pending_draft", "rep_suggestion", "pending_relay_drafts",
                  "pending_interventions", "handoff_queue", "conversation_summary", "recommended_action",
-                 "decision_trace", "rep_notices", "terminal", "handoff_type", "facts"}
+                 "decision_trace", "rep_notices", "terminal", "handoff_type", "facts", "qualification"}
     assert forbidden.isdisjoint(body.keys())
     assert "ridiculous" not in str(body["customer_message"]).lower()
 

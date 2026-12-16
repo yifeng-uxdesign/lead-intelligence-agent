@@ -67,6 +67,7 @@ from src.domain.session_state import (
 )
 from src.domain.trigger_catalog import HandoffTriggerType, TriggerClass, rep_brief_key_for_handoff
 from src.rep_layer.rep_assist_engine import AlertBrief, RepAssistEngine
+from src.domain.qualification import evaluate_qualification
 from src.domain.lead_facts import clear_pending_question, pending_question, record_fact
 from src.signals.fact_extractor import extract_facts
 from src.signals.extractor import LeadSignalExtractor, LeadSignals
@@ -430,6 +431,7 @@ def run_turn(
     #    "no information") instead of crashing the turn.
     lead_signals, interpretation_status = interpret_message(signal_extractor, raw_message)
     facts_recorded = _remember_facts(ctx.metadata, raw_message, turn_number)
+    qualification = evaluate_qualification(ctx.metadata)
     no_information = interpretation_status in ("empty", "failed")
     if not no_information:
         ctx.update_sentiment(lead_signals.sentiment)
@@ -606,6 +608,7 @@ def run_turn(
         fit_confirmed=fit_confirmed,
         loop_guard_applied=loop_guard_applied,
         facts_recorded=facts_recorded,
+        qualification_outcome=qualification["outcome"],
     )
     append_decision_trace(ctx.metadata, trace.to_dict())
     update_terminal(ctx.metadata, trace.to_dict())
@@ -668,6 +671,7 @@ def _build_trace(
     fit_confirmed: bool,
     loop_guard_applied: bool,
     facts_recorded: Optional[List[str]] = None,
+    qualification_outcome: Optional[str] = None,
 ) -> DecisionTrace:
     if intervention_trigger and newly_opened:
         action, which = INTERVENTION_OPENED, intervention_trigger
@@ -709,6 +713,7 @@ def _build_trace(
         fit_confirmed=fit_confirmed,
         loop_guard_applied=loop_guard_applied,
         facts_recorded=list(facts_recorded or []),
+        qualification_outcome=qualification_outcome,
     )
 
 
