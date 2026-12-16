@@ -69,7 +69,7 @@ How I state value without over-claiming. Three tiers: **measured now** (proxies 
 **What is built vs planned (be explicit in the portfolio):**
 | Built (record) | Planned |
 |---|---|
-| Alert path with holding copy, trigger catalog, trust and mode machines, decision trace, 331 tests (329 pass, 2 known-gap xfail), 66-case conformance suite, widget with recovery, pacing and question-first answering, workspace stand-in | Relay and qualified handoff, memory, qualification evaluator, knowledge router, contact capture, LLM extraction and phrasing, wired workspace |
+| Alert path with holding copy, trigger catalog, trust and mode machines, decision trace, 337 tests (335 pass, 2 known-gap xfail), 66-case conformance suite, widget with recovery, pacing and question-first answering, workspace stand-in | Relay and qualified handoff, memory, qualification evaluator, knowledge router, contact capture, LLM extraction and phrasing, wired workspace |
 
 ## 5b. Trust: how the agent earns it
 **Added 2026-12-09 (owner direction). Status: draft; full detail in `evals/portfolio/TRUST_MAP.md`, visual on canvas board 16.**
@@ -202,4 +202,5 @@ Emphasis by role: Genesys-type leads with the handoff framework, recovery and tr
 | 2026-12-15 | Decisions (owner): relay model, security field, disqualification | Relay is a new handoff type; the approval-gate mode stays. Security and compliance is record-only. Disqualification: the agent honestly and politely tells the customer even if they stay (supersedes the earlier "only at exit" answer). Recorded in `evals/PLAN_BEHAVIOR_LAYER.md` 6.1. Nothing built. |
 | 2026-12-16 | Decisions (owner): D4 stays, leave signals, 24-hour relay promise, category map answers | Recorded in `evals/PLAN_BEHAVIOR_LAYER.md` 6.1, `CATEGORY_MAP.md`, `QUALIFICATION_CRITERIA.md`. The 24-hour promise amends rule R32 (a design trade-off worth telling: the system must be able to keep it). Nothing built. **Design canvas not yet refreshed.** |
 | 2026-12-16 | F-d implemented (soul wins over code on COMMITMENT) | Added to `evals/ITERATIONS.md` as iteration 3 step 0. No regression in tests (329), conformance, held-out or config A (132); the behavior is not exercised by any scenario so no improvement is claimed. One unit test changed by owner decision, logged. `DESIGN_STORY.md` beat 7 added. **Design canvas not yet refreshed.** |
+| 2026-12-16 | Iteration 3 step 1: conversation memory | Facts the visitor states are stored with source, turn and verbatim evidence; unknown never erases a stated value (R39), conflicts keep history (R40). Rep-only. 35 held-out phrasings written first: recall 0.875 and precision 0.757 on run 1, 1.000 and 0.941 on run 2 after fixing an email-splitting bug; two over-extractions left unfixed (report-only set, same author as the rules, not blind). 335 tests pass; conformance, held-out sets and config A (132) unchanged. Memory feeds no reply yet. **Design canvas not yet refreshed.** |
 

@@ -82,6 +82,9 @@ class DecisionTrace:
     outcome: str = ""
     fit_confirmed: bool = False
     loop_guard_applied: bool = False
+    # Fields of conversation memory written this turn (iteration 3, step 1). Names only; values
+    # live in ``GET /context`` -> ``facts`` (rep-only).
+    facts_recorded: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
         d = asdict(self)
@@ -107,6 +110,8 @@ class DecisionTrace:
         lines.append(f"mode: {self.mode} — {self.mode_reason}")
         lines.append(f"delivery: {self.delivery_status} — {self.delivery_reason}")
         lines.append(f"response: {self.response_source}" + (" (loop guard)" if self.loop_guard_applied else ""))
+        if self.facts_recorded:
+            lines.append("remembered: " + ", ".join(self.facts_recorded))
         lines.append(f"outcome: {self.outcome}")
         return lines
 

@@ -1,0 +1,23 @@
+heldout_facts  cases=35 expected_facts=32 recall=0.875 precision=0.757 false_facts=9
+  FAIL F-VOL1: 'We get roughly 400 inquiries every month.'
+       inquiry_volume_monthly: unexpected 400
+  FAIL F-VOL2: 'Maybe 80 inbound leads a month, nothing huge.'
+       inquiry_volume_monthly: unexpected 80
+  FAIL F-VOL3: 'Around 2,500 form submissions monthly.'
+       inquiry_volume_monthly: unexpected 2500
+  FAIL F-VOL4: 'About 60 new inquiries a week.'
+       inquiry_volume_monthly: unexpected 260
+  FAIL F-BUD1: 'Budget is already approved for this quarter.'
+       timeline: unexpected 'within_6_months'
+  FAIL F-AUT3: "I'm just researching for my manager."
+       timeline: unexpected 'none_stated'
+  FAIL F-REG1: "We're based in Germany."
+       region: unexpected 'germany'
+  FAIL F-REG2: 'Our team is in Toronto.'
+       region: unexpected 'toronto'
+  FAIL F-REG3: 'We sell mostly into Southeast Asia from Singapore.'
+       region: unexpected 'singapore'
+  FAIL F-CON1: 'You can reach me at dana.lee@brightpath.io'
+       contact_email: want 'dana.lee@brightpath.io' got None; contact_domain_type: want 'company' got None
+  FAIL F-CON2: 'My email is sam.k@gmail.com'
+       contact_email: want 'sam.k@gmail.com' got None; contact_domain_type: want 'freemail' got None

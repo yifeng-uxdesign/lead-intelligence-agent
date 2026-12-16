@@ -27,6 +27,9 @@ entry that says what changed and why, and mark the old one `superseded`.
 
 ## Log
 
+### 2026-12-16 (later): iteration 3 step 1, conversation memory
+Built rule-based fact memory (source, turn, evidence; R39, R40, R43), rep-only. Held-out phrasings written first; recall 1.000, precision 0.941 after fixing an email bug; two over-extractions left unfixed. No reply uses it yet. Next: the evaluator.
+
 ### 2026-12-16 (later) — Confirmations; F-d decided and implemented
 **Decisions (owner):** `soul.md` wins on F-d (COMMITMENT needs a positive buying signal); C1 answer stands; the 24-hour relay promise applies to relay only, conditional on contact, with a missed-deadline flag; leave signals from text, idle and close (close notifies the rep only); only lead capture state is renamed; a visitor reporting their own finished research is a false positive for a decision moment.
 **Written now:** F-d code change plus one updated unit test, `conformance/heldout_iter3.json` (3 guard items), plan 6.1 confirmations. No regression in tests, conformance, held-out or config A.

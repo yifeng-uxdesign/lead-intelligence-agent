@@ -111,7 +111,7 @@ def test_chat_response_never_exposes_rep_internals(api) -> None:
     assert body["handoff_triggered"] is True
     forbidden = {"rep_alert_brief", "pending_draft", "rep_suggestion", "pending_relay_drafts",
                  "pending_interventions", "handoff_queue", "conversation_summary", "recommended_action",
-                 "decision_trace", "rep_notices", "terminal", "handoff_type"}
+                 "decision_trace", "rep_notices", "terminal", "handoff_type", "facts"}
     assert forbidden.isdisjoint(body.keys())
     assert "ridiculous" not in str(body["customer_message"]).lower()
 
@@ -128,6 +128,17 @@ def test_terminal_record_is_rep_only(api) -> None:
     t = api.get("/context/w1", headers=REP).json()["terminal"]
     assert t["outcome"] == "human_handoff_on_trigger" and t["trigger"] == "human_request"
     assert t["reached_at_turn"] == 1
+
+
+def test_facts_are_rep_only_with_source_turn_and_evidence(api) -> None:
+    body = chat(api, "We use Salesforce and get about 400 inquiries a month.")
+    assert "facts" not in body
+    facts = api.get("/context/w1", headers=REP).json()["facts"]
+    assert facts["crm"]["value"] == "present" and facts["crm"]["turn"] == 1
+    assert facts["crm"]["source"] == "customer_stated" and "Salesforce" in facts["crm"]["evidence"]
+    assert facts["inquiry_volume_band"]["value"] == "300_1000"
+    trace = api.get("/context/w1", headers=REP).json()["decision_trace"]
+    assert "crm" in trace[-1]["facts_recorded"]
 
 
 def test_relay_draft_not_in_chat_response_or_outbox_before_approval(api) -> None:

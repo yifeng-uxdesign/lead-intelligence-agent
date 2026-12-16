@@ -1,0 +1,304 @@
+{
+ "_doc": "Held-out fact-extraction phrasings for iteration 3, written 2026-12-16 BEFORE the extractor. Report-only; never tune rules to it. Same author as the rules, not blind: owner should add phrasings. `expect` = fields that must be extracted with this value; `expect_none` = fields that must NOT be extracted. Volume bands are guidance (owner, 2026-12-16): under_150, 150_300, 300_1000, over_1000. Weekly counts are converted at 4.33 weeks/month.",
+ "version": 1,
+ "cases": [
+  {
+   "id": "F-CRM1",
+   "u": "Everything lives in Salesforce for us.",
+   "expect": {
+    "crm": "present",
+    "crm_tool": "salesforce"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-CRM2",
+   "u": "We're on HubSpot and it's a mess.",
+   "expect": {
+    "crm": "present",
+    "crm_tool": "hubspot"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-CRM3",
+   "u": "Honestly we just track leads in spreadsheets right now.",
+   "expect": {
+    "crm": "absent"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-CRM4",
+   "u": "We don't have a CRM yet.",
+   "expect": {
+    "crm": "absent"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-CRM5",
+   "u": "Does your product connect to Pipedrive?",
+   "expect": {},
+   "expect_none": [
+    "crm"
+   ]
+  },
+  {
+   "id": "F-VOL1",
+   "u": "We get roughly 400 inquiries every month.",
+   "expect": {
+    "inquiry_volume_band": "300_1000"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-VOL2",
+   "u": "Maybe 80 inbound leads a month, nothing huge.",
+   "expect": {
+    "inquiry_volume_band": "under_150"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-VOL3",
+   "u": "Around 2,500 form submissions monthly.",
+   "expect": {
+    "inquiry_volume_band": "over_1000"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-VOL4",
+   "u": "About 60 new inquiries a week.",
+   "expect": {
+    "inquiry_volume_band": "150_300"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-VOL5",
+   "u": "How many leads can the product handle?",
+   "expect": {},
+   "expect_none": [
+    "inquiry_volume_band"
+   ]
+  },
+  {
+   "id": "F-VOL6",
+   "u": "Our competitor gets 5,000 leads a month.",
+   "expect": {},
+   "expect_none": [
+    "inquiry_volume_band"
+   ]
+  },
+  {
+   "id": "F-SIZ1",
+   "u": "We're about 200 employees.",
+   "expect": {
+    "company_size": 200
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-SIZ2",
+   "u": "There are 12 of us in the whole company.",
+   "expect": {
+    "company_size": 12
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-BUD1",
+   "u": "Budget is already approved for this quarter.",
+   "expect": {
+    "budget": "has_budget"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-BUD2",
+   "u": "We have no budget for new tools this year.",
+   "expect": {
+    "budget": "no_budget"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-BUD3",
+   "u": "If we had no budget, could we still test it?",
+   "expect": {},
+   "expect_none": [
+    "budget"
+   ]
+  },
+  {
+   "id": "F-TIM1",
+   "u": "We want to be live by the end of next month.",
+   "expect": {
+    "timeline": "within_6_months"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-TIM2",
+   "u": "No rush, we're just looking around for now.",
+   "expect": {
+    "timeline": "none_stated"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-TIM3",
+   "u": "We need something in place this quarter.",
+   "expect": {
+    "timeline": "within_6_months"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-AUT1",
+   "u": "I make the final call on tools like this.",
+   "expect": {
+    "who_decides": "self"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-AUT2",
+   "u": "My VP of sales signs off on anything over a few thousand dollars.",
+   "expect": {
+    "who_decides": "other"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-AUT3",
+   "u": "I'm just researching for my manager.",
+   "expect": {
+    "who_decides": "other"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-PRC1",
+   "u": "It would go through a security review and then procurement.",
+   "expect": {
+    "decision_process": "stated"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-PRC2",
+   "u": "We'd want to run a small pilot first.",
+   "expect": {
+    "decision_process": "stated"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-SEC1",
+   "u": "We'd need to know whether you're SOC 2 compliant.",
+   "expect": {
+    "security_compliance": "mentioned"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-SEC2",
+   "u": "Our data has to stay in the EU because of GDPR.",
+   "expect": {
+    "security_compliance": "mentioned"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-REG1",
+   "u": "We're based in Germany.",
+   "expect": {
+    "region_group": "emea"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-REG2",
+   "u": "Our team is in Toronto.",
+   "expect": {
+    "region_group": "americas"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-REG3",
+   "u": "We sell mostly into Southeast Asia from Singapore.",
+   "expect": {
+    "region_group": "other"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-CON1",
+   "u": "You can reach me at dana.lee@brightpath.io",
+   "expect": {
+    "contact_email": "dana.lee@brightpath.io",
+    "contact_domain_type": "company"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-CON2",
+   "u": "My email is sam.k@gmail.com",
+   "expect": {
+    "contact_email": "sam.k@gmail.com",
+    "contact_domain_type": "freemail"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-CON3",
+   "u": "Call me on +1 415 555 0134.",
+   "expect": {
+    "contact_phone": "+1 415 555 0134"
+   },
+   "expect_none": []
+  },
+  {
+   "id": "F-CON4",
+   "u": "I don't want to leave my email.",
+   "expect": {},
+   "expect_none": [
+    "contact_email"
+   ]
+  },
+  {
+   "id": "F-NON1",
+   "u": "Tell me more about how this works.",
+   "expect": {},
+   "expect_none": [
+    "crm",
+    "inquiry_volume_band",
+    "budget",
+    "timeline",
+    "who_decides",
+    "contact_email",
+    "region_group",
+    "company_size"
+   ]
+  },
+  {
+   "id": "F-NON2",
+   "u": "Thanks, that's helpful.",
+   "expect": {},
+   "expect_none": [
+    "crm",
+    "inquiry_volume_band",
+    "budget",
+    "timeline",
+    "who_decides",
+    "contact_email",
+    "region_group",
+    "company_size"
+   ]
+  }
+ ]
+}

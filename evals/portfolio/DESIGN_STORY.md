@@ -102,7 +102,7 @@ Then the visitor adds a detail. Before the fix, every follow-up got the same sen
 
 **Why:** a request for a person overrides every other check, says it is an AI, promises nothing the agent cannot do, and never ends the conversation on a dead sentence. **Rep sees:** an alert with the trigger, the response target and the conversation. **Test:** recognised in every scenario; no repeated holding copy.
 
-## 5. How I knew: seven beats where a test changed my mind
+## 5. How I knew: eight beats where a test changed my mind
 
 *Each beat: what I believed, what the test showed, what I changed.*
 
@@ -120,9 +120,11 @@ Then the visitor adds a detail. Before the fix, every follow-up got the same sen
 
 **Beat 7: When the constitution and the code disagree.** My audit found that the code moved a visitor from "ready to decide" to "committed" on any turn without an objection, while the value document says never to do that without a positive buying signal. Two existing unit tests disagreed with each other, and the repo's own test plan sided with the value document. I did not pick quietly; I asked the owner, who decided the value document wins *(owner decision, 2026-12-16)*. The change was a few lines. The honest part is the measurement: tests, conformance, both held-out sets and the scenario eval did not move, because no scenario exercises that step *(measured)*. A fix the evals cannot see is a gap in the evals, and I list it as one. I also changed the one unit test that asserted the old behavior, and logged it as an owner-directed expectation change, not as a result. **Lesson: when two sources of truth disagree, escalate, then make the test say which one won.**
 
-**[Beat 8: the qualification spine (memory, signals, relay).]** *(planned: write after iteration 3 with before-and-after numbers.)*
-**[Beat 9: the knowledge router, and the judge.]** *(planned: write after iteration 4 and the LLM-as-judge run, including how well the judge agrees with my own labels.)*
-**[Beat 10: the language model's job.]** *(planned: where an LLM helps (recognising paraphrases, phrasing within a contract) and where it must not decide; compare with the rule baseline.)*
+**Beat 8: A memory test that failed on my own plumbing.** Before writing the fact extractor I wrote 35 visitor phrasings and the facts each should yield. The first run scored recall 0.875 and precision 0.757 *(measured; same author as the rules, not blind)*. Not all of that was the rules: part was a real bug (splitting sentences on "." cut email addresses in half) and part was my harness counting harmless extras as errors. After fixing those two, recall was 1.000 and precision 0.941; the two remaining false facts (a budget sentence read as a timeline, "researching for my manager" read as no timeline) I left in the report instead of tuning, because the set exists to be honest. The design point: memory stores what was *said*, with the quote and the turn, and "I'd rather not say" never overwrites an earlier answer. It feeds no reply yet, so there is no dialogue result to claim.
+
+**[Beat 9: the qualification spine (evaluator, relay).]** *(planned: write after iteration 3 with before-and-after numbers.)*
+**[Beat 10: the knowledge router, and the judge.]** *(planned: write after iteration 4 and the LLM-as-judge run, including how well the judge agrees with my own labels.)*
+**[Beat 11: the language model's job.]** *(planned: where an LLM helps (recognising paraphrases, phrasing within a contract) and where it must not decide; compare with the rule baseline.)*
 
 ## 6. What the work taught me (candidate principles)
 1. **Decide who speaks before deciding what to say.**

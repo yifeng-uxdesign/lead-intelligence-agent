@@ -29,6 +29,7 @@ from pydantic import BaseModel
 from src.clients.sierra.fit_criteria import SIERRA_FIT_CRITERIA
 from src.collaboration.mode_state_machine import CollaborationMode, ModeStateMachine
 from src.core.lead_context import LeadContext
+from src.domain.lead_facts import facts_snapshot
 from src.domain.session_state import (
     KEY_APPROVAL_REQUIRED,
     KEY_COLLABORATION_MODE,
@@ -214,6 +215,8 @@ class ContextResponse(BaseModel):
     decision_trace: List[Dict[str, Any]] = []
     # Rep-internal: session-level terminal outcome so far (iteration 2).
     terminal: Dict[str, Any] = {}
+    # Rep-internal: what the visitor told us, with source, turn and evidence (iteration 3).
+    facts: Dict[str, Any] = {}
 
 
 class BriefResponse(BaseModel):
@@ -326,6 +329,7 @@ def get_context(lead_id: str) -> ContextResponse:
         rep_notices=rep_notices(ctx.metadata),
         decision_trace=decision_traces(ctx.metadata),
         terminal=terminal_record(ctx.metadata),
+        facts=facts_snapshot(ctx.metadata),
     )
 
 

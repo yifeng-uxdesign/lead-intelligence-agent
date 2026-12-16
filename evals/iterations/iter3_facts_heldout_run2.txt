@@ -1,0 +1,5 @@
+heldout_facts  cases=35 expected_facts=32 recall=1.000 precision=0.941 false_facts=2
+  FAIL F-BUD1: 'Budget is already approved for this quarter.'
+       timeline: unexpected 'within_6_months'
+  FAIL F-AUT3: "I'm just researching for my manager."
+       timeline: unexpected 'none_stated'
