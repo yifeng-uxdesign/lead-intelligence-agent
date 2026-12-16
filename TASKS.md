@@ -74,6 +74,9 @@
   - [ ] Q-P2b (ask how to reach them on a human request: alert copy, owner); workspace display of widget signals; widget display of staged idle message
   - [ ] eval mapping for new facts
 - [x] 2026-12-16 Iteration 4a: knowledge router + question guard, fixture KB (370 tests; question held-out 10 -> 0 asked; only 2 of 10 answered)
+  - [x] 2026-12-16 qualitative assessment (13/27 pass; ceiling estimate ~21 with rules)
+  - [ ] fix: router unverified/miss answers are skipped in OBJECTION/HESITATION (pricing, security, setup get the objection template); needs a held-out first
+  - [ ] owner: decide human-hold exit (D2), fit-mismatch criteria beyond region/budget, pricing-scope wording; reconcile S3 expected terminal with the disqualification rule
   - [ ] owner: approve/extend KB entries (K01-K15 are draft) and the kb_miss wording; decide whether one miss should relay
   - [ ] KB coverage: near-miss questions become relays; widen matching only with a new held-out first
   - [ ] R25: answer then optional related question
