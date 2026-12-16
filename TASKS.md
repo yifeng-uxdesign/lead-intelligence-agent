@@ -58,6 +58,7 @@
   - [x] 2026-12-16 step 1 memory and signal fields (335 tests; held-out facts recall 1.000, precision 0.941)
   - [x] 2026-12-16 step 2 evaluator (343 tests; held-out run 1 10/14 with 2 wrongful disqualifications, fixed; run 2 14/14 not independent)
   - [x] 2026-12-16 step 2b reply selector (generic 18->3, loop menu 12->0, config A 132->128, 0 regress; 349 tests)
+  - [x] 2026-12-16 design canvas refreshed (board 19 Iteration log; Evidence subtitle). Timeline board still has no December phase
   - [ ] owner to review the new question copy and confirm the 2 isolated loop-guard tests
   - [ ] step 3 relay trigger + 24h flag; [ ] step 4 contact capture + leave-signal endpoint; [ ] eval mapping for new facts
 - [ ] Iteration 4: knowledge router
