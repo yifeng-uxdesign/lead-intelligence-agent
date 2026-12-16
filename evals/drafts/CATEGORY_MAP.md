@@ -100,3 +100,11 @@ Answer to "what else besides product, pricing, deployment?": **security and comp
 - C3. Is "decision trigger" meant to be `strong_buying_signal`, or a new moment such as asking for a quote or start date?
 - C4. Keep the names "trust state" and "lead capture state", or rename to mindset state and qualification state (proposed) to avoid promising earned trust?
 - C5. Accept the content-type grouping above for the knowledge router?
+
+## Owner answers (2026-12-16; recorded, see `evals/PLAN_BEHAVIOR_LAYER.md` 6.1)
+- **C1:** treated as answered by Q-K3 (yes) and F3 (yes): an accountability *question* is answered from approved text; an accountability *demand* is `commitment_demand`. Unless the owner objects.
+- **C2:** yes, security and compliance questions are a trigger (rep is told).
+- **C3:** a decision moment may be a strong buying signal, a quote request, or reporting research results (the last needs a definition).
+- **C4:** lead capture state is renamed **qualification state**. "Trust state" stays until the owner says otherwise.
+- **C5:** yes.
+

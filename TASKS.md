@@ -14,7 +14,7 @@
 - [ ] **Confirm personas A–F and give wording for A and F** (`evals/PLAN_V3_PERSONAS.md` P1)
 - [ ] **Read `evals/IMPACT_ANALYSIS.md`, then decide iteration 1 scope** (new held-out items; whether negotiation/commitment/contract rules are in; which decisions in section 0 to resolve first)
 - [x] 2026-12-15 Answered Q-H1 to Q-H4, Q-K1, Q-K3, Q-Q1 to Q-Q3, Q-S1, Q-P2 (recorded in `evals/PLAN_BEHAVIOR_LAYER.md` 6.1)
-- [ ] **Resolve flags F1, F2, F3, F5, F7 (F4 and F6 resolved 2026-12-15) and the unanswered Q-K2 (KB approval, K01 to K15) and Q-P1 (basic pricing)** in `evals/PLAN_BEHAVIOR_LAYER.md` 6.1; relay is a handoff type separate from the approval-gate RELAY mode (confirmed)
+- [ ] **Confirm my proposals from 2026-12-16** (`evals/PLAN_BEHAVIOR_LAYER.md` 6.1): scope of the 24-hour relay promise (amends R32), F7 chips, whether trust state is also renamed, what C3 'research results' means, F-d (soul vs code on COMMITMENT). Owner to supply later: Q-K2 KB approval, accountability wording, Q-P1 basic pricing
 - [ ] Send more job postings; refine `evals/JD_REQUIREMENTS_CONSOLIDATED.md`
 - [ ] Review the first draft of `evals/portfolio/CASE_STUDY.md` and fill the [your input] placeholders
 

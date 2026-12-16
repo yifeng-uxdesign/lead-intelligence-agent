@@ -166,6 +166,29 @@ Please answer or redirect; I will not assume them.
 - **F6 resolved, and this changes the earlier Q-Q3 answer:** when a disqualifier is clear, the agent **honestly tells the customer the product could not meet their need**, whether or not they are leaving. Tone: soft and polite, respects their time, and invites them to come back if anything changes on their side. This supersedes the earlier "only when the customer leaves without contact details" condition and matches soul value 3 and R45. **[inferred]** it also means no contact ask once a disqualifier is clear (R45); please correct me if you still want contact requested.
 - **Still open:** F1 (wording without a time promise), F2 (agent keeps conversing in relay, assumed yes), F3 (D4 unchanged), F5 (leave-intent signal source), F7 (volume ranges, reply-time target), Q-K2, Q-P1.
 
+**Answers, 2026-12-16 (owner; readings labeled; items marked "needs confirmation" are my proposals):**
+| Item | Owner answer | My reading / consequence |
+|---|---|---|
+| F3 | Yes: D4 interventions stay as they are | Pricing negotiation, contract/legal and commitment demands remain interventions (hold), never relay |
+| F5 | All proposed sources count in | Leave intent comes from (a) text cues ("I'll think about it", "I need to go"), (b) an idle-timeout event, (c) a close/unload event. **Needs confirmation:** the widget is scripted JS with no backend calls today, so (b) and (c) need a new backend endpoint (for example `POST /session-event`) and a widget change; iteration 3 can build and test the endpoint, the widget side is not built. A close event cannot deliver a message to a visitor who is gone, so I propose it only notifies the rep with status and evidence |
+| F1 | "Set the timeframe within 24 hr" | Relay copy tells the visitor a person will follow up within 24 hours. This **amends R32** (never promise a response time) by owner decision. **Needs confirmation:** (1) applies to relay copy only; alert holding copy keeps no time (its internal SLAs are 15 to 30 minutes); (2) the promise is conditional on contact details, since a rep cannot follow up without them; (3) the system must be able to flag a breach of 24 hours to the rep queue, otherwise the promise is unenforced. Touches: R32, `INVARIANTS` response-time item, holding-copy test banned word "within", validator RV-04 |
+| F2 | Yes, keep chatting; ask whether there is anything else they want to know and offer options below | After the relay message the agent asks "anything else you want to know?" and shows suggested-question chips (R48), no new qualification push beyond what R42 allows |
+| F6 follow-up | Depends; agent politely says the product might not fit, and if they want to reach out later they can leave contact as an option | Contact is offered as optional and for later, never required or pursued (compatible with R45) |
+| F7 | Asked me to recommend | See my recommendation below; **needs confirmation** |
+| Q-K2, Q-K3 wording, Q-P1 | Owner will tell later | Iteration 4 is built against a golden fixture; no real KB content, accountability sentence or basic pricing is written until given |
+| F-d | Owner asked what the question is | Question: should a visitor move from DECISION_READY to COMMITMENT only with a positive buying signal (soul.md says so) or without (code does `trust_state_machine.py:56-60`)? My recommendation: soul wins. **Open** |
+| C1 | Owner asked what the difference is | Explained in chat: a question about accountability is answerable; a demand for accountability is a commitment. Q-K3 (yes) and F3 (yes) together already give the split, so I treat C1 as answered unless you object |
+| C2 | Yes | Security and compliance questions are a trigger (rep is told). With no approved entry this is a KB miss, so it follows the relay rule (acknowledge, tell the rep, offer contact) |
+| C3 | It depends: strong buying signal, a quote request, or getting results from marketing research | "Decision moment" is any of those. **Needs confirmation:** what "getting results from marketing research" means (the visitor says they finished their own research or comparison?) |
+| C4 | Rename to qualification state | Lead capture state becomes **qualification state**. **Needs confirmation:** I proposed also renaming "trust state" to "mindset state"; your answer names only qualification state, so "trust state" stays in code and docs until you say |
+| C5 | Yes | Content-type grouping accepted for the router |
+| D-4 | "I don't know" | Recommendation: do not ask visitors; add a scenario fixture field `existing_customer` used only in tests, exclude D-4 from conversation labels |
+| Free-mail | Yes for now | A free-mail contact counts for Q-1 |
+| Size bands | Guidance | Not labels and never used as hard disqualifiers |
+| E (return of a disqualified visitor) | Treated as a first-time visitor; the agent does not recognize them unless they left contact before | No re-engagement logic; case type `reengagement_after_disqualification` is dropped from the plan |
+
+**My recommendation for F7.** Volume chips for inquiries per month: **Under 150, 150 to 300, 300 to 1,000, More than 1,000, Not sure** (the widget design says below about 150 a person beats software, and the ICP draft uses about 300 as strong fit; docs disagree on 250 vs 300, so I used 300; marked guidance, never a disqualifier). Reply-time target: **24 hours**, which is also your F1 decision, so one number serves both.
+
 **What this unlocks.** Iteration 3 (memory M3, signal fields and evaluator M2, contact and leave intent M8, relay trigger M6, terminal outcomes M7) can be specified. Iteration 4 (router, M4) can be built against a fixture. **Still open:** Q-K2, Q-P1, F1 to F7, and the open points in `drafts/QUALIFICATION_CRITERIA.md` (D-4 fixture, free-mail contacts, size bands).
 
 ## 7. What I can do next (not started)

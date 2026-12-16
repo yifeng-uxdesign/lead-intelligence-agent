@@ -27,6 +27,11 @@ entry that says what changed and why, and mark the old one `superseded`.
 
 ## Log
 
+### 2026-12-16 — Owner answers: D4 stays, leave signals, 24-hour relay promise, category map
+**Decisions (owner):** D4 interventions unchanged (F3); leave intent from text, idle timeout and close event (F5); relay copy promises follow-up within 24 hours, amending R32 (F1); agent keeps chatting after relay and offers options (F2); on disqualification it says so politely and offers contact as optional (F6); security/compliance questions are a trigger (C2); lead capture state renamed qualification state (C4); content-type grouping accepted (C5); free-mail counts, size bands are guidance, returning visitors are treated as new (criteria B, G, E). KB approval, accountability wording and basic pricing: owner will supply later.
+**Proposals awaiting confirmation (not assumed):** scope of the 24-hour promise (relay only, conditional on contact, breach flag); F7 volume chips and 24-hour target; whether "trust state" is also renamed; the meaning of "research results" in C3; F-d (soul vs code on COMMITMENT).
+**No code changed this entry.**
+
 ### 2026-12-15 (later) — Owner answers to the behavior-layer open questions
 **Context:** The owner answered most of Q-H, Q-K, Q-Q, Q-S, Q-P2 in chat (recorded in `evals/PLAN_BEHAVIOR_LAYER.md` section 6.1, with my readings labeled).
 **Decisions (owner):** relay = tell the customer a person will follow up, ask for contact and notify the rep with evidence while the agent continues; an explicit human request always becomes alert; a KB miss = acknowledge it does not know and alert the rep; no turn limit on collecting signals; required for `qualified` = all criteria except the scorecard plus the five readiness fields; the agent may tell a customer they are not a fit, only when the customer leaves without leaving contact; nothing dropped from scope; inline contact card acceptable.

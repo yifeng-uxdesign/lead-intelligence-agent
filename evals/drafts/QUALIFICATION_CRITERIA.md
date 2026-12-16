@@ -50,3 +50,12 @@ Five readiness fields (budget, timeline, who decides, decision process, security
 - **F.** Is the "no timeline = nothing within 6 months" horizon final? It is marked "decided" in ICP_DRAFT 3.4, while PLANNING_LOG 2026-11-14 records the opposite (nurture) and 2026-11-15 supersedes it. Confirm the later entry stands.
 - **G.** Size/volume bands (50–1,000 employees; 150/250/300 inquiries a month; $15K ACV) are placeholders in your doc. Are they labels or only guidance?
 - **H.** "AMS" = Americas? (unconfirmed in PLANNING_LOG 2026-11-16.)
+
+## Owner answers (2026-12-16)
+- **B:** a free-mail contact counts for now.
+- **C / D-4:** owner does not know how to test D-4. Recommendation: a scenario fixture field, not asked in conversation.
+- **G:** size and volume bands are guidance, not labels.
+- **E:** a returning visitor is treated as a first-time visitor; the agent does not use earlier disqualification (it recognizes a visitor only if contact was left before). The case type `reengagement_after_disqualification` is dropped.
+- **Disqualified outcome** (Q-Q3 follow-up): the agent honestly and politely says the product may not meet their need, invites them back if their situation changes, and offers contact as optional for later.
+- **Security and compliance readiness:** recorded only; not required for `qualified`.
+
