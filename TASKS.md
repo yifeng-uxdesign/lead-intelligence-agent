@@ -66,6 +66,9 @@
   - [x] 2026-12-16 step 4 contact question + `/session-event` + widget `leave.js` (364 tests; held-out 5 -> 14 of 14; widget 49/49; config A unchanged)
   - [x] 2026-12-16 backend-connected widget mode (`?backend=URL`; 54/54 widget tests; e2e run clean)
   - [ ] F-b: naming HubSpot skips the selector (seen live) -> candidate fix, needs owner go-ahead
+  - [x] 2026-12-16 scripted handoff asks for contact directly (captureContact; 55/55 widget tests)
+  - [ ] owner: confirm 2 changed widget tests; approve direct-contact copy on handoff screens
+  - [ ] owner: `main` still has the old `web/` widget with the cue lines and "simulated" wording
   - [ ] owner: approve contact question, idle copy; confirm the replaced contact test
   - [ ] investigate recorded conformance baseline (0.45) vs fresh run (0.636) before re-recording
   - [ ] Q-P2b (ask how to reach them on a human request: alert copy, owner); workspace display of widget signals; widget display of staged idle message

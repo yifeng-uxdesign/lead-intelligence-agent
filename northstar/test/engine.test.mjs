@@ -204,9 +204,8 @@ test("repair: a refusal is accepted, the question is closed, and the conversatio
 
 test("repair: refusing an email at the contact ask is accepted and the email is not asked for again", async () => {
   const c = fast();
-  await c.send("I want to speak to a real person");
-  await c.choose("email"); // contact.ask
-  assert.equal(c.getState().nodeId, "contact.ask");
+  await c.send("I want to speak to a real person"); // the agent asks directly how to reach them
+  assert.equal(c.getState().nodeId, "intervention.explain");
   const before = assistantTexts(c).length;
   await c.send("I don't want to share my email.");
   assert.equal(c.getState().nodeId, "intervention.noted");
@@ -406,15 +405,26 @@ test("asking for a person saves a lead with the reason, a summary and the transc
   assert.ok(lead.summary.some((l) => /inbound inquiries/i.test(l)), JSON.stringify(lead.summary));
 });
 
-test("a work email is saved with the lead; a personal one is not", async () => {
-  const { store, c } = withStore();
+test("the direct contact question saves a work email, a free-mail address or a phone number with the lead", async () => {
+  const cases = [["my address is sam@gmail.com", { email: "sam@gmail.com" }],
+    ["sam@brightpath-software.com.", { email: "sam@brightpath-software.com" }],
+    ["you can call me on +44 20 7946 0958", { phone: "+44 20 7946 0958" }]];
+  for (const [text, want] of cases) {
+    const { store, c } = withStore();
+    await c.send("I want to speak to a real person please");
+    await c.send(text);
+    assert.deepEqual(store.listLeads()[0].contact, want);
+    assert.equal(c.getState().nodeId, "contact.saved");
+  }
+});
+
+test("the handoff screens ask for contact directly and no longer offer email/note buttons", async () => {
+  const { c } = withStore();
   await c.send("I want to speak to a real person please");
-  await c.choose("email");
-  await c.send("my address is sam@gmail.com");
-  assert.equal(store.listLeads()[0].contact.email, undefined);
-  await c.send("sam@brightpath-software.com.");
-  assert.equal(store.listLeads()[0].contact.email, "sam@brightpath-software.com");
-  assert.equal(c.getState().nodeId, "contact.saved");
+  const s = c.getState();
+  assert.match(assistantTexts(c).join(" "), /best email or phone number for them to reach you\? It’s optional/);
+  assert.deepEqual(s.choices.map((x) => x.label).includes("Share a work email"), false);
+  assert.ok(s.choices.some((x) => x.label === "I’d rather not share"));
 });
 
 test("a person joins: their name shows, the assistant goes quiet, messages travel both ways", async () => {

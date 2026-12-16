@@ -656,11 +656,12 @@ export const NODES = {
   "intervention.again": {
     replies: [
       { text: "Understood. A person is the right next step." },
-      { text: "I’ve shared this conversation with the team again. I can’t say exactly when someone will join, so I’ll stay here until they do. You can share a work email so they can follow up, leave a note, or stop here." },
+      { text: "I’ve shared this conversation with the team again. I can’t say exactly when someone will join, so I’ll stay here until they do." },
+      { text: "What’s the best email or phone number for them to reach you? It’s optional, and you can skip it." },
     ],
+    captureContact: { saved: "contact.saved" },
     choices: [
-      { id: "email", label: "Share a work email", next: "contact.ask" },
-      { id: "note", label: "Leave a note without contact details", next: "intervention.noted" },
+      { id: "skip", label: "I’d rather not share", next: "intervention.noted" },
       { id: "stop", label: "Stop here", next: "intervention.close" },
     ],
     routes: [
@@ -674,10 +675,11 @@ export const NODES = {
     replies: [
       { text: "Of course. A person should help with this: legal review, security questionnaires, authorization, live commercial commitments, or simply wanting to talk with someone are all outside what I should settle in chat." },
       { text: "I’ve let the team know you’d like to talk, and shared this conversation so you won’t need to repeat yourself. I can’t say exactly when someone will join, so I’ll stay here with you until they do." },
+      { text: "What’s the best email or phone number for them to reach you? It’s optional, and you can skip it." },
     ],
+    captureContact: { saved: "contact.saved" },
     choices: [
-      { id: "email", label: "Share a work email", next: "contact.ask" },
-      { id: "note", label: "Leave a note without contact details", next: "intervention.noted" },
+      { id: "skip", label: "I’d rather not share", next: "intervention.noted" },
       { id: "continue", label: "Keep exploring for now", next: "product.intro" },
       { id: "stop", label: "Stop here", next: "intervention.close" },
     ],
@@ -719,7 +721,7 @@ export const NODES = {
     fallback: { text: "Just a work address, or skip. Either is fine.", next: null },
   },
   "contact.saved": {
-    replies: [{ text: "Thank you. I’ve saved that address and shared this conversation with the team, so you won’t have to repeat yourself, and someone can follow up with you there. I can’t say exactly when, so I’ll stay here until someone joins." }],
+    replies: [{ text: "Thank you. I’ve saved your contact details and shared this conversation with the team, so you won’t have to repeat yourself, and someone can follow up with you. I can’t say exactly when, so I’ll stay here until someone joins." }],
     choices: [RESTART, { id: "more", label: "Keep exploring", next: "product.intro" }],
     routes: [],
     fallback: { text: "Your details are with the team. I’m here if you have another question.", next: null },
@@ -730,8 +732,10 @@ export const NODES = {
     replies: [
       { text: "I’m sorry. Going in circles isn’t acceptable, and you shouldn’t have to keep repeating yourself." },
       { text: "I’m going to stop trying to handle this myself and ask a person on the team to take it from here. I’ve shared this conversation with them, so you won’t have to repeat yourself. I can’t say exactly when someone will join." },
+      { text: "If you’d like them to reach you directly, what’s the best email or phone number? It’s optional, and you can skip it." },
     ],
-    choices: [{ id: "note", label: "Leave a note for the team", next: "alert.noted" }, RESTART],
+    captureContact: { saved: "contact.saved" },
+    choices: [{ id: "skip", label: "I’d rather not share", next: "alert.noted" }, RESTART],
     routes: [],
   },
   "alert.noted": {
@@ -1062,7 +1066,7 @@ export const REPAIR = {
     unknown: /^\s*(i )?(honestly |really )?(don'?t|do not) know( the answer| that| yet)?[.!]?\s*$|^\s*(i have )?no idea[.!]?\s*$|^\s*i('?m| am) not (sure|certain)( about that)?[.!]?\s*$|^\s*(i )?(can'?t|cannot) say[.!]?\s*$/i,
   },
   // A refusal or "I don't know" closes a fit question. Where it closes a contact ask, the conversation moves here.
-  refusalNext: { "contact.ask": "intervention.noted", "contact.personal": "intervention.noted", "curious.contact": "curious.keep", "buyer.handoff": "buyer.later" },
+  refusalNext: { "intervention.explain": "intervention.noted", "intervention.again": "intervention.noted", "alert.handoff": "alert.noted", "contact.ask": "intervention.noted", "contact.personal": "intervention.noted", "curious.contact": "curious.keep", "buyer.handoff": "buyer.later" },
   refusal: { tiers: [
     { text: "Of course, that’s completely fine. We’ll leave that out." },
     { text: "Understood. You don’t have to share it, and nothing here depends on it." },

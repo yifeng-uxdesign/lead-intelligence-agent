@@ -17,6 +17,7 @@ import {
 } from "./scenarios.js";
 import { createNullStore } from "./store.js";
 
+const PHONE_RE = /(?:\+?\d[\d\s().-]{7,}\d)/;
 const EMAIL_RE = /[^\s@]+@([^\s@]+\.[a-z]{2,})/i;
 
 function straighten(text) {
@@ -639,6 +640,17 @@ export function createConversation({ config, onTypingDelay, store: givenStore })
     }
 
     const node = NODES[state.nodeId];
+
+    // A direct "how can they reach you?" question: any email (free-mail counts) or a phone number, optional.
+    if (node?.captureContact) {
+      const e = text.match(EMAIL_RE);
+      const ph = text.match(PHONE_RE);
+      if (e || ph) {
+        state.contact = e ? { email: e[0].replace(/[.,;:!?)]+$/, "") } : { phone: ph[0].trim() };
+        await respond(node.captureContact.saved);
+        return;
+      }
+    }
 
     // A work email typed where one is wanted: company domains only.
     if (node?.captureEmail) {
