@@ -63,7 +63,7 @@ export function createLeaveSink({ backendUrl, leadId, store, fetchImpl = (...a) 
   return (type) => {
     if (backendUrl) {
       try {
-        const body = JSON.stringify({ lead_id: leadId, event: type });
+        const body = JSON.stringify({ lead_id: typeof leadId === "function" ? leadId() : leadId, event: type });
         const p = fetchImpl(`${backendUrl.replace(/\/$/, "")}/session-event`, {
           method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true,
         });
@@ -71,6 +71,6 @@ export function createLeaveSink({ backendUrl, leadId, store, fetchImpl = (...a) 
       } catch { /* a failed signal must never break the page */ }
       return;
     }
-    store?.postSignal?.({ leadId, type });
+    store?.postSignal?.({ leadId: typeof leadId === "function" ? leadId() : leadId, type });
   };
 }

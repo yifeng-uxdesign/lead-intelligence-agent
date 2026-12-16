@@ -1,6 +1,7 @@
 import { WIDGET_CONFIG } from "./config.js";
 import { createConversation } from "./engine.js";
 import { createBrowserStore } from "./store.js";
+import { createBackendConversation } from "./backend_conversation.js";
 import { createLeaveSignals, createLeaveSink } from "./leave.js";
 
 const REDUCE_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -17,7 +18,12 @@ function el(html) {
 
 export function mountWidget(root) {
   const leadStore = createBrowserStore();
-  const conversation = createConversation({
+  // ?backend=http://localhost:8000 switches one page load to backend mode without editing config.
+  const backendUrl = new URLSearchParams(location.search).get("backend") || WIDGET_CONFIG.backend?.url || null;
+  const onTypingDelay = ({ ms }) => (REDUCE_MOTION ? 80 : ms);
+  const conversation = backendUrl
+    ? createBackendConversation({ config: WIDGET_CONFIG, url: backendUrl, onTypingDelay })
+    : createConversation({
     config: WIDGET_CONFIG,
     // A conversation that reaches a person is saved here; the lead workspace (workspace.html) reads it and writes back.
     store: leadStore,
@@ -28,8 +34,11 @@ export function mountWidget(root) {
   const sessionId = `ns-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   const leave = createLeaveSignals({
     idleMs: WIDGET_CONFIG.leave?.idleMs,
-    onEvent: createLeaveSink({ backendUrl: WIDGET_CONFIG.leave?.backendUrl, leadId: sessionId, store: leadStore }),
+    onEvent: createLeaveSink({ backendUrl: WIDGET_CONFIG.leave?.backendUrl || backendUrl, leadId: conversation.leadId || sessionId, store: leadStore }),
   });
+
+  // Backend mode: pick up staged messages (an idle follow-up, a person-approved reply) while the page is open.
+  if (backendUrl) setInterval(() => conversation.pollOutbox(), WIDGET_CONFIG.backend?.outboxPollMs || 5000);
 
   const launcher = el(`
     <button class="ns-launcher" type="button" aria-expanded="false" aria-controls="ns-widget-panel">

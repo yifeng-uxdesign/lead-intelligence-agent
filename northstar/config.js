@@ -29,5 +29,8 @@ export const WIDGET_CONFIG = {
   placeholder: "Write a message…",
   // Leave signals (iteration 3 step 4). idleMs: quiet time before an "idle" event. backendUrl: null keeps the demo
   // self-contained (events go to the local store); set it to POST them to the agent backend's /session-event.
+  // Backend mode: url null keeps the scripted demo. Set it (e.g. "http://localhost:8000") to send chat to the agent
+  // backend (POST /chat) and show what it answers; leave signals then go to the same backend automatically.
+  backend: { url: null, outboxPollMs: 5000 },
   leave: { idleMs: 120000, backendUrl: null },
 };
