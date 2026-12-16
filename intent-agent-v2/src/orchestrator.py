@@ -73,6 +73,7 @@ from src.customer_layer import outcome_copy
 from src.customer_layer.question_policy import is_why_asked, next_question_field, select_discovery_reply
 from src.domain import outcomes
 from src.knowledge import router as knowledge_router
+from src.customer_layer import repair
 from src.customer_layer.question_policy import SELECTOR_STATES
 from src.domain.qualification import evaluate_qualification
 from src.domain.lead_facts import clear_pending_question, facts_snapshot, record_question, pending_question, record_fact
@@ -309,6 +310,11 @@ def run_customer_response_path(
     if fit_confirmed:
         context.metadata.pop("fit_mismatch_detected", None)
 
+    # Iteration 4: "that's not what I asked" / "give me a straight answer" are about the conversation: repair it.
+    repair_intent = repair.detect(visitor_text)
+    if repair_intent and int(context.metadata.get(KEY_TURN_COUNT, 0)) > 1 and not lead_signals.identity_question:
+        return repair.reply(context.metadata, repair_intent, int(context.metadata.get(KEY_TURN_COUNT, 0)))
+
     # Iteration 3 step 2b: answer what the visitor said and ask the one next open question
     # before falling back to the state template. Not used when a notice topic is in play.
     if not notice_trigger and not lead_signals.identity_question and (outcomes.discovery_allowed(context.metadata) or is_why_asked(visitor_text)):
@@ -452,7 +458,8 @@ def run_turn(
     qualification = evaluate_qualification(ctx.metadata)
     # Iteration 4: a visitor question is answered from approved text or honestly not answered (knowledge router).
     kb_result = None
-    if turn_number > 1 and not lead_signals.identity_question and not is_why_asked(raw_message):
+    repair_intent = repair.detect(raw_message) if turn_number > 1 else None
+    if turn_number > 1 and not lead_signals.identity_question and not is_why_asked(raw_message) and not repair_intent:
         kb_result = knowledge_router.route(raw_message)
     no_information = interpretation_status in ("empty", "failed")
     if not no_information:
@@ -558,7 +565,7 @@ def run_turn(
     outcomes.note_contact_if_given(ctx.metadata)
     outcome_event: Optional[Dict[str, Any]] = None
     if collaboration_mode == CollaborationMode.AUTONOMOUS and not human_hold and interpretation_status not in ("empty", "failed") \
-            and not is_why_asked(raw_message):  # a visitor questioning why we ask gets the explanation first
+            and not is_why_asked(raw_message) and not repair_intent:  # why-we-ask and repair turns get their reply first
         outcome_event = outcomes.decide_outcome(
             ctx.metadata,
             qualification=qualification,
@@ -568,7 +575,7 @@ def run_turn(
             exhausted=next_question_field(ctx.metadata) is None,
             human_hold=human_hold,
             kb_miss=(f"{kb_result['id']} / {raw_message[:80]}"
-                     if kb_result and kb_result["kind"] != "answer" and trust_state in SELECTOR_STATES else None),
+                     if kb_result and _kb_honest_reply_allowed(kb_result, trust_state) else None),
         )
     if outcome_event is not None:
         has_contact = outcomes.has_contact(ctx.metadata)
@@ -610,7 +617,7 @@ def run_turn(
             visitor_text=raw_message,
         )
         kb_source: Optional[str] = None
-        if kb_result is not None and (kb_result["kind"] == "answer" or trust_state in SELECTOR_STATES):
+        if kb_result is not None and (kb_result["kind"] == "answer" or _kb_honest_reply_allowed(kb_result, trust_state)):
             base_text = kb_result["text"]  # answered from approved text, or honestly not answered
             kb_source = f"agent:kb:{kb_result['id']}" if kb_result["kind"] == "answer" else f"agent:{kb_result['id']}"
         if outcome_event is not None:
@@ -629,6 +636,7 @@ def run_turn(
                 or trust_state in _LOOP_GUARD_EXEMPT_STATES
                 or outcome_event is not None
                 or kb_source is not None
+                or bool(repair_intent)
             ),
         )
         loop_guard_applied = agent_text != base_text
@@ -646,6 +654,8 @@ def run_turn(
             asked_field = ctx.metadata.get("_selector_field")
             if asked_field and outcome_event is None:
                 response_source = "agent:ask:" + str(asked_field)
+            if repair_intent and outcome_event is None and not lead_signals.identity_question:
+                response_source = f"agent:repair:{repair_intent}"
             if kb_source and not (outcome_event is not None and outcome_event["reason"] != outcomes.R_KB_MISS):
                 response_source = kb_source
             if outcome_event is not None:
@@ -708,6 +718,13 @@ def run_turn(
         interpretation_status=interpretation_status,
         decision_trace=trace,
     )
+
+
+def _kb_honest_reply_allowed(kb_result: Dict[str, str], trust_state: TrustState) -> bool:
+    """An honest "no verified answer" (and its relay) for a question about a known unknown (pricing, security, setup,
+    contracts...) is right in every state: an empathy template in its place ignores the question. A question no entry
+    matches (a plain miss) keeps the empathy-first states as they are."""
+    return kb_result["kind"] == "unverified" or (kb_result["kind"] == "miss" and trust_state in SELECTOR_STATES)
 
 
 def apply_session_event(ctx: LeadContext, event: str, *, handoff_manager: HandoffManager) -> Dict[str, Any]:

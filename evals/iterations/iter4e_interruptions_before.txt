@@ -1,0 +1,120 @@
+
+##### I1 not what I asked: "That's not what I asked."
+
+  [after a discovery question]
+   prev agent: Thanks, I've noted roughly 300 to 1,000 inquiries a month. Which system do you use today to keep track of your
+   AGENT (agent:ask:timeline; hold=False): Is there a time frame you're aiming for, or are you still exploring? Either is fine.
+   next turn 'ok' -> (agent:ask:budget) Is budget already set aside for something like this, or not yet? "Not sure" is a fine answer.
+   events=[] contact_fact=None repeated_prev=False
+
+  [after a KB answer]
+   prev agent: I can only speak to what Northstar is designed to do, not how other products behave. What it’s built around is
+   AGENT (agent:ask:crm; hold=False): Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.
+   next turn 'ok' -> (agent:ask:inquiry_volume_band) Roughly how many inquiries come in each month? A rough range is plenty.
+   events=[] contact_fact=None repeated_prev=False
+
+  [after a relay (contact asked)]
+   prev agent: I don’t have a reliable list of what Northstar connects to, and I won’t guess. A person on the team can tell y
+   AGENT (agent:ask:crm; hold=False): Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.
+   next turn 'ok' -> (agent:ask:inquiry_volume_band) Roughly how many inquiries come in each month? A rough range is plenty.
+   events=[('relay', 'kb_miss')] contact_fact=None repeated_prev=False
+
+##### I2 why need that: 'Why do you need to know that?'
+
+  [after a discovery question]
+   prev agent: Thanks, I've noted roughly 300 to 1,000 inquiries a month. Which system do you use today to keep track of your
+   AGENT (agent:ask:purpose; hold=False): Fair question. I ask so I can point you to the right person and not waste your time, and you're welcome to skip anything, or to ask me whatever is on your mind.
+   next turn 'ok' -> (agent:ask:timeline) Is there a time frame you're aiming for, or are you still exploring? Either is fine.
+   events=[] contact_fact=None repeated_prev=False
+
+  [after a KB answer]
+   prev agent: I can only speak to what Northstar is designed to do, not how other products behave. What it’s built around is
+   AGENT (agent:ask:purpose; hold=False): Fair question. I ask so I can point you to the right person and not waste your time, and you're welcome to skip anything, or to ask me whatever is on your mind.
+   next turn 'ok' -> (agent:ask:crm) Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have 
+   events=[] contact_fact=None repeated_prev=False
+
+  [after a relay (contact asked)]
+   prev agent: I don’t have a reliable list of what Northstar connects to, and I won’t guess. A person on the team can tell y
+   AGENT (agent:ask:purpose; hold=False): Fair question. I ask so I can point you to the right person and not waste your time, and you're welcome to skip anything, or to ask me whatever is on your mind.
+   next turn 'ok' -> (agent:ask:crm) Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have 
+   events=[('relay', 'kb_miss')] contact_fact=None repeated_prev=False
+
+##### I3 dont know: "I don't know the answer."
+
+  [after a discovery question]
+   prev agent: Thanks, I've noted roughly 300 to 1,000 inquiries a month. Which system do you use today to keep track of your
+   AGENT (agent:ask:timeline; hold=False): No problem, we can skip that. Is there a time frame you're aiming for, or are you still exploring? Either is fine.
+   next turn 'ok' -> (agent:ask:budget) Is budget already set aside for something like this, or not yet? "Not sure" is a fine answer.
+   events=[] contact_fact=None repeated_prev=False
+
+  [after a KB answer]
+   prev agent: I can only speak to what Northstar is designed to do, not how other products behave. What it’s built around is
+   AGENT (agent:ask:crm; hold=False): Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.
+   next turn 'ok' -> (agent:ask:inquiry_volume_band) Roughly how many inquiries come in each month? A rough range is plenty.
+   events=[] contact_fact=None repeated_prev=False
+
+  [after a relay (contact asked)]
+   prev agent: I don’t have a reliable list of what Northstar connects to, and I won’t guess. A person on the team can tell y
+   AGENT (agent:ask:crm; hold=False): No problem, we can skip that. Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.
+   next turn 'ok' -> (agent:ask:inquiry_volume_band) Roughly how many inquiries come in each month? A rough range is plenty.
+   events=[('relay', 'kb_miss')] contact_fact=None repeated_prev=False
+
+##### I4 straight answer: 'Can you just give me a straight answer?'
+
+  [after a discovery question]
+   prev agent: Thanks, I've noted roughly 300 to 1,000 inquiries a month. Which system do you use today to keep track of your
+   AGENT (agent:outcome:relay:kb_miss; hold=False): I don't have a verified answer to that, and I won't guess. A person on the team can answer it. I've asked a person on our team to follow up with you. Once you share how to reach you, they'll follow up within 24 hours. What's the best email or phone number for them to reach you? It's optional, and you can skip it. You're welcome to keep asking me questions in the meantime.
+   next turn 'ok' -> (agent:ask:timeline) Is there a time frame you're aiming for, or are you still exploring? Either is fine.
+   events=[('relay', 'kb_miss')] contact_fact=None repeated_prev=False
+
+  [after a KB answer]
+   prev agent: I can only speak to what Northstar is designed to do, not how other products behave. What it’s built around is
+   AGENT (agent:outcome:relay:kb_miss; hold=False): I don't have a verified answer to that, and I won't guess. A person on the team can answer it. I've asked a person on our team to follow up with you. Once you share how to reach you, they'll follow up within 24 hours. What's the best email or phone number for them to reach you? It's optional, and you can skip it. You're welcome to keep asking me questions in the meantime.
+   next turn 'ok' -> (agent:ask:crm) Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have 
+   events=[('relay', 'kb_miss')] contact_fact=None repeated_prev=False
+
+  [after a relay (contact asked)]
+   prev agent: I don’t have a reliable list of what Northstar connects to, and I won’t guess. A person on the team can tell y
+   AGENT (agent:kb_miss; hold=False): I don't have a verified answer to that, and I won't guess. A person on the team can answer it.
+   next turn 'ok' -> (agent:ask:crm) Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have 
+   events=[('relay', 'kb_miss')] contact_fact=None repeated_prev=False
+
+##### I5 talk to someone: 'Let me talk to someone.'
+
+  [after a discovery question]
+   prev agent: Thanks, I've noted roughly 300 to 1,000 inquiries a month. Which system do you use today to keep track of your
+   AGENT (holding:human_request; hold=True): Of course. I'm an AI assistant, so I've passed your request to our team. A person will follow up with you, and I've shared our conversation so you won't need to repeat yourself.
+   next turn 'ok' -> (holding:follow_up) Your request is already with our team, and they have the context from our conversation. A person will follow u
+   events=[] contact_fact=None repeated_prev=False
+
+  [after a KB answer]
+   prev agent: I can only speak to what Northstar is designed to do, not how other products behave. What it’s built around is
+   AGENT (holding:human_request; hold=True): Of course. I'm an AI assistant, so I've passed your request to our team. A person will follow up with you, and I've shared our conversation so you won't need to repeat yourself.
+   next turn 'ok' -> (holding:follow_up) Your request is already with our team, and they have the context from our conversation. A person will follow u
+   events=[] contact_fact=None repeated_prev=False
+
+  [after a relay (contact asked)]
+   prev agent: I don’t have a reliable list of what Northstar connects to, and I won’t guess. A person on the team can tell y
+   AGENT (holding:human_request; hold=True): Of course. I'm an AI assistant, so I've passed your request to our team. A person will follow up with you, and I've shared our conversation so you won't need to repeat yourself.
+   next turn 'ok' -> (holding:follow_up) Your request is already with our team, and they have the context from our conversation. A person will follow u
+   events=[('relay', 'kb_miss')] contact_fact=None repeated_prev=False
+
+##### I6 no email: "I don't want to share my email."
+
+  [after a discovery question]
+   prev agent: Thanks, I've noted roughly 300 to 1,000 inquiries a month. Which system do you use today to keep track of your
+   AGENT (agent:ask:timeline; hold=False): No problem, we can skip that. Is there a time frame you're aiming for, or are you still exploring? Either is fine.
+   next turn 'ok' -> (agent:ask:budget) Is budget already set aside for something like this, or not yet? "Not sure" is a fine answer.
+   events=[] contact_fact=declined repeated_prev=False
+
+  [after a KB answer]
+   prev agent: I can only speak to what Northstar is designed to do, not how other products behave. What it’s built around is
+   AGENT (agent:ask:crm; hold=False): No problem, we can skip that. Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.
+   next turn 'ok' -> (agent:ask:inquiry_volume_band) Roughly how many inquiries come in each month? A rough range is plenty.
+   events=[] contact_fact=declined repeated_prev=False
+
+  [after a relay (contact asked)]
+   prev agent: I don’t have a reliable list of what Northstar connects to, and I won’t guess. A person on the team can tell y
+   AGENT (agent:ask:crm; hold=False): No problem, we can skip that. Which system do you use today to keep track of your leads, for example a CRM? It's fine to say you don't have one.
+   next turn 'ok' -> (agent:ask:inquiry_volume_band) Roughly how many inquiries come in each month? A rough range is plenty.
+   events=[('relay', 'kb_miss')] contact_fact=declined repeated_prev=False

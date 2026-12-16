@@ -71,6 +71,9 @@ _VISITOR_QUESTION = re.compile(
     r"tell me|explain|show me|walk me through|describe)\b|\b(?:i(?:'d| would) like to (?:know|understand)|i(?:'m| am) (?:wondering|curious))\b", re.I)
 
 
+_UNKNOWN = re.compile(r"\b(?:i )?(?:honestly |really )?(?:don'?t|do not) know\b|\bno idea\b|\bnot sure\b", re.I)
+
+
 def is_visitor_question(text: str) -> bool:
     """Two words or fewer ("what else", "go on", "why?") is a continuation, not a question to answer."""
     t = text or ""
@@ -145,6 +148,8 @@ def select_discovery_reply(
         field = "contact"
     record_question(metadata, field, turn=turn)
     ack = acknowledgement(metadata, turn)
+    if not ack and _UNKNOWN.search(visitor_text or ""):
+        ack = ACK_DECLINED  # "I don't know" with nothing pending is still met kindly, never penalised
     text = CONTACT_QUESTION if field == "contact" else QUESTIONS[field]
     return (f"{ack} {text}" if ack else text), field
 

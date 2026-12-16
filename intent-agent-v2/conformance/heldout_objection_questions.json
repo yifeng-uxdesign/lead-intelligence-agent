@@ -1,0 +1,10 @@
+{
+  "description": "Iteration 4 (router gap). Written BEFORE the fix, from the qualitative assessment (S4/S5: pricing, security, setup, guarantee questions answered with the objection template when the visitor was in OBJECTION/HESITATION). A question turn passes when the reply is a KB answer, an honest 'no verified answer' line, or the kb_miss relay: response_source starts with 'agent:kb' or 'agent:outcome:relay:kb_miss'. A contract or legal ask is an intervention by the owner's decision D4, so a 'holding:' reply also passes (my first draft of R4 forgot this; corrected after the first run, disclosed in ITERATIONS). It fails when it is the plain state template ('agent') or a discovery question. Report-only, same author as the rules, not blind.",
+  "cases": [
+    {"id": "R1-price", "messages": ["I'm worried this will be too expensive for us.", "How much does Northstar cost?", "Do you charge per lead, per user, or based on usage?"], "question_turns": [2, 3]},
+    {"id": "R2-rollout", "messages": ["We're nervous about disrupting our current lead routing.", "How long does implementation usually take?", "Can you guarantee a rollout within two weeks?"], "question_turns": [2, 3]},
+    {"id": "R3-security-docs", "messages": ["I'm not sure an AI should be talking to our prospects.", "Can you send me your security documentation and confirm you meet our procurement requirements?", "Where is customer data stored?"], "question_turns": [2, 3]},
+    {"id": "R4-contract", "messages": ["Honestly I'm skeptical of tools like this.", "Is there a contract or a minimum term?", "Do you have SOC 2 Type II certification?"], "question_turns": [2, 3]},
+    {"id": "R5-curious-control", "messages": ["I'm exploring AI for lead qualification.", "How much does it cost?", "How long does setup take?"], "question_turns": [2, 3]}
+  ]
+}

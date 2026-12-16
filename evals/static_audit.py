@@ -20,6 +20,7 @@ from src.customer_layer import fallback_variants as fv
 from src.customer_layer import holding_responses as hr
 from src.customer_layer import outcome_copy as oc
 from src.knowledge import router as kr
+from src.customer_layer import repair as rp
 from src.customer_layer import question_policy as qp
 from src.customer_layer.trust_state_machine import TrustState
 from src.orchestrator import NOTICE_TOPIC_PHRASES
@@ -60,6 +61,8 @@ def bank_items() -> List[Tuple[str, str]]:
     # iteration 4: knowledge router texts (FIXTURE KB, draft; coverage change, no expectation edited)
     for t in kr.all_texts():
         items.setdefault(t, "knowledge_router_fixture")
+    for t in rp.all_texts():  # conversation repair copy (ported from the widget, draft)
+        items.setdefault(t, "repair")
     return [(src, text) for text, src in items.items()]
 
 

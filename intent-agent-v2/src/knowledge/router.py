@@ -29,9 +29,9 @@ _KB_PATH = os.path.join(os.path.dirname(__file__), "fixture_kb.json")
 _EXTRA_UNVERIFIED = [
     ("kb_pricing", r"\b(price|prices|pricing|cost|costs|how much|plans?|discounts?|free trial|trial|per (seat|user|month))\b",
      "I don't have verified pricing, and I won't guess. A person on the team can tell you."),
-    ("kb_security", r"\b(security|secure|safe|privacy|compliance|complian\w+|gdpr|soc ?2|iso ?27001|data (storage|retention|residency)|retention|encrypt\w*)\b",
+    ("kb_security", r"\b(security|secure|safe|privacy|compliance|complian\w+|gdpr|soc ?2|iso ?27001|data (storage|retention|residency|location)|retention|encrypt\w*|stored|hosted|hosting)\b",
      "That's one a person should answer directly, so you get it right."),
-    ("kb_setup", r"\b(set ?up|implementation|implement|onboarding|go.?live|how long (does|would|will) (it|this|setup|implementation))\b",
+    ("kb_setup", r"\b(set ?up|implementation|implement|onboarding|roll.?out|go.?live|how long (does|would|will) (it|this|setup|implementation))\b",
      "I can't say how long it would take for your team. A person can look at your situation."),
     ("kb_languages", r"\b(languages?|multilingual|translate|whatsapp|sms|voice|phone channel|channels?)\b",
      "I can't confirm that. A person can."),
@@ -58,10 +58,15 @@ class Entry:
 def _load() -> List[Entry]:
     data = json.load(open(_KB_PATH, encoding="utf-8"))
     out: List[Entry] = []
+    # security first: "where is our data stored, can we choose the region?" is a security question, not availability
+    for eid, pat, text in _EXTRA_UNVERIFIED:
+        if eid == "kb_security":
+            out.append(Entry(eid, "unverified", re.compile(pat, re.I), [text]))
     for e in data["entries"]:
         out.append(Entry(e["id"], e["kind"], re.compile(e["pattern"], re.I), list(e["replies"])))
     for eid, pat, text in _EXTRA_UNVERIFIED:
-        out.append(Entry(eid, "unverified", re.compile(pat, re.I), [text]))
+        if eid != "kb_security":
+            out.append(Entry(eid, "unverified", re.compile(pat, re.I), [text]))
     out.append(Entry(_K01[0], "answer", re.compile(_K01[1], re.I), [_K01[2]]))
     return out
 

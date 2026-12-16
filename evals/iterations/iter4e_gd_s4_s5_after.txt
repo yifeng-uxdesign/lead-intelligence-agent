@@ -1,0 +1,24 @@
+
+===== GD-S4
+[1] We're evaluating AI tools for our global sales organization. Before we go furthe
+    (agent) I'd love to understand what matters most to you about trust. What would success look like for you in the next few months, and what's one thing you'd want to get clearer on first?
+[2] Do you have SOC 2 Type II certification?
+    (agent:outcome:relay:kb_miss) That's one a person should answer directly, so you get it right. I've asked a person on our team to follow up with you. Once you share how to reach you, they'll follow up within 24 hours. What's the best email or phone number for 
+[3] Where is customer data stored? Can we choose the region?
+    (agent:kb_security) That's one a person should answer directly, so you get it right.
+[4] Does your system send prospect information to third-party LLM providers?
+    (agent:kb_llm) That’s a question about how data is handled behind the scenes, and a person should answer it so you get it right. I can’t say from here, and I won’t guess.
+[5] Can you send me your security documentation and confirm that you meet our procur
+    (agent:kb_security) That's one a person should answer directly, so you get it right.
+
+===== GD-S5
+[1] We're looking at a few vendors. I need to understand whether this is going to be
+    (agent) I'd love to understand what matters most to you about how this compares with what you use today. What would success look like for you in the next few months, and what's one thing you'd want to get clearer on first?
+[2] How much does Northstar cost?
+    (agent:outcome:relay:kb_miss) I don't have verified pricing, and I won't guess. A person on the team can tell you. I've asked a person on our team to follow up with you. Once you share how to reach you, they'll follow up within 24 hours. What's the best email 
+[3] Do you charge per lead, per user, or based on usage?
+    (agent:kb_pricing) I don't have verified pricing, and I won't guess. A person on the team can tell you.
+[4] How long does implementation usually take?
+    (agent:kb_setup) I can't say how long it would take for your team. A person can look at your situation.
+[5] We can't afford to disrupt our current lead routing process. Can you guarantee a
+    (agent:kb_setup) I can't say how long it would take for your team. A person can look at your situation.

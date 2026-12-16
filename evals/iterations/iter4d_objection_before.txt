@@ -1,0 +1,9 @@
+  FAIL R1-price turn 2 [OBJECTION]: 'How much does Northstar cost?' -> agent
+  FAIL R1-price turn 3 [OBJECTION]: 'Do you charge per lead, per user, or based on usage?' -> agent
+  FAIL R3-security-docs turn 2 [OBJECTION]: 'Can you send me your security documentation and confirm you ' -> agent
+  FAIL R3-security-docs turn 3 [OBJECTION]: 'Where is customer data stored?' -> agent
+  FAIL R4-contract turn 2 [CURIOSITY]: 'Is there a contract or a minimum term?' -> holding:contract_legal_ask
+  FAIL R4-contract turn 3 [CURIOSITY]: 'Do you have SOC 2 Type II certification?' -> holding:follow_up
+  FAIL R5-curious-control turn 2 [OBJECTION]: 'How much does it cost?' -> agent
+  FAIL R5-curious-control turn 3 [OBJECTION]: 'How long does setup take?' -> agent
+heldout_objection_questions question_turns=10 answered_or_honest=2/10

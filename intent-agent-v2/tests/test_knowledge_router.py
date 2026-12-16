@@ -68,3 +68,20 @@ def test_no_kb_reply_during_a_human_hold() -> None:
     c = _client()
     r = _chat(c, "Hi", "Can I talk to a real person?", "How is your agent different?")
     assert not _ctx(c)["decision_trace"][-1]["response_source"].startswith("agent:kb")
+
+
+def test_router_gap_unverified_topics_get_the_honest_line_in_objection_state() -> None:
+    c = _client()
+    r = _chat(c, "I'm worried this will be too expensive for us.", "How much does Northstar cost?")
+    src = _ctx(c)["decision_trace"][-1]["response_source"]
+    assert src == "agent:outcome:relay:kb_miss" and "pricing" in r[1]["customer_message"]
+
+
+def test_repair_replies_do_not_ask_a_discovery_question_or_open_a_relay_and_escalate() -> None:
+    c = _client()
+    r = _chat(c, "Hi", "We get about 400 inquiries a month.", "That's not what I asked.", "That's not what I asked.",
+              "Can you just give me a straight answer?")
+    srcs = [t["response_source"] for t in _ctx(c)["decision_trace"]]
+    assert srcs[2:] == ["agent:repair:misunderstood", "agent:repair:misunderstood", "agent:repair:straight"]
+    assert r[2]["customer_message"] != r[3]["customer_message"]  # tier 2 differs from tier 1
+    assert _ctx(c)["outcome_events"]["events"] == []
