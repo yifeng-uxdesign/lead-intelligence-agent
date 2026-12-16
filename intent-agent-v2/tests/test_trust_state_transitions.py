@@ -60,11 +60,14 @@ def test_trust_building_to_decision_ready_on_buying_signal() -> None:
     assert out == TrustState.DECISION_READY
 
 
-def test_decision_ready_advances_to_commitment() -> None:
+def test_decision_ready_stays_without_a_buying_signal() -> None:
+    """Changed 2026-12-16 by owner decision (F-d): soul.md wins. This test used to assert
+    that an empty transition advanced to COMMITMENT; that contradicted soul.md "Never: move to
+    COMMITMENT from DECISION_READY without a positive buying signal" and the test below."""
     m = TrustStateMachine()
     m.current_state = TrustState.DECISION_READY
     out = m.transition({})
-    assert out == TrustState.COMMITMENT
+    assert out == TrustState.DECISION_READY
 
 
 def test_no_op_transition_when_rules_do_not_apply() -> None:

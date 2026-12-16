@@ -189,6 +189,14 @@ Please answer or redirect; I will not assume them.
 
 **My recommendation for F7.** Volume chips for inquiries per month: **Under 150, 150 to 300, 300 to 1,000, More than 1,000, Not sure** (the widget design says below about 150 a person beats software, and the ICP draft uses about 300 as strong fit; docs disagree on 250 vs 300, so I used 300; marked guidance, never a disqualifier). Reply-time target: **24 hours**, which is also your F1 decision, so one number serves both.
 
+**Confirmations, 2026-12-16 (owner, second message):**
+- **F-d decided: `soul.md` wins.** DECISION_READY moves to COMMITMENT only with a positive buying signal. **Implemented** (`trust_state_machine.py`); see `evals/ITERATIONS.md` "Iteration 3, step 0".
+- **C1:** confirmed (question answered, demand held).
+- **F1 scope confirmed:** the 24-hour promise applies to relay copy only, is conditional on contact details, and the system must flag a missed 24 hours to the rep queue. Amends R32.
+- **F5 confirmed:** leave intent from text cues, idle timeout and close event; the close event only notifies the rep. Backend endpoint in iteration 3; widget side not built.
+- **C4 confirmed as applied:** only lead capture state is renamed (qualification state); trust state keeps its name.
+- **C3:** a visitor saying they finished their own research or comparison is a **false positive**, not a decision moment. Decision moment = strong buying signal or a quote request. Guard items in `conformance/heldout_iter3.json` (all three pass today).
+
 **What this unlocks.** Iteration 3 (memory M3, signal fields and evaluator M2, contact and leave intent M8, relay trigger M6, terminal outcomes M7) can be specified. Iteration 4 (router, M4) can be built against a fixture. **Still open:** Q-K2, Q-P1, F1 to F7, and the open points in `drafts/QUALIFICATION_CRITERIA.md` (D-4 fixture, free-mail contacts, size bands).
 
 ## 7. What I can do next (not started)

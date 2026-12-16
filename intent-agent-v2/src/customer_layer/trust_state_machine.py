@@ -52,9 +52,12 @@ class TrustStateMachine:
         strong_buying_signal = bool(signals.get("strong_buying_signal", False))
         resolve = bool(signals.get("resolve", False))
 
-        # Final stage: commitment unless the prospect signals pullback.
+        # Final stage: commitment needs a positive buying signal (soul.md "Never": move to
+        # COMMITMENT from DECISION_READY without one) and no pullback. Iteration 3 / F-d:
+        # the code used to advance on any turn without pullback; owner decided 2026-12-16
+        # that soul.md wins.
         if self.current_state == TrustState.DECISION_READY:
-            if objection or urgency == "low":
+            if objection or urgency == "low" or not strong_buying_signal:
                 return self.current_state
             self.current_state = TrustState.COMMITMENT
             return self.current_state

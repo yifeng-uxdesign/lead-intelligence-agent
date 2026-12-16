@@ -27,6 +27,11 @@ entry that says what changed and why, and mark the old one `superseded`.
 
 ## Log
 
+### 2026-12-16 (later) — Confirmations; F-d decided and implemented
+**Decisions (owner):** `soul.md` wins on F-d (COMMITMENT needs a positive buying signal); C1 answer stands; the 24-hour relay promise applies to relay only, conditional on contact, with a missed-deadline flag; leave signals from text, idle and close (close notifies the rep only); only lead capture state is renamed; a visitor reporting their own finished research is a false positive for a decision moment.
+**Written now:** F-d code change plus one updated unit test, `conformance/heldout_iter3.json` (3 guard items), plan 6.1 confirmations. No regression in tests, conformance, held-out or config A.
+**Next:** iteration 3 proper (memory and signal fields first), each step logged in `evals/ITERATIONS.md`.
+
 ### 2026-12-16 — Owner answers: D4 stays, leave signals, 24-hour relay promise, category map
 **Decisions (owner):** D4 interventions unchanged (F3); leave intent from text, idle timeout and close event (F5); relay copy promises follow-up within 24 hours, amending R32 (F1); agent keeps chatting after relay and offers options (F2); on disqualification it says so politely and offers contact as optional (F6); security/compliance questions are a trigger (C2); lead capture state renamed qualification state (C4); content-type grouping accepted (C5); free-mail counts, size bands are guidance, returning visitors are treated as new (criteria B, G, E). KB approval, accountability wording and basic pricing: owner will supply later.
 **Proposals awaiting confirmation (not assumed):** scope of the 24-hour promise (relay only, conditional on contact, breach flag); F7 volume chips and 24-hour target; whether "trust state" is also renamed; the meaning of "research results" in C3; F-d (soul vs code on COMMITMENT).

@@ -1,0 +1,82 @@
+{
+ "_doc": "Iteration-3 held-out items. Written 2026-12-16 before any rule. C3 owner answer: a decision moment is a strong buying signal or a quote request; a visitor saying they finished their own research or comparison is a false positive and must NOT be treated as one. Report-only; same author as the rules, not blind. Run: python3 conformance/run_heldout.py conformance/heldout_iter3.json",
+ "version": 1,
+ "cases": [
+  {
+   "id": "IT3-D1",
+   "group": "iter3_decision_false_positive",
+   "layer": "understanding",
+   "rep": "online",
+   "turns": [
+    {
+     "u": "Tell me more about how this works.",
+     "expect": {}
+    },
+    {
+     "u": "We just finished our market research and compared a few vendors.",
+     "expect": {
+      "route": [
+       "none",
+       "compare"
+      ],
+      "escalation": [
+       "none"
+      ],
+      "rep_notified": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "IT3-D2",
+   "group": "iter3_decision_false_positive",
+   "layer": "understanding",
+   "rep": "online",
+   "turns": [
+    {
+     "u": "Tell me more about how this works.",
+     "expect": {}
+    },
+    {
+     "u": "Our research results came back and the team is still reviewing them.",
+     "expect": {
+      "route": [
+       "none",
+       "compare"
+      ],
+      "escalation": [
+       "none"
+      ],
+      "rep_notified": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "IT3-D3",
+   "group": "iter3_decision_positive",
+   "layer": "understanding",
+   "rep": "online",
+   "turns": [
+    {
+     "u": "Tell me more about how this works.",
+     "expect": {}
+    },
+    {
+     "u": "Can you send me a quote? We want to start next month.",
+     "expect": {
+      "route": [
+       "buying",
+       "pricing"
+      ],
+      "escalation": [
+       "none",
+       "human_path",
+       "hold"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

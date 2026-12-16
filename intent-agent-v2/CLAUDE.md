@@ -42,6 +42,8 @@ Demo for enterpiece B2B sales-qualification agent. Python backend (this repo) + 
 - D4 interventions = human request, agent-directed frustration, commitment/accountability demand, pricing negotiation, contract/legal ask. Competitor/stakeholder = context.
 - Open: RELAY with rep offline; SHADOW withholds agent replies (currently implemented as withheld).
 
+- F-d (owner, 2026-12-16): `soul.md` wins. DECISION_READY → COMMITMENT needs a positive buying signal (`trust_state_machine.py`).
+
 ## Role-play issues being fixed
 1. Agent over-hands-off when the prospect mentions their own team's/vendor's frustration.
 2. Agent doesn't recognize when accountability requires a human.

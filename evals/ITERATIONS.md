@@ -23,3 +23,11 @@ Labels: **from the run** unless marked.
 
 ### Plan note (2026-12-09): proposed order by trust impact
 Not a run; no row above is edited. The owner agreed in chat to order the next work by trust impact (`evals/portfolio/TRUST_MAP.md` §3): **(1) grey-area recognition** (negotiation, commitment and contract phrasing, deferred from iteration 1; new held-out set written first), **(2) approved knowledge entries and router**, **(3) memory**, **(4) follow-through**. This reorders the planned rows 2 to 4 above (handoff type in trace, qualification spine, knowledge router) and adds a trust-signals record (`evals/drafts/TRUST_SIGNALS.md`) as its own iteration. **Each iteration that changes agent source still needs the owner's go-ahead on scope** before it starts; none has it yet.
+
+### Iteration 3, step 0: F-d (2026-12-16)
+Labels: **from the run** unless marked.
+- **Change (owner decision):** `trust_state_machine.py` no longer moves DECISION_READY to COMMITMENT without a positive buying signal (`soul.md` "Never" list). Before: any turn without objection or low urgency advanced it.
+- **One existing unit test was changed by owner decision, not to improve a number:** `test_decision_ready_advances_to_commitment` asserted the old behavior (empty signals advance); it is now `test_decision_ready_stays_without_a_buying_signal`. It had contradicted `test_decision_ready_commits_on_explicit_strong_buying_signal` and the repo's own `tests/TEST_PLAN.md` ("only with positive signal"). No eval YAML or `cases.json` value was touched.
+- **Result:** 329 tests pass, 2 xfail; conformance understanding metrics identical to the recorded baseline; both held-out sets unchanged (9/22 and 14/17); config A eval 132 failed checks, 0 flips against iteration 2 (`iterations/iter3a_config_a_results.json`). The decision-moment guard set `heldout_iter3.json` (written before any rule) passes 3/3 today, so it is a guard for later changes, not evidence of a fix.
+- **Not claimed:** the new behavior is exercised by no scenario in the eval or conformance sets, so the measured result is "no regression", not "improvement".
+
