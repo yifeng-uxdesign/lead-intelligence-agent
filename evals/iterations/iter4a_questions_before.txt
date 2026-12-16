@@ -1,0 +1,11 @@
+  ASKED ON QUESTION Q1-blackbox turn 2: "How is your agent different? I don't want another black-box " -> agent:ask:crm
+  ASKED ON QUESTION Q1-blackbox turn 3: 'Can I see how it explains a score?' -> agent:ask:inquiry_volume_band
+  ASKED ON QUESTION Q2-integration turn 3: 'Does it integrate with it?' -> agent:ask:inquiry_volume_band
+  ASKED ON QUESTION Q2-integration turn 4: 'What does setup involve?' -> agent:ask:timeline
+  ASKED ON QUESTION Q3-data turn 2: 'Is my data safe with you?' -> agent:ask:crm
+  ASKED ON QUESTION Q3-data turn 3: 'Who sees the conversations?' -> agent:ask:inquiry_volume_band
+  ASKED ON QUESTION Q4-compare turn 2: 'What makes this better than a chatbot builder?' -> agent:ask:crm
+  ASKED ON QUESTION Q4-compare turn 3: 'How long does it take to learn?' -> agent:ask:inquiry_volume_band
+  ASKED ON QUESTION Q5-no-question-mark turn 2: 'tell me how the scoring actually works' -> agent:ask:crm
+  ASKED ON QUESTION Q5-no-question-mark turn 3: 'explain what happens to a lead after it is qualified' -> agent:ask:inquiry_volume_band
+heldout_questions question_turns=10 asked_on_question=10 statement_turns=7 asked_on_statement=5

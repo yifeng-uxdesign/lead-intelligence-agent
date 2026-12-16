@@ -1,0 +1,40 @@
+diff --git a/intent-agent-v2/src/customer_layer/question_policy.py b/intent-agent-v2/src/customer_layer/question_policy.py
+index 7f0f715..ba83e48 100644
+--- a/intent-agent-v2/src/customer_layer/question_policy.py
++++ b/intent-agent-v2/src/customer_layer/question_policy.py
+@@ -12,6 +12,7 @@ Rules (owner R4 to R6, R39, R41; soul.md values 3 and 5):
+   number) and makes no claim of its own;
+ - contact is asked last, once, with consent wording (R41, step 4): only after every other askable
+   field is closed, never if it is stated, declined or already asked, and it is optional;
++- not used when the visitor just asked something (guard, iteration 4): it must not skip their question;
+ - not used while the visitor is hesitating or objecting (those states need empathy first),
+   at the decision moment, or on turn 1 (a greeting).
+ 
+@@ -62,6 +63,18 @@ PURPOSE_EXPLANATION = (
+ )
+ 
+ 
++# The visitor is asking something (a "?", an interrogative opener, or "tell me / explain ..."). A reply that
++# skips their question and starts discovery reads as ignoring them (owner's manual test, 2026-12-16), so the
++# selector yields: the old state template runs until the knowledge router (iteration 4) answers or hands off.
++_VISITOR_QUESTION = re.compile(
++    r"\?|^\s*(?:so\s+|and\s+|but\s+|ok(?:ay)?,?\s+)?(?:what|how|why|who|whom|whose|when|where|which|can|could|does|do|did|is|are|was|were|will|would|should|"
++    r"tell me|explain|show me|walk me through|describe)\b|\b(?:i(?:'d| would) like to (?:know|understand)|i(?:'m| am) (?:wondering|curious))\b", re.I)
++
++
++def is_visitor_question(text: str) -> bool:
++    return bool(_VISITOR_QUESTION.search(text or ""))
++
++
+ def is_why_asked(text: str) -> bool:
+     return bool(_WHY_ASKED.search(text or ""))
+ 
+@@ -121,6 +134,8 @@ def select_discovery_reply(
+         return PURPOSE_EXPLANATION, "purpose"
+     if turn <= 1 or trust_state not in SELECTOR_STATES:
+         return None
++    if is_visitor_question(visitor_text):
++        return None
+     field = next_question_field(metadata)
+     if field is None:
+         if not contact_question_due(metadata):

@@ -73,7 +73,7 @@
   - [ ] investigate recorded conformance baseline (0.45) vs fresh run (0.636) before re-recording
   - [ ] Q-P2b (ask how to reach them on a human request: alert copy, owner); workspace display of widget signals; widget display of staged idle message
   - [ ] eval mapping for new facts
-- [ ] Iteration 4: knowledge router
+- [ ] Iteration 4: knowledge router (start: guard experiment found, see ITERATIONS; guard ships WITH the router, not alone)
 - [x] 2026-12-14 System prompt v1 stable core drafted, no LLM (`evals/drafts/llm_seam/SYSTEM_PROMPT_V1_CORE.md`)
 - [ ] Iteration 5: LLM-as-a-judge run on config A replies
 - [ ] Iterations 6–7: LLM extraction and phrasing prototypes (after rules)

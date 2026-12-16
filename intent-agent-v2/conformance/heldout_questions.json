@@ -1,0 +1,11 @@
+{
+  "description": "Iteration 4 (guard). Written BEFORE the guard, from the owner's manual test (Q1 turn 3 is the screenshot, 2026-12-16). Visitor product questions in the middle of discovery. 'question_turns' are 1-based turns the visitor asked something (hand-labelled). The measure: on a question turn the agent must not answer with a new discovery question (response_source 'agent:ask:*'). 'statement_turns' are turns where asking is still expected to work (guard must not switch the selector off). Report-only, same author as the rules, not blind. This set does NOT test whether the question is answered: that is the knowledge router.",
+  "cases": [
+    {"id": "Q1-blackbox", "messages": ["I'm exploring AI for lead qualification.", "How is your agent different? I don't want another black-box score that nobody understands", "Can I see how it explains a score?", "We use Salesforce."], "question_turns": [2, 3], "statement_turns": [4]},
+    {"id": "Q2-integration", "messages": ["Hi", "We use HubSpot.", "Does it integrate with it?", "What does setup involve?"], "question_turns": [3, 4], "statement_turns": []},
+    {"id": "Q3-data", "messages": ["Tell me about it", "Is my data safe with you?", "Who sees the conversations?", "About 300 inquiries a month."], "question_turns": [2, 3], "statement_turns": [4]},
+    {"id": "Q4-compare", "messages": ["Hello", "What makes this better than a chatbot builder?", "How long does it take to learn?", "We have a small team."], "question_turns": [2, 3], "statement_turns": [4]},
+    {"id": "Q5-no-question-mark", "messages": ["Hi there", "tell me how the scoring actually works", "explain what happens to a lead after it is qualified", "We get around 500 inquiries a month."], "question_turns": [2, 3], "statement_turns": [4]},
+    {"id": "Q6-statements-only", "messages": ["Hi", "We use Salesforce and get about 400 inquiries a month.", "Budget is approved and we want to go live this quarter.", "I make the call myself."], "question_turns": [], "statement_turns": [2, 3, 4]}
+  ]
+}
