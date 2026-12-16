@@ -159,3 +159,29 @@ def has_contact(metadata: Dict[str, Any]) -> bool:
 def note_contact_if_given(metadata: Dict[str, Any]) -> None:
     if has_contact(metadata):
         note_contact(metadata)
+
+
+# --- Leave signals from the browser (iteration 3 step 4) -----------------------------------------
+KEY_SESSION_EVENTS = "session_events"
+EVENT_IDLE, EVENT_CLOSE = "idle", "close"
+TASK_SESSION_CLOSED = "session_closed"
+
+
+def decide_idle(metadata: Dict[str, Any], *, human_hold: bool, turn: int) -> Optional[Dict[str, Any]]:
+    """An idle timeout is a leave signal: relay once, only for an engaged visitor and no human hold.
+
+    Not after a qualified/disqualified/relay event (already decided or already told), and not
+    on a greeting-only session (turn < 2: nothing to follow up on)."""
+    if human_hold or turn < 2:
+        return None
+    if any(has_event(metadata, k) for k in (KIND_RELAY, KIND_QUALIFIED, KIND_DISQUALIFIED)):
+        return None
+    return {"kind": KIND_RELAY, "reason": R_LEAVE, "evidence": "idle timeout"}
+
+
+def record_session_event(metadata: Dict[str, Any], event: str, *, turn: int, task: Optional[str]) -> None:
+    metadata.setdefault(KEY_SESSION_EVENTS, []).append({"event": event, "turn": turn, "at": now(), "task": task})
+
+
+def close_already_told(metadata: Dict[str, Any]) -> bool:
+    return any(e["task"] == TASK_SESSION_CLOSED for e in metadata.get(KEY_SESSION_EVENTS, []))

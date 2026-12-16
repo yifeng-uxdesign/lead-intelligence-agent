@@ -1,0 +1,33 @@
+{
+  "description": "Iteration 3 step 4. Written BEFORE the contact question and the session-event endpoint. Report-only, same author as the rules, not blind. Each case plays chat messages and session events ('@idle', '@close') through the real API and checks: which fields the agent asked (rep-side trace response_source 'agent:ask:<field>'), which outcome events exist, and whether a customer message was staged (outbox) by an event. 'asked_contact' = number of turns that asked for contact (must never exceed 1). 'outbox' = number of customer messages an event staged. 'rep_tasks' = event kinds the rep was told about via session events.",
+  "cases": [
+    {"id": "C-ASK-LAST", "messages": ["Hi", "We use HubSpot, about 400 inquiries a month.", "Budget is approved, we want to go live this quarter.", "I decide myself. A demo then a pilot."],
+     "expect": {"asked_contact": 1, "contact_asked_last": true, "events": []}},
+    {"id": "C-ASK-ONCE", "messages": ["Hi", "We use HubSpot, about 400 inquiries a month.", "Budget is approved, we want to go live this quarter.", "I decide myself. A demo then a pilot.", "Not sure what else to say", "ok"],
+     "expect": {"asked_contact": 1, "events": []}},
+    {"id": "C-DECLINE", "messages": ["Hi", "We use HubSpot, about 400 inquiries a month.", "Budget is approved, we want to go live this quarter.", "I decide myself. A demo then a pilot.", "I'd rather not share my email", "ok", "ok"],
+     "expect": {"asked_contact": 1, "events": []}},
+    {"id": "C-GIVEN-EARLY", "messages": ["Hi, I'm sam@acmecorp.com", "We use HubSpot, about 400 inquiries a month.", "Budget is approved, we want to go live this quarter.", "I decide myself. A demo then a pilot."],
+     "expect": {"asked_contact": 0, "events": [{"kind": "qualified", "reason": "criteria_met"}]}},
+    {"id": "C-FREEMAIL", "messages": ["Hi", "We use HubSpot, about 400 inquiries a month.", "Budget is approved, we want to go live this quarter.", "I decide myself. A demo then a pilot.", "sam.lee@gmail.com"],
+     "expect": {"asked_contact": 1, "events": [{"kind": "qualified", "reason": "criteria_met"}]}},
+    {"id": "C-IDLE", "messages": ["Hi", "What does this do?", "@idle"],
+     "expect": {"events": [{"kind": "relay", "reason": "leave_intent"}], "outbox": 1, "rep_tasks": ["relay:leave_intent"]}},
+    {"id": "C-IDLE-TWICE", "messages": ["Hi", "What does this do?", "@idle", "@idle"],
+     "expect": {"events": [{"kind": "relay", "reason": "leave_intent"}], "outbox": 1, "rep_tasks": ["relay:leave_intent"]}},
+    {"id": "C-IDLE-NOT-ENGAGED", "messages": ["Hi", "@idle"],
+     "expect": {"events": [], "outbox": 0, "rep_tasks": []}},
+    {"id": "C-IDLE-HUMAN-HOLD", "messages": ["Hi", "Can I talk to a real person?", "@idle"],
+     "expect": {"events": [], "outbox": 0, "rep_tasks": []}},
+    {"id": "C-IDLE-AFTER-DQ", "messages": ["Hi", "We are in Japan.", "@idle"],
+     "expect": {"events": [{"kind": "disqualified", "reason": "clear_disqualifier"}], "outbox": 0, "rep_tasks": []}},
+    {"id": "C-CLOSE", "messages": ["Hi", "What does this do?", "@close"],
+     "expect": {"events": [], "outbox": 0, "rep_tasks": ["session_closed"]}},
+    {"id": "C-CLOSE-NOT-ENGAGED", "messages": ["Hi", "@close"],
+     "expect": {"events": [], "outbox": 0, "rep_tasks": []}},
+    {"id": "C-CLOSE-TWICE", "messages": ["Hi", "What does this do?", "@close", "@close"],
+     "expect": {"events": [], "outbox": 0, "rep_tasks": ["session_closed"]}},
+    {"id": "C-CLOSE-AFTER-RELAY", "messages": ["Hi", "What does this do?", "@idle", "@close"],
+     "expect": {"events": [{"kind": "relay", "reason": "leave_intent"}], "outbox": 1, "rep_tasks": ["relay:leave_intent", "session_closed"]}}
+  ]
+}

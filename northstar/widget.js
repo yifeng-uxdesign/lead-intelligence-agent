@@ -1,6 +1,7 @@
 import { WIDGET_CONFIG } from "./config.js";
 import { createConversation } from "./engine.js";
 import { createBrowserStore } from "./store.js";
+import { createLeaveSignals, createLeaveSink } from "./leave.js";
 
 const REDUCE_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -15,12 +16,19 @@ function el(html) {
 }
 
 export function mountWidget(root) {
+  const leadStore = createBrowserStore();
   const conversation = createConversation({
     config: WIDGET_CONFIG,
     // A conversation that reaches a person is saved here; the lead workspace (workspace.html) reads it and writes back.
-    store: createBrowserStore(),
+    store: leadStore,
     // The engine works out how long a reply of this length should take; reduced motion shortens it.
     onTypingDelay: ({ ms }) => (REDUCE_MOTION ? 80 : ms),
+  });
+
+  const sessionId = `ns-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const leave = createLeaveSignals({
+    idleMs: WIDGET_CONFIG.leave?.idleMs,
+    onEvent: createLeaveSink({ backendUrl: WIDGET_CONFIG.leave?.backendUrl, leadId: sessionId, store: leadStore }),
   });
 
   const launcher = el(`
@@ -92,6 +100,7 @@ export function mountWidget(root) {
       scrollThread();
     } else {
       panel.classList.remove("ns-panel--in");
+      leave.leave(); // closing after engaging tells the rep; it never messages the visitor
       if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
     }
   }
@@ -157,7 +166,7 @@ export function mountWidget(root) {
         btn.type = "button";
         btn.className = "ns-chip";
         btn.textContent = starter.label;
-        btn.addEventListener("click", () => conversation.startFrom(starter.scenarioId));
+        btn.addEventListener("click", () => { conversation.startFrom(starter.scenarioId); leave.engage(); });
         wrap.append(btn);
       }
       thread.append(wrap);
@@ -194,7 +203,7 @@ export function mountWidget(root) {
           btn.type = "button";
           btn.className = "ns-ask";
           btn.textContent = choice.label;
-          btn.addEventListener("click", () => conversation.choose(choice.id));
+          btn.addEventListener("click", () => { conversation.choose(choice.id); leave.engage(); });
           box.append(btn);
         }
         thread.append(box);
@@ -211,7 +220,7 @@ export function mountWidget(root) {
           btn.type = "button";
           btn.className = "ns-chip";
           btn.textContent = choice.label;
-          btn.addEventListener("click", () => conversation.choose(choice.id));
+          btn.addEventListener("click", () => { conversation.choose(choice.id); leave.engage(); });
           wrap.append(btn);
         }
         if (restartChoice) {
@@ -219,7 +228,7 @@ export function mountWidget(root) {
           btn.type = "button";
           btn.className = "ns-chip ns-chip--quiet";
           btn.textContent = restartChoice.label;
-          btn.addEventListener("click", () => conversation.restart());
+          btn.addEventListener("click", () => { conversation.restart(); leave.reset(); });
           wrap.append(btn);
         }
         thread.append(wrap);
@@ -252,7 +261,7 @@ export function mountWidget(root) {
 
   panel.querySelector('[data-action="close"]').addEventListener("click", () => setOpen(false));
   panel.querySelector('[data-action="restart"]').addEventListener("click", () => {
-    conversation.restart();
+    conversation.restart(); leave.reset();
     input.focus();
   });
 
@@ -263,6 +272,7 @@ export function mountWidget(root) {
     input.value = "";
     resizeInput();
     conversation.send(value);
+    leave.engage();
   });
 
   input.addEventListener("keydown", (e) => {
@@ -272,7 +282,8 @@ export function mountWidget(root) {
     }
   });
 
-  input.addEventListener("input", resizeInput);
+  input.addEventListener("input", () => { resizeInput(); leave.touch(); });
+  window.addEventListener("pagehide", () => leave.leave());
   function resizeInput() {
     input.style.height = "auto";
     input.style.height = `${Math.min(input.scrollHeight, 120)}px`;

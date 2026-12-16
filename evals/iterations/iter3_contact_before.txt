@@ -1,0 +1,10 @@
+  FAIL C-ASK-LAST: expected/got {'asked_contact': (1, 0), 'contact_asked_last': (True, False)}
+  FAIL C-ASK-ONCE: expected/got {'asked_contact': (1, 0)}
+  FAIL C-DECLINE: expected/got {'asked_contact': (1, 0)}
+  FAIL C-FREEMAIL: expected/got {'asked_contact': (1, 0)}
+  FAIL C-IDLE: expected/got {'events': ([{'kind': 'relay', 'reason': 'leave_intent'}], []), 'outbox': (1, 0), 'rep_tasks': (['relay:leave_intent'], [])}
+  FAIL C-IDLE-TWICE: expected/got {'events': ([{'kind': 'relay', 'reason': 'leave_intent'}], []), 'outbox': (1, 0), 'rep_tasks': (['relay:leave_intent'], [])}
+  FAIL C-CLOSE: expected/got {'rep_tasks': (['session_closed'], [])}
+  FAIL C-CLOSE-TWICE: expected/got {'rep_tasks': (['session_closed'], [])}
+  FAIL C-CLOSE-AFTER-RELAY: expected/got {'events': ([{'kind': 'relay', 'reason': 'leave_intent'}], []), 'outbox': (1, 0), 'rep_tasks': (['relay:leave_intent', 'session_closed'], [])}
+heldout_contact  cases=14 pass=5/14

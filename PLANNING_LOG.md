@@ -27,6 +27,9 @@ entry that says what changed and why, and mark the old one `superseded`.
 
 ## Log
 
+### 2026-12-16 Iteration 3 step 4: contact and leave signals
+Built the contact question (last, once, optional), `POST /session-event` (idle -> relay; close -> rep only) and the widget leave module (backend-free by default). Pending owner: approve the contact question and idle copy; confirm the contact test replacement. Open: Q-P2b, and a baseline discrepancy (0.45 recorded vs 0.636 fresh) to explain before re-recording.
+
 ### 2026-12-16 (night): step 3 built, outcomes and the 24-hour flag
 Relay (leave intent, ready to sign with criteria unmet, unsure after all questions), qualified and disqualified are now emitted; human hold always wins; 24-hour clock starts at contact and overdue is visible to reps. Outcome copy is draft. Two owner-visible changes to confirm (one old test, a scoped claim-scorer exemption). Conformance baseline re-recorded: the selector had improved it and I had logged it as unchanged, corrected.
 

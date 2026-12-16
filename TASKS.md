@@ -63,7 +63,11 @@
   - [x] 2026-12-16 step 3 relay/qualified/disqualified + 24h flag (358 tests; held-out 4 -> 11 of 12; config A 128, 0 flips; conformance baseline re-recorded)
   - [ ] owner: approve outcome copy (`outcome_copy.py`); confirm the replaced iteration-2 test and the claim-scorer exemption for the two relay sentences
   - [ ] ready-to-buy detector is narrow (O-READY miss): extend with a new held-out first? needs owner go-ahead
-  - [ ] step 3 (done above) relay trigger + 24h flag; [ ] step 4 contact capture + leave-signal endpoint; [ ] eval mapping for new facts
+  - [x] 2026-12-16 step 4 contact question + `/session-event` + widget `leave.js` (364 tests; held-out 5 -> 14 of 14; widget 49/49; config A unchanged)
+  - [ ] owner: approve contact question, idle copy; confirm the replaced contact test
+  - [ ] investigate recorded conformance baseline (0.45) vs fresh run (0.636) before re-recording
+  - [ ] Q-P2b (ask how to reach them on a human request: alert copy, owner); workspace display of widget signals; widget display of staged idle message
+  - [ ] eval mapping for new facts
 - [ ] Iteration 4: knowledge router
 - [x] 2026-12-14 System prompt v1 stable core drafted, no LLM (`evals/drafts/llm_seam/SYSTEM_PROMPT_V1_CORE.md`)
 - [ ] Iteration 5: LLM-as-a-judge run on config A replies

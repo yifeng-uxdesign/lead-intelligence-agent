@@ -50,7 +50,7 @@ from src.domain.session_state import (
     release_relay_draft,
     resolve_interventions,
 )
-from src.orchestrator import build_default_dependencies, run_turn
+from src.orchestrator import apply_session_event, build_default_dependencies, run_turn
 
 # ---------------------------------------------------------------------------
 # App setup — single shared dependency set for the whole server process.
@@ -122,6 +122,13 @@ def require_rep(x_rep_token: Optional[str] = Header(default=None)) -> None:
 # and what it gets back. This is the "API contract" engineers will ask
 # about when reviewing the prototype.
 # ---------------------------------------------------------------------------
+
+class SessionEventRequest(BaseModel):
+    """A browser leave signal. Like /chat it carries no authority: only who and what happened."""
+
+    lead_id: str
+    event: str  # "idle" | "close"
+
 
 class ChatRequest(BaseModel):
     """What the browser may send. Nothing here can influence authorization.
@@ -222,6 +229,7 @@ class ContextResponse(BaseModel):
     facts: Dict[str, Any] = {}
     qualification: Dict[str, Any] = {}
     outcome_events: Dict[str, Any] = {}
+    session_events: List[Dict[str, Any]] = []
 
 
 class BriefResponse(BaseModel):
@@ -284,6 +292,24 @@ def chat(req: ChatRequest) -> ChatResponse:
 
 
 # ---------------------------------------------------------------------------
+# POST /session-event  (iteration 3 step 4)
+# Leave signals from the widget. idle -> relay (leave_intent) with a customer message staged in
+# the outbox. close -> the rep is told once; nothing is sent to a visitor who has gone.
+# ---------------------------------------------------------------------------
+
+@app.post("/session-event")
+def session_event(req: SessionEventRequest) -> dict:
+    if req.event not in (outcomes_mod.EVENT_IDLE, outcomes_mod.EVENT_CLOSE):
+        raise HTTPException(status_code=400, detail="unknown event")
+    ctx = _store.get(req.lead_id)
+    if ctx is None:  # never chatted: nothing to follow up
+        return {"lead_id": req.lead_id, "recorded": False, "task": None}
+    result = apply_session_event(ctx, req.event, handoff_manager=_handoff_manager)
+    _store.save(ctx)
+    return {"lead_id": req.lead_id, **result}
+
+
+# ---------------------------------------------------------------------------
 # GET /outbox/{lead_id}
 # Customer pickup for messages a rep approved (RELAY). Returns and clears them.
 # Contains only text a human explicitly released.
@@ -337,6 +363,7 @@ def get_context(lead_id: str) -> ContextResponse:
         facts=facts_snapshot(ctx.metadata),
         qualification=evaluate_qualification(ctx.metadata),
         outcome_events=outcomes_snapshot(ctx.metadata),
+        session_events=list(ctx.metadata.get(outcomes_mod.KEY_SESSION_EVENTS, [])),
     )
 
 

@@ -34,6 +34,16 @@ DISQUALIFIED_COPY: Final[str] = (
 )
 
 
+# Idle (visitor went quiet): same relay promise, no question (they are not looking at the screen).
+IDLE_LEAD_IN: Final[str] = "It looks like you stepped away, so I've asked a person on our team to follow up with you."
+
+
+def idle_copy(*, has_contact: bool) -> str:
+    if has_contact:
+        return f"{IDLE_LEAD_IN} {_WITH_CONTACT} {RELAY_ALSO}"
+    return f"{IDLE_LEAD_IN} {_WITHOUT_CONTACT} {RELAY_ALSO}"
+
+
 def relay_copy(reason: str, *, has_contact: bool) -> str:
     lead = _LEAD_IN[reason]
     if has_contact:
@@ -42,7 +52,7 @@ def relay_copy(reason: str, *, has_contact: bool) -> str:
 
 
 def all_texts() -> List[str]:
-    out = [QUALIFIED_COPY, DISQUALIFIED_COPY]
+    out = [QUALIFIED_COPY, DISQUALIFIED_COPY, idle_copy(has_contact=True), idle_copy(has_contact=False)]
     for r in _LEAD_IN:
         out += [relay_copy(r, has_contact=True), relay_copy(r, has_contact=False)]
     return out

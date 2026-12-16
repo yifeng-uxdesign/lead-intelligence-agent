@@ -10,7 +10,8 @@ Rules (owner R4 to R6, R39, R41; soul.md values 3 and 5):
 - one question per reply, always skippable ("not sure" is a fine answer, R6);
 - the acknowledgement may repeat only what the visitor said (their CRM name, their own
   number) and makes no claim of its own;
-- contact is not asked here (consent and wording belong to step 3/4, R41);
+- contact is asked last, once, with consent wording (R41, step 4): only after every other askable
+  field is closed, never if it is stated, declined or already asked, and it is optional;
 - not used while the visitor is hesitating or objecting (those states need empathy first),
   at the decision moment, or on turn 1 (a greeting).
 
@@ -36,6 +37,9 @@ QUESTIONS: Dict[str, str] = {
     "who_decides": "Who else would be involved in a decision like this, or is it mostly up to you?",
     "decision_process": "When you choose a tool like this, what does the process usually look like on your side?",
 }
+
+CONTACT_QUESTION = ("If you'd like someone from our team to follow up, what's the best email or phone number "
+                    "to reach you? It's optional, and I'd only use it for that.")
 
 ACK_DECLINED = "No problem, we can skip that."
 ACK_GENERIC = "Thanks, that helps."
@@ -99,6 +103,16 @@ def next_question_field(metadata: Dict[str, Any]) -> Optional[str]:
     return None
 
 
+def contact_question_due(metadata: Dict[str, Any]) -> bool:
+    """Contact is asked last: nothing else is open, and it is not answered or already asked."""
+    if next_question_field(metadata) is not None:
+        return False
+    facts = metadata.get(KEY_FACTS, {})
+    if any(k in facts for k in ("contact_email", "contact_phone")):
+        return False
+    return "contact" not in {q["field"] for q in questions_asked(metadata)}
+
+
 def select_discovery_reply(
     metadata: Dict[str, Any], trust_state: TrustState, turn: int, visitor_text: str = ""
 ) -> Optional[Tuple[str, str]]:
@@ -109,10 +123,13 @@ def select_discovery_reply(
         return None
     field = next_question_field(metadata)
     if field is None:
-        return None
+        if not contact_question_due(metadata):
+            return None
+        field = "contact"
     record_question(metadata, field, turn=turn)
     ack = acknowledgement(metadata, turn)
-    return (f"{ack} {QUESTIONS[field]}" if ack else QUESTIONS[field]), field
+    text = CONTACT_QUESTION if field == "contact" else QUESTIONS[field]
+    return (f"{ack} {text}" if ack else text), field
 
 
 def all_approved_texts() -> List[str]:
@@ -120,4 +137,5 @@ def all_approved_texts() -> List[str]:
     acks = ["", ACK_DECLINED, ACK_GENERIC]
     acks += [_ACK_CRM.format(tool=t) for t in _KNOWN_TOOLS.values()]
     acks += [_ACK_VOLUME.format(band=b) for b in _BAND_WORDS.values()]
-    return [PURPOSE_EXPLANATION] + [(f"{a} {q}" if a else q) for q in QUESTIONS.values() for a in acks]
+    qs = list(QUESTIONS.values()) + [CONTACT_QUESTION]
+    return [PURPOSE_EXPLANATION] + [(f"{a} {q}" if a else q) for q in qs for a in acks]

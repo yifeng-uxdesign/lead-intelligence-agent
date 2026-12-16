@@ -55,6 +55,7 @@ from src.domain.session_state import (
     update_terminal,
     discard_relay_drafts,
     first_open_human_trigger,
+    KEY_OUTBOX,
     has_open_human_intervention,
     hydrate_mode_machine,
     hydrate_trust_machine,
@@ -686,6 +687,39 @@ def run_turn(
         interpretation_status=interpretation_status,
         decision_trace=trace,
     )
+
+
+def apply_session_event(ctx: LeadContext, event: str, *, handoff_manager: HandoffManager) -> Dict[str, Any]:
+    """Leave signals (step 4). idle: relay once for an engaged visitor with no human hold, with the
+    message staged in the outbox. close: tell the rep once, never message the visitor. Neither
+    changes trust state, and both are no-ops for a session that never got past the greeting."""
+    turn = int(ctx.metadata.get(KEY_TURN_COUNT, 0))
+    human_hold = has_open_human_intervention(ctx.metadata)
+    rep_online = bool(ctx.rep_online)
+    task: Optional[str] = None
+    if event == outcomes.EVENT_IDLE:
+        autonomous = str(ctx.collaboration_mode or "autonomous").lower().endswith("autonomous")
+        ev = outcomes.decide_idle(ctx.metadata, human_hold=human_hold or not autonomous, turn=turn)
+        if ev is not None:
+            has_contact = outcomes.has_contact(ctx.metadata)
+            qualification = evaluate_qualification(ctx.metadata)
+            outcomes.record_event(ctx.metadata, ev, turn=turn, has_contact=has_contact)
+            _queue_outcome_handoff(handoff_manager, ctx, ev, qualification, rep_online, turn)
+            ctx.add_handoff_event({"trigger_type": "relay:leave_intent", "trigger_class": "outcome",
+                                   "reason": "outcome_event", "rep_online": rep_online, "turn": turn})
+            ctx.metadata.setdefault(KEY_OUTBOX, []).append(
+                {"draft_id": f"event-idle-{turn}", "message": outcome_copy.idle_copy(has_contact=has_contact)})
+            task = "relay:leave_intent"
+    elif event == outcomes.EVENT_CLOSE and turn >= 2 and not outcomes.close_already_told(ctx.metadata):
+        handoff_manager.request_rep_handoff(ctx.lead_id, {
+            "trigger_type": outcomes.TASK_SESSION_CLOSED, "handoff_type": "close_notice",
+            "evidence": "visitor closed the chat", "facts": facts_snapshot(ctx.metadata),
+            "qualification": evaluate_qualification(ctx.metadata),
+            "outcome_events": outcomes.event_kinds(ctx.metadata), "human_hold": human_hold,
+            "sla_minutes": 60, "rep_online_at_trigger": rep_online, "turn": turn})
+        task = outcomes.TASK_SESSION_CLOSED
+    outcomes.record_session_event(ctx.metadata, event, turn=turn, task=task)
+    return {"recorded": True, "task": task}
 
 
 def _outcome_text(event: Dict[str, Any], has_contact: bool) -> str:

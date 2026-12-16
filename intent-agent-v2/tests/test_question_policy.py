@@ -12,7 +12,7 @@ def test_first_turn_and_empathy_states_do_not_get_a_question() -> None:
         assert select_discovery_reply({}, st, 3) is None
 
 
-def test_asks_one_unanswered_field_once_and_never_contact() -> None:
+def test_asks_one_unanswered_field_once_and_contact_last_exactly_once() -> None:
     m: dict = {}
     seen = []
     for t in range(2, 12):
@@ -20,8 +20,18 @@ def test_asks_one_unanswered_field_once_and_never_contact() -> None:
         if r is None:
             break
         seen.append(r[1])
-    assert seen == ["crm", "inquiry_volume_band", "timeline", "budget", "who_decides", "decision_process"]
-    assert "contact" not in seen
+    assert seen == ["crm", "inquiry_volume_band", "timeline", "budget", "who_decides", "decision_process", "contact"]
+    assert seen.count("contact") == 1
+
+
+def test_contact_is_not_asked_when_stated_or_declined() -> None:
+    from src.customer_layer.question_policy import contact_question_due
+    for status in ("stated", "declined"):
+        m: dict = {}
+        for f in ("crm", "inquiry_volume_band", "timeline", "budget", "who_decides", "decision_process"):
+            record_fact(m, f, "x", turn=1)
+        record_fact(m, "contact_email", None if status == "declined" else "a@b.com", turn=2, status=status)
+        assert not contact_question_due(m)
 
 
 def test_answered_declined_and_unknown_are_never_reasked() -> None:

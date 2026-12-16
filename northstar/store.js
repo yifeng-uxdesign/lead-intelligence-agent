@@ -18,7 +18,7 @@ const KEY = "northstar.demo.v1";
 const CHANNEL = "northstar-demo";
 
 function emptyState() {
-  return { leads: {}, actions: {} };
+  return { leads: {}, actions: {}, signals: [] };
 }
 
 function makeStore({ load, save, broadcast, listen }) {
@@ -56,11 +56,19 @@ function makeStore({ load, save, broadcast, listen }) {
         (s.actions[id] ||= []).push({ ...action, at: Date.now() });
       });
     },
+    /** The widget records a leave signal (idle / close) when no backend is configured. Rep-only demo data. */
+    postSignal(sig) {
+      write((s) => {
+        (s.signals ||= []).push({ ...sig, at: Date.now() });
+      });
+    },
+    getSignals: () => state.signals || [],
     /** Demo housekeeping: forget every lead and action. */
     clear() {
       write((s) => {
         s.leads = {};
         s.actions = {};
+        s.signals = [];
       });
     },
     subscribe(fn) {

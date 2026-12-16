@@ -27,4 +27,7 @@ export const WIDGET_CONFIG = {
   // Typing pause in ms before each bubble: minMs..maxMs, growing with the bubble's length. Reduced motion uses 80.
   pacing: { minMs: 600, baseMs: 400, perCharMs: 6, maxMs: 1800 },
   placeholder: "Write a message…",
+  // Leave signals (iteration 3 step 4). idleMs: quiet time before an "idle" event. backendUrl: null keeps the demo
+  // self-contained (events go to the local store); set it to POST them to the agent backend's /session-event.
+  leave: { idleMs: 120000, backendUrl: null },
 };
