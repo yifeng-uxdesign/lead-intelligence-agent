@@ -27,6 +27,9 @@ entry that says what changed and why, and mark the old one `superseded`.
 
 ## Log
 
+### 2026-12-22 Design framing for the customer-facing widget (decision, untested hypothesis)
+Owner recorded a design problem separate from the product problem, with six principles, in `DESIGN_FRAMING.md`. Clarified the same day: the agent may steer toward information, the buyer decides what to share; one decline stops only that question; one prompt per topic; contact only when the buyer wants something sent or a person, after a recap of what goes to the rep; at most one ask turn per two turns; R42 stands (no asks during a hold); no contact buttons, contact is asked in chat. Source of the three moments: the owner's `next_question_walkthrough.html` (illustrative numbers). The Phase 0 audit found conflicts in code, widget and metrics; they are listed in `DESIGN_FRAMING.md` section 5 and nothing was changed. Open: which earlier decisions the framing replaces, a terminal outcome for "answered and left", decline copy. Pending owner: the `soul.md` reference diff. Other milestone docs (case study, design story, tasks, canvas) not yet updated.
+
 ### 2026-12-16 Iteration 4: knowledge router and question guard
 Triggered by the owner's manual test (question ignored). Built a router over a fixture KB (owner's draft K01-K15) so a question is answered or honestly handed to a person; the first miss opens a relay. Only 2 of 10 held-out questions were answered; content approval and coverage are the next owner-dependent step.
 
