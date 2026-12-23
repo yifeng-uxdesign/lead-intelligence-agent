@@ -1,6 +1,6 @@
 # Soul v2 trace: what the behavior layer must do to reflect it exactly
 
-**Status: draft for the owner.** Nothing here is built. The target text is `intent-agent-v2/src/core/soul_v2_DRAFT.md` (not yet approved, `soul.md` unchanged). "Today" comes from the Phase 0 audit of 2026-12-20 (file:line in the session and in `DESIGN_FRAMING.md` section 5); I did not re-run tests or evals for this file. Any change to agent source needs the owner's go-ahead per iteration (`CLAUDE.md`).
+**Status: soul v2 approved; the behavior changes below are not built.** The target text is `intent-agent-v2/src/core/soul.md` (version 2, approved 2026-12-23; was `soul_v2_DRAFT.md`). "Today" comes from the Phase 0 audit of 2026-12-20 (file:line in the session and in `DESIGN_FRAMING.md` section 5); I did not re-run tests or evals for this file. Any change to agent source needs the owner's go-ahead per iteration (`CLAUDE.md`).
 
 ## How "exactly reflect" can be made checkable [proposed]
 

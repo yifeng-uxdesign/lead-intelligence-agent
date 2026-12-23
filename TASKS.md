@@ -1,6 +1,7 @@
 # Tasks
 
 ## Active
+- [ ] **Choose the first iteration to make behavior reflect soul v2** (`evals/drafts/SOUL_V2_TRACE.md`; suggested: decline fix in relay copy and idle message), and the open items there (rep-field questions, decline/recap wording, widget scope)
 - [ ] **Confirm the brand spelling** on board 18 ("Leadwise", as on `main`, vs "Leadwize" as typed) and approve patterns 5 and 6 (welcome and first answer)
 - [ ] **Confirm the scan-first page structure (board 13)**, then record the widget conversation (60 to 90 s, workspace beside it) and approve the hero headline
 - [ ] **Review `DESIGN_STORY.md`:** edit the *designed* dialogues to your wording, confirm the opening scene, and tell me which beats to write next

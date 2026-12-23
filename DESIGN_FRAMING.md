@@ -1,6 +1,6 @@
 # Design framing: the customer-facing widget
 
-**Status: working hypothesis, untested.** Nothing here is a research finding. No visitor has been tested against it, and no code, prompt, rule or eval has been changed to follow it yet (Phase 1 of the framing task, 2026-12-22). Where this document and an existing rule disagree, the existing rule stands until the owner decides (see "Known conflicts").
+**Status (updated 2026-12-23): merged into `intent-agent-v2/src/core/soul.md` v2 by the owner; this file is kept as the design record. Its principles were untested hypotheses when written, and values 8 to 10 are adopted design decisions, not measured results.** Original status: working hypothesis, untested. Nothing here is a research finding. No visitor has been tested against it, and no code, prompt, rule or eval has been changed to follow it yet (Phase 1 of the framing task, 2026-12-22). Where this document and an existing rule disagree, the existing rule stands until the owner decides (see "Known conflicts").
 
 Labels: **[owner]** = the owner's decision or wording in the session; **[code]** = read in the repo (file:line); **[proposed]** = a draft the owner has not tested.
 
