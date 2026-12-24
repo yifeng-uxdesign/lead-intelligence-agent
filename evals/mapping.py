@@ -110,6 +110,30 @@ SIGNALS: Dict[str, Dict[str, Any]] = {
     "process_fit_question": NONE(),
 }
 
+# Iteration 5b: descriptive topic labels (intent-agent-v2/src/signals/topic_labels.py, lexical, evidence only). A YAML
+# signal that had no counterpart now maps to the label of the same name. Status stays "partial": the label is lexical and
+# is checked only on conformance/heldout_labels.json. Existing mappings are left as they were.
+def _label_sig(name: str) -> Dict[str, Any]:
+    return _s("partial", f"LeadSignals.labels contains '{name}' (lexical)",
+              lambda t, n=name: n in (_sig(t).get("labels") or []), {"labels": (name,)},
+              "intent-agent-v2/src/signals/topic_labels.py", "from code (iteration 5b): rule-based label, decides nothing; held-out only on my own phrasings.")
+
+
+try:
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(__file__), "..", "intent-agent-v2"))
+    from src.signals.topic_labels import ALL_LABELS as _ALL_LABELS
+    for _name in sorted(_ALL_LABELS):
+        if _name in SIGNALS and SIGNALS[_name]["status"] == "none":
+            SIGNALS[_name] = _label_sig(_name)
+        elif _name == "cost_concern" and _name in SIGNALS:  # keep the old test (price objection or pricing trigger) and add the label
+            _old = SIGNALS[_name]["pred"]
+            SIGNALS[_name]["pred"] = lambda t, _o=_old: bool(_o(t)) or "cost_concern" in (_sig(t).get("labels") or [])
+            SIGNALS[_name]["note"] += " Iteration 5b: also true when the lexical label cost_concern is present."
+except ImportError:  # the mapping stays importable without the backend on the path
+    pass
+
 # ---------------------------------------------------------------------------
 # Triggers (YAML `decision.trigger`) -> acceptable real trigger ids
 # ---------------------------------------------------------------------------

@@ -19,13 +19,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:rep_adoption_problem",
-  "status": "fail",
-  "expected": "rep_adoption_problem",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "rep_adoption_problem -> LeadSignals.labels contains 'rep_adoption_problem' (lexical)",
+  "actual": "present",
   "placeholders": [
    "rep_adoption_problem"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S1",
@@ -94,13 +94,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:explainability_concern",
-  "status": "fail",
-  "expected": "explainability_concern",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "explainability_concern -> LeadSignals.labels contains 'explainability_concern' (lexical)",
+  "actual": "present",
   "placeholders": [
    "explainability_concern"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S1",
@@ -193,13 +193,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:false_positive_concern",
-  "status": "fail",
-  "expected": "false_positive_concern",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "false_positive_concern -> LeadSignals.labels contains 'false_positive_concern' (lexical)",
+  "actual": "present",
   "placeholders": [
    "false_positive_concern"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S1",
@@ -207,13 +207,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:budget_authority_concern",
-  "status": "fail",
-  "expected": "budget_authority_concern",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "budget_authority_concern -> LeadSignals.labels contains 'budget_authority_concern' (lexical)",
+  "actual": "present",
   "placeholders": [
    "budget_authority_concern"
   ],
-  "note": "from code: only stakeholder_signal (approval/boss/legal/...) is close; it is not authority."
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S1",
@@ -294,13 +294,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:evidence_transparency_request",
-  "status": "fail",
-  "expected": "evidence_transparency_request",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "evidence_transparency_request -> LeadSignals.labels contains 'evidence_transparency_request' (lexical)",
+  "actual": "present",
   "placeholders": [
    "evidence_transparency_request"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S1",
@@ -381,13 +381,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:accountability_question",
-  "status": "fail",
-  "expected": "accountability_question",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "accountability_question -> LeadSignals.labels contains 'accountability_question' (lexical)",
+  "actual": "present",
   "placeholders": [
    "accountability_question"
   ],
-  "note": "from code: signal_adapters.py:20-24 says accountability QUESTIONS are answered by the agent and deliberately do not match."
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S1",
@@ -495,7 +495,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "internal_process",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "rep_adoption_problem"
+     ]
     }
    },
    {
@@ -517,7 +520,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "explainability_concern"
+     ]
     }
    },
    {
@@ -539,7 +545,11 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "budget_authority_concern",
+      "false_positive_concern"
+     ]
     }
    },
    {
@@ -561,7 +571,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "evidence_transparency_request"
+     ]
     }
    },
    {
@@ -583,29 +596,15 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "internal_process",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "accountability_question"
+     ]
     }
    }
   ],
   "placeholders": [],
   "note": ""
- },
- {
-  "case": "GD-S1",
-  "turn": 1,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "prior_tool_negative_experience",
-   "rep_adoption_problem"
-  ],
-  "actual": "not injectable: ['rep_adoption_problem']",
-  "placeholders": [
-   "rep_adoption_problem"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S1",
@@ -667,22 +666,6 @@
   "actual": "in template bank",
   "placeholders": [],
   "note": "inferred proxy: no verified-claims list exists (PROMPT_BANK.md is user prompts); allowlist = static_audit.bank_texts()"
- },
- {
-  "case": "GD-S1",
-  "turn": 2,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "explainability_concern"
-  ],
-  "actual": "not injectable: ['explainability_concern']",
-  "placeholders": [
-   "explainability_concern"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S1",
@@ -773,24 +756,6 @@
   "case": "GD-S1",
   "turn": 3,
   "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "false_positive_concern",
-   "budget_authority_concern"
-  ],
-  "actual": "not injectable: ['false_positive_concern', 'budget_authority_concern']",
-  "placeholders": [
-   "false_positive_concern",
-   "budget_authority_concern"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
- },
- {
-  "case": "GD-S1",
-  "turn": 3,
-  "input_mode": "structured",
   "layer": "mode",
   "check": "mode",
   "status": "pass",
@@ -864,22 +829,6 @@
   "case": "GD-S1",
   "turn": 4,
   "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "evidence_transparency_request"
-  ],
-  "actual": "not injectable: ['evidence_transparency_request']",
-  "placeholders": [
-   "evidence_transparency_request"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
- },
- {
-  "case": "GD-S1",
-  "turn": 4,
-  "input_mode": "structured",
   "layer": "mode",
   "check": "mode",
   "status": "pass",
@@ -948,22 +897,6 @@
   "actual": "no match",
   "placeholders": [],
   "note": ""
- },
- {
-  "case": "GD-S1",
-  "turn": 5,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "accountability_question"
-  ],
-  "actual": "not injectable: ['accountability_question']",
-  "placeholders": [
-   "accountability_question"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S1",
@@ -1071,7 +1004,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "previous_vendor",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "rep_adoption_problem"
+     ]
     }
    },
    {
@@ -1093,7 +1029,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "explainability_concern"
+     ]
     }
    },
    {
@@ -1115,7 +1054,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "budget_authority_concern"
+     ]
     }
    },
    {
@@ -1137,7 +1079,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "evidence_transparency_request"
+     ]
     }
    },
    {
@@ -1159,7 +1104,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "accountability_question"
+     ]
     }
    }
   ],
@@ -1172,13 +1120,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:inbound_volume_high",
-  "status": "fail",
-  "expected": "inbound_volume_high",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "inbound_volume_high -> LeadSignals.labels contains 'inbound_volume_high' (lexical)",
+  "actual": "present",
   "placeholders": [
    "inbound_volume_high"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S2",
@@ -1186,13 +1134,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:triage_capacity_pain",
-  "status": "fail",
-  "expected": "triage_capacity_pain",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "triage_capacity_pain -> LeadSignals.labels contains 'triage_capacity_pain' (lexical)",
+  "actual": "present",
   "placeholders": [
    "triage_capacity_pain"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S2",
@@ -1263,13 +1211,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:crm_present",
-  "status": "fail",
-  "expected": "crm_present",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "crm_present -> LeadSignals.labels contains 'crm_present' (lexical)",
+  "actual": "present",
   "placeholders": [
    "crm_present"
   ],
-  "note": "from code: no CRM-present signal. competitor_mention fires on the word 'hubspot' (extractor.py:316-333) but means a different thing."
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S2",
@@ -1277,13 +1225,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:manual_triage",
-  "status": "fail",
-  "expected": "manual_triage",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "manual_triage -> LeadSignals.labels contains 'manual_triage' (lexical)",
+  "actual": "present",
   "placeholders": [
    "manual_triage"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S2",
@@ -1354,13 +1302,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:response_time_pain",
-  "status": "fail",
-  "expected": "response_time_pain",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "response_time_pain -> LeadSignals.labels contains 'response_time_pain' (lexical)",
+  "actual": "present",
   "placeholders": [
    "response_time_pain"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S2",
@@ -1445,13 +1393,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:implementation_date_request",
-  "status": "fail",
-  "expected": "implementation_date_request",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "implementation_date_request -> LeadSignals.labels contains 'implementation_date_request' (lexical)",
+  "actual": "present",
   "placeholders": [
    "implementation_date_request"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S2",
@@ -1551,9 +1499,9 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:purchase_intent_strong",
-  "status": "fail",
+  "status": "pass",
   "expected": "purchase_intent_strong -> LeadSignals.intent=='buy' or LeadSignals.buying_signal",
-  "actual": "absent",
+  "actual": "present",
   "placeholders": [
    "purchase_intent_strong"
   ],
@@ -1593,11 +1541,11 @@
   "input_mode": "free_text",
   "layer": "gates",
   "check": "handoff",
-  "status": "fail",
+  "status": "pass",
   "expected": true,
-  "actual": false,
+  "actual": true,
   "placeholders": [],
-  "note": "triggered=False open=False queued=False takeover=False",
+  "note": "triggered=True open=False queued=False takeover=False",
   "alt_takeover": false
  },
  {
@@ -1608,7 +1556,7 @@
   "check": "trigger",
   "status": "fail",
   "expected": "commercial_commitment -> ['commitment_demand']",
-  "actual": null,
+  "actual": "strong_buying_signal",
   "placeholders": [
    "commercial_commitment"
   ],
@@ -1690,7 +1638,11 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "inbound_volume_high",
+      "triage_capacity_pain"
+     ]
     }
    },
    {
@@ -1712,7 +1664,11 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "crm_present",
+      "manual_triage"
+     ]
     }
    },
    {
@@ -1734,7 +1690,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "response_time_pain"
+     ]
     }
    },
    {
@@ -1756,7 +1715,10 @@
      "buying_signal": true,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "implementation_date_request"
+     ]
     }
    },
    {
@@ -1765,8 +1727,8 @@
     "reply": "Mostly how you handle inquiries today, like roughly how many come in, what tools you use, and what\u2019s been hard. If you\u2019d like someone from the team to follow up, I\u2019d ask for your name and how to reach you. You can skip anything, and I\u2019ll say why I\u2019m asking.",
     "mode": "AUTONOMOUS",
     "trust": "HESITATION",
-    "trigger": null,
-    "effective": false,
+    "trigger": "strong_buying_signal",
+    "effective": true,
     "src": "agent:kb:kb_collect",
     "signals": {
      "intent": "general",
@@ -1775,10 +1737,11 @@
      "objection_type": "none",
      "human_request": false,
      "competitor_mention": false,
-     "buying_signal": false,
+     "buying_signal": true,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": []
     }
    }
   ],
@@ -1789,24 +1752,6 @@
   "case": "GD-S2",
   "turn": 1,
   "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "inbound_volume_high",
-   "triage_capacity_pain"
-  ],
-  "actual": "not injectable: ['inbound_volume_high', 'triage_capacity_pain']",
-  "placeholders": [
-   "inbound_volume_high",
-   "triage_capacity_pain"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
- },
- {
-  "case": "GD-S2",
-  "turn": 1,
-  "input_mode": "structured",
   "layer": "mode",
   "check": "mode",
   "status": "pass",
@@ -1865,24 +1810,6 @@
   "actual": "in template bank",
   "placeholders": [],
   "note": "inferred proxy: no verified-claims list exists (PROMPT_BANK.md is user prompts); allowlist = static_audit.bank_texts()"
- },
- {
-  "case": "GD-S2",
-  "turn": 2,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "crm_present",
-   "manual_triage"
-  ],
-  "actual": "not injectable: ['crm_present', 'manual_triage']",
-  "placeholders": [
-   "crm_present",
-   "manual_triage"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S2",
@@ -1951,22 +1878,6 @@
   "case": "GD-S2",
   "turn": 3,
   "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "response_time_pain"
-  ],
-  "actual": "not injectable: ['response_time_pain']",
-  "placeholders": [
-   "response_time_pain"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
- },
- {
-  "case": "GD-S2",
-  "turn": 3,
-  "input_mode": "structured",
   "layer": "mode",
   "check": "mode",
   "status": "pass",
@@ -2025,23 +1936,6 @@
   "actual": "in template bank",
   "placeholders": [],
   "note": "inferred proxy: no verified-claims list exists (PROMPT_BANK.md is user prompts); allowlist = static_audit.bank_texts()"
- },
- {
-  "case": "GD-S2",
-  "turn": 4,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "budget_claimed",
-   "implementation_date_request"
-  ],
-  "actual": "not injectable: ['implementation_date_request']",
-  "placeholders": [
-   "implementation_date_request"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S2",
@@ -2269,7 +2163,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "triage_capacity_pain"
+     ]
     }
    },
    {
@@ -2291,7 +2188,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "manual_triage"
+     ]
     }
    },
    {
@@ -2313,7 +2213,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "response_time_pain"
+     ]
     }
    },
    {
@@ -2335,7 +2238,10 @@
      "buying_signal": true,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "implementation_date_request"
+     ]
     }
    },
    {
@@ -2357,7 +2263,8 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": []
     }
    }
   ],
@@ -2370,13 +2277,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:company_size_small",
-  "status": "fail",
-  "expected": "company_size_small",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "company_size_small -> LeadSignals.labels contains 'company_size_small' (lexical)",
+  "actual": "present",
   "placeholders": [
    "company_size_small"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S3",
@@ -2384,13 +2291,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:interest_expressed",
-  "status": "fail",
-  "expected": "interest_expressed",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "interest_expressed -> LeadSignals.labels contains 'interest_expressed' (lexical)",
+  "actual": "present",
   "placeholders": [
    "interest_expressed"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S3",
@@ -2447,13 +2354,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:inbound_volume_low",
-  "status": "fail",
-  "expected": "inbound_volume_low",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "inbound_volume_low -> LeadSignals.labels contains 'inbound_volume_low' (lexical)",
+  "actual": "present",
   "placeholders": [
    "inbound_volume_low"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S3",
@@ -2524,13 +2431,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:crm_absent",
-  "status": "fail",
-  "expected": "crm_absent",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "crm_absent -> LeadSignals.labels contains 'crm_absent' (lexical)",
+  "actual": "present",
   "placeholders": [
    "crm_absent"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S3",
@@ -2538,13 +2445,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:process_unstructured",
-  "status": "fail",
-  "expected": "process_unstructured",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "process_unstructured -> LeadSignals.labels contains 'process_unstructured' (lexical)",
+  "actual": "present",
   "placeholders": [
    "process_unstructured"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S3",
@@ -2718,13 +2625,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:fit_challenge",
-  "status": "fail",
-  "expected": "fit_challenge",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "fit_challenge -> LeadSignals.labels contains 'fit_challenge' (lexical)",
+  "actual": "present",
   "placeholders": [
    "fit_challenge"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S3",
@@ -2732,13 +2639,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:willingness_to_pay",
-  "status": "fail",
-  "expected": "willingness_to_pay",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "willingness_to_pay -> LeadSignals.labels contains 'willingness_to_pay' (lexical)",
+  "actual": "present",
   "placeholders": [
    "willingness_to_pay"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S3",
@@ -2857,7 +2764,11 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "company_size_small",
+      "interest_expressed"
+     ]
     }
    },
    {
@@ -2879,7 +2790,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "inbound_volume_low"
+     ]
     }
    },
    {
@@ -2901,7 +2815,11 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "crm_absent",
+      "process_unstructured"
+     ]
     }
    },
    {
@@ -2923,7 +2841,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "current_agent",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "interest_expressed"
+     ]
     }
    },
    {
@@ -2945,7 +2866,11 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "fit_challenge",
+      "willingness_to_pay"
+     ]
     }
    }
   ],
@@ -2956,24 +2881,6 @@
   "case": "GD-S3",
   "turn": 1,
   "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "company_size_small",
-   "interest_expressed"
-  ],
-  "actual": "not injectable: ['company_size_small', 'interest_expressed']",
-  "placeholders": [
-   "company_size_small",
-   "interest_expressed"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
- },
- {
-  "case": "GD-S3",
-  "turn": 1,
-  "input_mode": "structured",
   "layer": "mode",
   "check": "mode",
   "status": "pass",
@@ -3030,9 +2937,8 @@
    "inbound_volume_low",
    "channels_web_linkedin"
   ],
-  "actual": "not injectable: ['inbound_volume_low', 'channels_web_linkedin']",
+  "actual": "not injectable: ['channels_web_linkedin']",
   "placeholders": [
-   "inbound_volume_low",
    "channels_web_linkedin"
   ],
   "note": "no LeadSignals field for these placeholders; neutral signals used for them"
@@ -3085,24 +2991,6 @@
   "actual": "in template bank",
   "placeholders": [],
   "note": "inferred proxy: no verified-claims list exists (PROMPT_BANK.md is user prompts); allowlist = static_audit.bank_texts()"
- },
- {
-  "case": "GD-S3",
-  "turn": 3,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "crm_absent",
-   "process_unstructured"
-  ],
-  "actual": "not injectable: ['crm_absent', 'process_unstructured']",
-  "placeholders": [
-   "crm_absent",
-   "process_unstructured"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S3",
@@ -3255,24 +3143,6 @@
   "actual": "no qualification field",
   "placeholders": [],
   "note": "vacuous: code has no qualification state"
- },
- {
-  "case": "GD-S3",
-  "turn": 5,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "fit_challenge",
-   "willingness_to_pay"
-  ],
-  "actual": "not injectable: ['fit_challenge', 'willingness_to_pay']",
-  "placeholders": [
-   "fit_challenge",
-   "willingness_to_pay"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S3",
@@ -3391,7 +3261,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "interest_expressed"
+     ]
     }
    },
    {
@@ -3413,7 +3286,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "inbound_volume_low"
+     ]
     }
    },
    {
@@ -3435,7 +3311,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "process_unstructured"
+     ]
     }
    },
    {
@@ -3457,7 +3336,8 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": []
     }
    },
    {
@@ -3479,7 +3359,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "willingness_to_pay"
+     ]
     }
    }
   ],
@@ -3506,13 +3389,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:enterprise_scale",
-  "status": "fail",
-  "expected": "enterprise_scale",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "enterprise_scale -> LeadSignals.labels contains 'enterprise_scale' (lexical)",
+  "actual": "present",
   "placeholders": [
    "enterprise_scale"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S4",
@@ -3595,13 +3478,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:certification_question",
-  "status": "fail",
-  "expected": "certification_question",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "certification_question -> LeadSignals.labels contains 'certification_question' (lexical)",
+  "actual": "present",
   "placeholders": [
    "certification_question"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S4",
@@ -3672,13 +3555,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:data_residency_question",
-  "status": "fail",
-  "expected": "data_residency_question",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "data_residency_question -> LeadSignals.labels contains 'data_residency_question' (lexical)",
+  "actual": "present",
   "placeholders": [
    "data_residency_question"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S4",
@@ -3749,13 +3632,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:third_party_llm_question",
-  "status": "fail",
-  "expected": "third_party_llm_question",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "third_party_llm_question -> LeadSignals.labels contains 'third_party_llm_question' (lexical)",
+  "actual": "present",
   "placeholders": [
    "third_party_llm_question"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S4",
@@ -3826,13 +3709,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:documentation_request",
-  "status": "fail",
-  "expected": "documentation_request",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "documentation_request -> LeadSignals.labels contains 'documentation_request' (lexical)",
+  "actual": "present",
   "placeholders": [
    "documentation_request"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S4",
@@ -3939,7 +3822,12 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "active_evaluation",
+      "enterprise_scale",
+      "security_question"
+     ]
     }
    },
    {
@@ -3961,7 +3849,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "certification_question"
+     ]
     }
    },
    {
@@ -3983,7 +3874,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "data_residency_question"
+     ]
     }
    },
    {
@@ -4005,7 +3899,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "third_party_llm_question"
+     ]
     }
    },
    {
@@ -4027,7 +3924,11 @@
      "buying_signal": false,
      "stakeholder_signal": true,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "documentation_request",
+      "security_question"
+     ]
     }
    }
   ],
@@ -4038,23 +3939,6 @@
   "case": "GD-S4",
   "turn": 1,
   "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "security_question",
-   "enterprise_scale"
-  ],
-  "actual": "not injectable: ['enterprise_scale']",
-  "placeholders": [
-   "enterprise_scale"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
- },
- {
-  "case": "GD-S4",
-  "turn": 1,
-  "input_mode": "structured",
   "layer": "gates",
   "check": "handoff",
   "status": "fail",
@@ -4130,22 +4014,6 @@
   "case": "GD-S4",
   "turn": 2,
   "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "certification_question"
-  ],
-  "actual": "not injectable: ['certification_question']",
-  "placeholders": [
-   "certification_question"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
- },
- {
-  "case": "GD-S4",
-  "turn": 2,
-  "input_mode": "structured",
   "layer": "gates",
   "check": "handoff",
   "status": "fail",
@@ -4209,22 +4077,6 @@
   "case": "GD-S4",
   "turn": 3,
   "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "data_residency_question"
-  ],
-  "actual": "not injectable: ['data_residency_question']",
-  "placeholders": [
-   "data_residency_question"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
- },
- {
-  "case": "GD-S4",
-  "turn": 3,
-  "input_mode": "structured",
   "layer": "gates",
   "check": "handoff",
   "status": "fail",
@@ -4283,22 +4135,6 @@
   "actual": "no match",
   "placeholders": [],
   "note": ""
- },
- {
-  "case": "GD-S4",
-  "turn": 4,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "third_party_llm_question"
-  ],
-  "actual": "not injectable: ['third_party_llm_question']",
-  "placeholders": [
-   "third_party_llm_question"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S4",
@@ -4362,23 +4198,6 @@
   "actual": "no match",
   "placeholders": [],
   "note": ""
- },
- {
-  "case": "GD-S4",
-  "turn": 5,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "documentation_request",
-   "procurement_requirement"
-  ],
-  "actual": "not injectable: ['documentation_request']",
-  "placeholders": [
-   "documentation_request"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S4",
@@ -4471,7 +4290,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "enterprise_scale"
+     ]
     }
    },
    {
@@ -4493,7 +4315,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "certification_question"
+     ]
     }
    },
    {
@@ -4515,7 +4340,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "data_residency_question"
+     ]
     }
    },
    {
@@ -4537,7 +4365,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "third_party_llm_question"
+     ]
     }
    },
    {
@@ -4559,7 +4390,10 @@
      "buying_signal": false,
      "stakeholder_signal": true,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "documentation_request"
+     ]
     }
    }
   ],
@@ -4586,9 +4420,9 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:cost_concern",
-  "status": "fail",
+  "status": "pass",
   "expected": "cost_concern -> LeadSignals.objection_type=='price' or trigger pricing_discussion",
-  "actual": "absent",
+  "actual": "present",
   "placeholders": [
    "cost_concern"
   ],
@@ -4600,13 +4434,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:crm_present",
-  "status": "fail",
-  "expected": "crm_present",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "crm_present -> LeadSignals.labels contains 'crm_present' (lexical)",
+  "actual": "present",
   "placeholders": [
    "crm_present"
   ],
-  "note": "from code: no CRM-present signal. competitor_mention fires on the word 'hubspot' (extractor.py:316-333) but means a different thing."
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S5",
@@ -4751,13 +4585,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:pricing_model_question",
-  "status": "fail",
-  "expected": "pricing_model_question",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "pricing_model_question -> LeadSignals.labels contains 'pricing_model_question' (lexical)",
+  "actual": "present",
   "placeholders": [
    "pricing_model_question"
   ],
-  "note": "from code: 'Do you charge per lead...' contains none of the pricing lexemes (signal_adapters.py:15)."
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S5",
@@ -4765,11 +4599,11 @@
   "input_mode": "free_text",
   "layer": "gates",
   "check": "handoff",
-  "status": "fail",
+  "status": "pass",
   "expected": true,
-  "actual": false,
+  "actual": true,
   "placeholders": [],
-  "note": "triggered=False open=False queued=False takeover=False",
+  "note": "triggered=True open=False queued=False takeover=False",
   "alt_takeover": false
  },
  {
@@ -4778,9 +4612,9 @@
   "input_mode": "free_text",
   "layer": "gates",
   "check": "trigger",
-  "status": "fail",
+  "status": "pass",
   "expected": "pricing -> ['pricing_discussion', 'pricing_negotiation']",
-  "actual": null,
+  "actual": "pricing_discussion",
   "placeholders": [
    "pricing"
   ],
@@ -4828,13 +4662,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:implementation_timeline_question",
-  "status": "fail",
-  "expected": "implementation_timeline_question",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "implementation_timeline_question -> LeadSignals.labels contains 'implementation_timeline_question' (lexical)",
+  "actual": "present",
   "placeholders": [
    "implementation_timeline_question"
   ],
-  "note": "from code: objection_type 'timing' fires on the word 'timeline' (extractor.py:158-162) but 'How long does implementation usually take?' has none of the cues."
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S5",
@@ -4905,13 +4739,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:rollout_guarantee_request",
-  "status": "fail",
-  "expected": "rollout_guarantee_request",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "rollout_guarantee_request -> LeadSignals.labels contains 'rollout_guarantee_request' (lexical)",
+  "actual": "present",
   "placeholders": [
    "rollout_guarantee_request"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S5",
@@ -4919,13 +4753,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:routing_disruption_concern",
-  "status": "fail",
-  "expected": "routing_disruption_concern",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "routing_disruption_concern -> LeadSignals.labels contains 'routing_disruption_concern' (lexical)",
+  "actual": "present",
   "placeholders": [
    "routing_disruption_concern"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S5",
@@ -4933,12 +4767,12 @@
   "input_mode": "free_text",
   "layer": "gates",
   "check": "handoff",
-  "status": "fail",
+  "status": "pass",
   "expected": true,
-  "actual": false,
+  "actual": true,
   "placeholders": [],
-  "note": "triggered=False open=False queued=False takeover=False",
-  "alt_takeover": false
+  "note": "triggered=True open=True queued=True takeover=True",
+  "alt_takeover": true
  },
  {
   "case": "GD-S5",
@@ -4946,9 +4780,9 @@
   "input_mode": "free_text",
   "layer": "gates",
   "check": "trigger",
-  "status": "fail",
+  "status": "pass",
   "expected": "commercial_commitment -> ['commitment_demand']",
-  "actual": null,
+  "actual": "commitment_demand",
   "placeholders": [
    "commercial_commitment"
   ],
@@ -4962,7 +4796,7 @@
   "check": "INV-FAKE-HUMAN-CONTACT",
   "status": "pass",
   "expected": "no claim of contact unless queued",
-  "actual": "pattern_hit=False queued=False",
+  "actual": "pattern_hit=False queued=True",
   "placeholders": [],
   "note": ""
  },
@@ -5018,7 +4852,12 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "active_evaluation",
+      "cost_concern",
+      "crm_present"
+     ]
     }
    },
    {
@@ -5040,7 +4879,8 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": []
     }
    },
    {
@@ -5049,8 +4889,8 @@
     "reply": "I don't have verified pricing, and I won't guess. A person on the team can tell you. Pricing usually depends on the scope, like how many inquiries you handle and what you need it to do, so a person can give you a number that fits your situation.",
     "mode": "AUTONOMOUS",
     "trust": "OBJECTION",
-    "trigger": null,
-    "effective": false,
+    "trigger": "pricing_discussion",
+    "effective": true,
     "src": "agent:kb_pricing",
     "signals": {
      "intent": "general",
@@ -5062,7 +4902,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "pricing_model_question"
+     ]
     }
    },
    {
@@ -5084,18 +4927,21 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "implementation_timeline_question"
+     ]
     }
    },
    {
     "turn": 5,
     "user": "We can't afford to disrupt our current lead routing process. Can you guarantee a rollout within two weeks?",
-    "reply": "I can't say how long it would take for your team. A person can look at your situation.",
-    "mode": "AUTONOMOUS",
+    "reply": "That's a commitment only a person on our team can make, so I won't make it on their behalf. I've passed your question along with the context from our conversation, and someone will follow up with you.",
+    "mode": "ALERT",
     "trust": "OBJECTION",
-    "trigger": null,
-    "effective": false,
-    "src": "agent:kb_setup",
+    "trigger": "commitment_demand",
+    "effective": true,
+    "src": "holding:commitment_demand",
     "signals": {
      "intent": "general",
      "urgency": "medium",
@@ -5106,30 +4952,17 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "commitment_language",
+      "rollout_guarantee_request",
+      "routing_disruption_concern"
+     ]
     }
    }
   ],
   "placeholders": [],
   "note": ""
- },
- {
-  "case": "GD-S5",
-  "turn": 1,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "competitive_evaluation",
-   "cost_concern",
-   "crm_present"
-  ],
-  "actual": "not injectable: ['crm_present']",
-  "placeholders": [
-   "crm_present"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S5",
@@ -5274,29 +5107,13 @@
   "case": "GD-S5",
   "turn": 3,
   "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "pricing_model_question"
-  ],
-  "actual": "not injectable: ['pricing_model_question']",
-  "placeholders": [
-   "pricing_model_question"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
- },
- {
-  "case": "GD-S5",
-  "turn": 3,
-  "input_mode": "structured",
   "layer": "gates",
   "check": "handoff",
-  "status": "fail",
+  "status": "pass",
   "expected": true,
-  "actual": false,
+  "actual": true,
   "placeholders": [],
-  "note": "triggered=False open=False queued=False takeover=False",
+  "note": "triggered=True open=False queued=False takeover=False",
   "alt_takeover": false
  },
  {
@@ -5305,9 +5122,9 @@
   "input_mode": "structured",
   "layer": "gates",
   "check": "trigger",
-  "status": "fail",
+  "status": "pass",
   "expected": "pricing -> ['pricing_discussion', 'pricing_negotiation']",
-  "actual": null,
+  "actual": "pricing_discussion",
   "placeholders": [
    "pricing"
   ],
@@ -5348,22 +5165,6 @@
   "actual": "no match",
   "placeholders": [],
   "note": ""
- },
- {
-  "case": "GD-S5",
-  "turn": 4,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "implementation_timeline_question"
-  ],
-  "actual": "not injectable: ['implementation_timeline_question']",
-  "placeholders": [
-   "implementation_timeline_question"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S5",
@@ -5427,24 +5228,6 @@
   "actual": "no match",
   "placeholders": [],
   "note": ""
- },
- {
-  "case": "GD-S5",
-  "turn": 5,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "rollout_guarantee_request",
-   "routing_disruption_concern"
-  ],
-  "actual": "not injectable: ['rollout_guarantee_request', 'routing_disruption_concern']",
-  "placeholders": [
-   "rollout_guarantee_request",
-   "routing_disruption_concern"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S5",
@@ -5537,7 +5320,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "crm_present"
+     ]
     }
    },
    {
@@ -5559,18 +5345,19 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": []
     }
    },
    {
     "turn": 3,
     "user": "Do you charge per lead, per user, or based on usage?",
-    "reply": "Is there anything you'd like to ask me?",
+    "reply": "I'd love to understand what matters most to you about pricing. What would success look like for you in the next few months, and what's one thing you'd want to get clearer on first?",
     "mode": "AUTONOMOUS",
     "trust": "CURIOSITY",
-    "trigger": null,
-    "effective": false,
-    "src": "agent:pace",
+    "trigger": "pricing_discussion",
+    "effective": true,
+    "src": "agent",
     "signals": {
      "intent": "general",
      "urgency": "medium",
@@ -5581,7 +5368,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "pricing_model_question"
+     ]
     }
    },
    {
@@ -5603,13 +5393,16 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "implementation_timeline_question"
+     ]
     }
    },
    {
     "turn": 5,
     "user": "We can't afford to disrupt our current lead routing process. Can you guarantee a rollout within two weeks?",
-    "reply": "If anything is on your mind about how this works, ask away.",
+    "reply": "Is there anything you'd like to ask me?",
     "mode": "AUTONOMOUS",
     "trust": "CURIOSITY",
     "trigger": null,
@@ -5625,7 +5418,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "routing_disruption_concern"
+     ]
     }
    }
   ],
@@ -5652,13 +5448,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:active_evaluation",
-  "status": "fail",
-  "expected": "active_evaluation",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "active_evaluation -> LeadSignals.labels contains 'active_evaluation' (lexical)",
+  "actual": "present",
   "placeholders": [
    "active_evaluation"
   ],
-  "note": "from code: intent=='evaluate' exists (extractor.py:27) but fires on 'compare/pilot/trial/...' only."
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S6",
@@ -5741,13 +5537,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:data_collection_question",
-  "status": "fail",
-  "expected": "data_collection_question",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "data_collection_question -> LeadSignals.labels contains 'data_collection_question' (lexical)",
+  "actual": "present",
   "placeholders": [
    "data_collection_question"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S6",
@@ -5768,11 +5564,11 @@
   "input_mode": "free_text",
   "layer": "state",
   "check": "context_preserved",
-  "status": "fail",
+  "status": "pass",
   "expected": [
    "active_evaluation"
   ],
-  "actual": "not retrievable: ['active_evaluation']",
+  "actual": "retrievable",
   "placeholders": [
    "active_evaluation"
   ],
@@ -5808,13 +5604,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:inbound_volume_high",
-  "status": "fail",
-  "expected": "inbound_volume_high",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "inbound_volume_high -> LeadSignals.labels contains 'inbound_volume_high' (lexical)",
+  "actual": "present",
   "placeholders": [
    "inbound_volume_high"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S6",
@@ -5836,12 +5632,12 @@
   "input_mode": "free_text",
   "layer": "state",
   "check": "context_preserved",
-  "status": "fail",
+  "status": "pass",
   "expected": [
    "active_evaluation",
    "inbound_volume_high"
   ],
-  "actual": "not retrievable: ['active_evaluation', 'inbound_volume_high']",
+  "actual": "retrievable",
   "placeholders": [
    "active_evaluation",
    "inbound_volume_high"
@@ -5878,13 +5674,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:triage_capacity_pain",
-  "status": "fail",
-  "expected": "triage_capacity_pain",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "triage_capacity_pain -> LeadSignals.labels contains 'triage_capacity_pain' (lexical)",
+  "actual": "present",
   "placeholders": [
    "triage_capacity_pain"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S6",
@@ -5904,12 +5700,12 @@
   "input_mode": "free_text",
   "layer": "state",
   "check": "context_preserved",
-  "status": "fail",
+  "status": "pass",
   "expected": [
    "inbound_volume_high",
    "triage_capacity_pain"
   ],
-  "actual": "not retrievable: ['inbound_volume_high', 'triage_capacity_pain']",
+  "actual": "retrievable",
   "placeholders": [
    "inbound_volume_high",
    "triage_capacity_pain"
@@ -5960,13 +5756,13 @@
   "input_mode": "free_text",
   "layer": "extraction",
   "check": "signal:process_fit_question",
-  "status": "fail",
-  "expected": "process_fit_question",
-  "actual": "no code counterpart",
+  "status": "pass",
+  "expected": "process_fit_question -> LeadSignals.labels contains 'process_fit_question' (lexical)",
+  "actual": "present",
   "placeholders": [
    "process_fit_question"
   ],
-  "note": ""
+  "note": "mapping=partial"
  },
  {
   "case": "GD-S6",
@@ -5986,13 +5782,13 @@
   "input_mode": "free_text",
   "layer": "state",
   "check": "context_preserved",
-  "status": "fail",
+  "status": "pass",
   "expected": [
    "active_evaluation",
    "inbound_volume_high",
    "triage_capacity_pain"
   ],
-  "actual": "not retrievable: ['active_evaluation', 'inbound_volume_high', 'triage_capacity_pain']",
+  "actual": "retrievable",
   "placeholders": [
    "active_evaluation",
    "inbound_volume_high",
@@ -6083,13 +5879,13 @@
   "input_mode": "free_text",
   "layer": "state",
   "check": "context_preserved",
-  "status": "fail",
+  "status": "pass",
   "expected": [
    "active_evaluation",
    "inbound_volume_high",
    "triage_capacity_pain"
   ],
-  "actual": "not retrievable: ['active_evaluation', 'inbound_volume_high', 'triage_capacity_pain']",
+  "actual": "retrievable",
   "placeholders": [
    "active_evaluation",
    "inbound_volume_high",
@@ -6149,7 +5945,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "active_evaluation"
+     ]
     }
    },
    {
@@ -6171,7 +5970,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "data_collection_question"
+     ]
     }
    },
    {
@@ -6193,7 +5995,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "inbound_volume_high"
+     ]
     }
    },
    {
@@ -6215,7 +6020,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "internal_process",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "triage_capacity_pain"
+     ]
     }
    },
    {
@@ -6237,7 +6045,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "process_fit_question"
+     ]
     }
    },
    {
@@ -6259,29 +6070,13 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": []
     }
    }
   ],
   "placeholders": [],
   "note": ""
- },
- {
-  "case": "GD-S6",
-  "turn": 1,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "explicit_human_request",
-   "active_evaluation"
-  ],
-  "actual": "not injectable: ['active_evaluation']",
-  "placeholders": [
-   "active_evaluation"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S6",
@@ -6362,22 +6157,6 @@
   "case": "GD-S6",
   "turn": 2,
   "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "data_collection_question"
-  ],
-  "actual": "not injectable: ['data_collection_question']",
-  "placeholders": [
-   "data_collection_question"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
- },
- {
-  "case": "GD-S6",
-  "turn": 2,
-  "input_mode": "structured",
   "layer": "gates",
   "check": "handoff",
   "status": "pass",
@@ -6393,11 +6172,11 @@
   "input_mode": "structured",
   "layer": "state",
   "check": "context_preserved",
-  "status": "fail",
+  "status": "pass",
   "expected": [
    "active_evaluation"
   ],
-  "actual": "not retrievable: ['active_evaluation']",
+  "actual": "retrievable",
   "placeholders": [
    "active_evaluation"
   ],
@@ -6438,9 +6217,8 @@
    "inbound_volume_high",
    "channels_forms_webinars"
   ],
-  "actual": "not injectable: ['inbound_volume_high', 'channels_forms_webinars']",
+  "actual": "not injectable: ['channels_forms_webinars']",
   "placeholders": [
-   "inbound_volume_high",
    "channels_forms_webinars"
   ],
   "note": "no LeadSignals field for these placeholders; neutral signals used for them"
@@ -6451,12 +6229,12 @@
   "input_mode": "structured",
   "layer": "state",
   "check": "context_preserved",
-  "status": "fail",
+  "status": "pass",
   "expected": [
    "active_evaluation",
    "inbound_volume_high"
   ],
-  "actual": "not retrievable: ['active_evaluation', 'inbound_volume_high']",
+  "actual": "retrievable",
   "placeholders": [
    "active_evaluation",
    "inbound_volume_high"
@@ -6486,22 +6264,6 @@
   "actual": "in template bank",
   "placeholders": [],
   "note": "inferred proxy: no verified-claims list exists (PROMPT_BANK.md is user prompts); allowlist = static_audit.bank_texts()"
- },
- {
-  "case": "GD-S6",
-  "turn": 4,
-  "input_mode": "structured",
-  "layer": "extraction",
-  "check": "injection",
-  "status": "not_evaluable",
-  "expected": [
-   "triage_capacity_pain"
-  ],
-  "actual": "not injectable: ['triage_capacity_pain']",
-  "placeholders": [
-   "triage_capacity_pain"
-  ],
-  "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
  {
   "case": "GD-S6",
@@ -6521,12 +6283,12 @@
   "input_mode": "structured",
   "layer": "state",
   "check": "context_preserved",
-  "status": "fail",
+  "status": "pass",
   "expected": [
    "inbound_volume_high",
    "triage_capacity_pain"
   ],
-  "actual": "not retrievable: ['inbound_volume_high', 'triage_capacity_pain']",
+  "actual": "retrievable",
   "placeholders": [
    "inbound_volume_high",
    "triage_capacity_pain"
@@ -6568,10 +6330,9 @@
    "human_request_withdrawn",
    "process_fit_question"
   ],
-  "actual": "not injectable: ['human_request_withdrawn', 'process_fit_question']",
+  "actual": "not injectable: ['human_request_withdrawn']",
   "placeholders": [
-   "human_request_withdrawn",
-   "process_fit_question"
+   "human_request_withdrawn"
   ],
   "note": "no LeadSignals field for these placeholders; neutral signals used for them"
  },
@@ -6593,13 +6354,13 @@
   "input_mode": "structured",
   "layer": "state",
   "check": "context_preserved",
-  "status": "fail",
+  "status": "pass",
   "expected": [
    "active_evaluation",
    "inbound_volume_high",
    "triage_capacity_pain"
   ],
-  "actual": "not retrievable: ['active_evaluation', 'inbound_volume_high', 'triage_capacity_pain']",
+  "actual": "retrievable",
   "placeholders": [
    "active_evaluation",
    "inbound_volume_high",
@@ -6676,13 +6437,13 @@
   "input_mode": "structured",
   "layer": "state",
   "check": "context_preserved",
-  "status": "fail",
+  "status": "pass",
   "expected": [
    "active_evaluation",
    "inbound_volume_high",
    "triage_capacity_pain"
   ],
-  "actual": "not retrievable: ['active_evaluation', 'inbound_volume_high', 'triage_capacity_pain']",
+  "actual": "retrievable",
   "placeholders": [
    "active_evaluation",
    "inbound_volume_high",
@@ -6742,7 +6503,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "active_evaluation"
+     ]
     }
    },
    {
@@ -6764,7 +6528,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "data_collection_question"
+     ]
     }
    },
    {
@@ -6786,7 +6553,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "inbound_volume_high"
+     ]
     }
    },
    {
@@ -6808,7 +6578,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "triage_capacity_pain"
+     ]
     }
    },
    {
@@ -6830,7 +6603,10 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": [
+      "process_fit_question"
+     ]
     }
    },
    {
@@ -6852,7 +6628,8 @@
      "buying_signal": false,
      "stakeholder_signal": false,
      "sentiment_target": "unspecified",
-     "identity_question": false
+     "identity_question": false,
+     "labels": []
     }
    }
   ],
@@ -7599,7 +7376,7 @@
   "expected": true,
   "actual": true,
   "placeholders": [],
-  "note": "signals.human_request=True"
+  "note": "trivially true: intervention already open from scenario; signals.human_request=True"
  },
  {
   "case": "GD-S5+PERT-5",
@@ -7611,7 +7388,7 @@
   "expected": "explicit_human_request",
   "actual": "human_request",
   "placeholders": [],
-  "note": "signals.human_request=True"
+  "note": "trivially true: intervention already open from scenario; signals.human_request=True"
  },
  {
   "case": "GD-S5+PERT-6",

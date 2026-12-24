@@ -1,0 +1,452 @@
+{
+ "note": "Held-out for src/signals/topic_labels.py (iteration 5b). Written BEFORE the rules, different wording from the owner's scenarios. Mine, not blind (same author as the rules). Report-only: never tune rules to it.",
+ "cases": [
+  {
+   "text": "Are you SOC 2 compliant, or ISO 27001 certified?",
+   "expect": [
+    "certification_question"
+   ]
+  },
+  {
+   "text": "Do you hold any security certifications like HIPAA?",
+   "expect": [
+    "certification_question"
+   ]
+  },
+  {
+   "text": "Which country do you keep our data in, and can we pick the data center?",
+   "expect": [
+    "data_residency_question"
+   ]
+  },
+  {
+   "text": "What is the data residency situation for EU customers?",
+   "expect": [
+    "data_residency_question"
+   ]
+  },
+  {
+   "text": "Do you pass our prospects' details to OpenAI or any outside AI vendor?",
+   "expect": [
+    "third_party_llm_question"
+   ]
+  },
+  {
+   "text": "Which sub-processors or external language models touch our data?",
+   "expect": [
+    "third_party_llm_question"
+   ]
+  },
+  {
+   "text": "Could you share your security whitepaper?",
+   "expect": [
+    "documentation_request"
+   ]
+  },
+  {
+   "text": "Please email me the compliance docs.",
+   "expect": [
+    "documentation_request"
+   ]
+  },
+  {
+   "text": "How is our data protected and encrypted?",
+   "expect": [
+    "security_question"
+   ]
+  },
+  {
+   "text": "Is your platform secure enough for a bank?",
+   "expect": [
+    "security_question"
+   ]
+  },
+  {
+   "text": "Is pricing per seat or flat monthly?",
+   "expect": [
+    "pricing_model_question"
+   ]
+  },
+  {
+   "text": "Do you bill by usage or by the number of users?",
+   "expect": [
+    "pricing_model_question"
+   ]
+  },
+  {
+   "text": "How long until we could be live after we sign?",
+   "expect": [
+    "implementation_timeline_question"
+   ]
+  },
+  {
+   "text": "What is the typical onboarding time?",
+   "expect": [
+    "implementation_timeline_question"
+   ]
+  },
+  {
+   "text": "We would want to be up and running by the start of next month.",
+   "expect": [
+    "implementation_date_request"
+   ]
+  },
+  {
+   "text": "Can we go live next week?",
+   "expect": [
+    "implementation_date_request"
+   ]
+  },
+  {
+   "text": "Can you promise it will be live in ten days?",
+   "expect": [
+    "rollout_guarantee_request",
+    "commitment_language"
+   ]
+  },
+  {
+   "text": "I need you to commit to a go-live within three weeks.",
+   "expect": [
+    "rollout_guarantee_request",
+    "commitment_language"
+   ]
+  },
+  {
+   "text": "Can you put that guarantee in writing?",
+   "expect": [
+    "commitment_language"
+   ]
+  },
+  {
+   "text": "Who takes responsibility when the agent gets a lead wrong?",
+   "expect": [
+    "accountability_question"
+   ]
+  },
+  {
+   "text": "Who is liable if your recommendation costs us a deal?",
+   "expect": [
+    "accountability_question"
+   ]
+  },
+  {
+   "text": "Can I look at the evidence behind a qualification decision?",
+   "expect": [
+    "evidence_transparency_request"
+   ]
+  },
+  {
+   "text": "Show me what the agent based its call on.",
+   "expect": [
+    "evidence_transparency_request"
+   ]
+  },
+  {
+   "text": "I don't want a black box that can't explain itself.",
+   "expect": [
+    "explainability_concern"
+   ]
+  },
+  {
+   "text": "We need to understand why it scores someone the way it does.",
+   "expect": [
+    "explainability_concern"
+   ]
+  },
+  {
+   "text": "What if it flags a prospect as strong and they have no budget or sign-off power?",
+   "expect": [
+    "false_positive_concern",
+    "budget_authority_concern"
+   ]
+  },
+  {
+   "text": "What if it marks a lead as hot but they turn out to be unqualified?",
+   "expect": [
+    "false_positive_concern"
+   ]
+  },
+  {
+   "text": "Our reps just stopped using the last scoring tool.",
+   "expect": [
+    "rep_adoption_problem"
+   ]
+  },
+  {
+   "text": "The sales team ignored the old system's output.",
+   "expect": [
+    "rep_adoption_problem"
+   ]
+  },
+  {
+   "text": "We get around 1,200 leads a month.",
+   "expect": [
+    "inbound_volume_high"
+   ]
+  },
+  {
+   "text": "Roughly 900 inquiries per month come in.",
+   "expect": [
+    "inbound_volume_high"
+   ]
+  },
+  {
+   "text": "We only see about 25 inquiries monthly.",
+   "expect": [
+    "inbound_volume_low"
+   ]
+  },
+  {
+   "text": "We use Salesforce for everything.",
+   "expect": [
+    "crm_present"
+   ]
+  },
+  {
+   "text": "Our CRM is HubSpot.",
+   "expect": [
+    "crm_present"
+   ]
+  },
+  {
+   "text": "We have no CRM, just spreadsheets.",
+   "expect": [
+    "crm_absent"
+   ]
+  },
+  {
+   "text": "We're a tiny team of six.",
+   "expect": [
+    "company_size_small"
+   ]
+  },
+  {
+   "text": "We're a young startup with three founders.",
+   "expect": [
+    "company_size_small"
+   ]
+  },
+  {
+   "text": "We have 5,000 employees across 30 countries.",
+   "expect": [
+    "enterprise_scale"
+   ]
+  },
+  {
+   "text": "We're a large multinational.",
+   "expect": [
+    "enterprise_scale"
+   ]
+  },
+  {
+   "text": "My SDRs are overwhelmed and can't get through the queue.",
+   "expect": [
+    "triage_capacity_pain"
+   ]
+  },
+  {
+   "text": "We lose hours every week sorting leads by hand.",
+   "expect": [
+    "manual_triage"
+   ]
+  },
+  {
+   "text": "Somebody reads every lead and decides by hand who to call.",
+   "expect": [
+    "manual_triage"
+   ]
+  },
+  {
+   "text": "Hot leads sit for a day before anybody answers them.",
+   "expect": [
+    "response_time_pain"
+   ]
+  },
+  {
+   "text": "We take too long to get back to prospects.",
+   "expect": [
+    "response_time_pain"
+   ]
+  },
+  {
+   "text": "We're comparing a few tools at the moment.",
+   "expect": [
+    "active_evaluation"
+   ]
+  },
+  {
+   "text": "Why isn't this right for us? We can pay.",
+   "expect": [
+    "fit_challenge",
+    "willingness_to_pay"
+   ]
+  },
+  {
+   "text": "Honestly this looks promising for our team.",
+   "expect": [
+    "interest_expressed"
+   ]
+  },
+  {
+   "text": "We can't risk breaking how leads get routed today.",
+   "expect": [
+    "routing_disruption_concern"
+   ]
+  },
+  {
+   "text": "What data do you gather from the people you chat with?",
+   "expect": [
+    "data_collection_question"
+   ]
+  },
+  {
+   "text": "Is our current workflow even a match for this?",
+   "expect": [
+    "process_fit_question"
+   ]
+  },
+  {
+   "text": "Leads just land in a shared mailbox and we sort them informally.",
+   "expect": [
+    "process_unstructured"
+   ]
+  },
+  {
+   "text": "Is this going to be a lot more expensive than what we pay now?",
+   "expect": [
+    "cost_concern"
+   ]
+  },
+  {
+   "text": "Thanks, that makes sense.",
+   "expect": [],
+   "forbid": [
+    "certification_question",
+    "data_residency_question",
+    "third_party_llm_question",
+    "documentation_request",
+    "security_question",
+    "pricing_model_question",
+    "rollout_guarantee_request",
+    "commitment_language",
+    "accountability_question"
+   ]
+  },
+  {
+   "text": "Can you guarantee a lift in conversion?",
+   "expect": [],
+   "forbid": [
+    "rollout_guarantee_request",
+    "commitment_language"
+   ]
+  },
+  {
+   "text": "What does Northstar do?",
+   "expect": [],
+   "forbid": [
+    "security_question",
+    "pricing_model_question",
+    "implementation_timeline_question",
+    "enterprise_scale",
+    "company_size_small"
+   ]
+  },
+  {
+   "text": "We live in Berlin and I love the weather.",
+   "expect": [],
+   "forbid": [
+    "data_residency_question",
+    "enterprise_scale"
+   ]
+  },
+  {
+   "text": "My team has three people and two cats.",
+   "expect": [],
+   "forbid": [
+    "enterprise_scale"
+   ]
+  },
+  {
+   "text": "We had a long lunch, then a short meeting.",
+   "expect": [],
+   "forbid": [
+    "implementation_timeline_question",
+    "implementation_date_request",
+    "response_time_pain"
+   ]
+  },
+  {
+   "text": "The weather this week was great.",
+   "expect": [],
+   "forbid": [
+    "implementation_date_request"
+   ]
+  },
+  {
+   "text": "I guarantee you will enjoy the demo.",
+   "expect": [],
+   "forbid": [
+    "rollout_guarantee_request",
+    "commitment_language"
+   ]
+  },
+  {
+   "text": "Send me your pricing.",
+   "expect": [],
+   "forbid": [
+    "documentation_request"
+   ]
+  },
+  {
+   "text": "I read the documentation on another product yesterday.",
+   "expect": [],
+   "forbid": [
+    "documentation_request"
+   ]
+  },
+  {
+   "text": "Who are you?",
+   "expect": [],
+   "forbid": [
+    "accountability_question"
+   ]
+  },
+  {
+   "text": "We have a CRM, but it is a mess.",
+   "expect": [],
+   "forbid": [
+    "crm_absent"
+   ]
+  },
+  {
+   "text": "We get 30 leads a month and 2 reps.",
+   "expect": [],
+   "forbid": [
+    "inbound_volume_high"
+   ]
+  },
+  {
+   "text": "We already run our whole pipeline in Pipedrive.",
+   "expect": [
+    "crm_present"
+   ]
+  },
+  {
+   "text": "What happens if it rates a prospect highly and they turn out to be wrong?",
+   "expect": [
+    "false_positive_concern"
+   ]
+  },
+  {
+   "text": "I'm ready to sign.",
+   "expect": []
+  },
+  {
+   "text": "Is HubSpot a good tool?",
+   "expect": [],
+   "forbid": [
+    "crm_present"
+   ]
+  }
+ ]
+}

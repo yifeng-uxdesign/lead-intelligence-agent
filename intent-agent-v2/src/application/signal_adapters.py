@@ -39,6 +39,10 @@ _COMMITMENT: Final[Tuple[Pattern[str], ...]] = tuple(re.compile(p, re.I) for p i
     r"\bwritten\s+(guarantee|commitment|promise)\b",
     r"\brefund\b",
     r"\bmoney[- ]back\b",
+    # Iteration 5b: a guarantee or promise of a DATE or DELIVERY ("guarantee a rollout within two weeks") is a commitment
+    # only a person may give (D4). "Can you guarantee a lift?" has no date or delivery and stays an agent answer.
+    r"\b(guarantee|promise|commit(?:ment)? to)\b[^.?!]{0,50}\b(rollout|roll-out|go[- ]?live|launch|implementation|deliver\w*)\b",
+    r"\b(guarantee|promise|commit)\b[^.?!]{0,50}\b(within|in|by)\s+(?:the\s+next\s+)?(?:\w+\s+){0,2}?(days?|weeks?|months?)\b",
 ))
 _CONTRACT_LEGAL: Final[Tuple[Pattern[str], ...]] = tuple(re.compile(p, re.I) for p in (
     r"\bcontract",
@@ -102,6 +106,9 @@ def handoff_signal_dict_from_lead(lead: LeadSignals, raw_message: str) -> Dict[s
     pricing_word = next((w for w in _PRICING_LEXEMES if w in lower), None)
     if pricing_word:
         evidence["pricing_discussion"] = f"text '{pricing_word}'"
+    elif "pricing_model_question" in (lead.labels or ()):
+        # Iteration 5b: "do you charge per lead, per user..." is pricing interest with none of the lexemes above.
+        evidence["pricing_discussion"] = "label pricing_model_question"
     elif lead.objection_type == "price":
         evidence["pricing_discussion"] = "objection_type=price"
 

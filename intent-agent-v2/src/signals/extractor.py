@@ -7,6 +7,8 @@ changing the public ``LeadSignals`` shape.
 
 from __future__ import annotations
 
+from src.signals.topic_labels import topic_labels
+
 import re
 from dataclasses import dataclass
 from typing import FrozenSet
@@ -362,13 +364,20 @@ def detect_competitor_mention(text: str) -> bool:
     )
 
 
+_NOT_READY = re.compile(r"\b(?:not|never|isn'?t|aren'?t|wasn'?t|n'?t)\s+(?:\w+\s+){0,2}ready to \w+")
+
+
 def detect_buying_signal(text: str) -> bool:
-    t = _normalize(text)
+    t = _NOT_READY.sub(" ", _normalize(text))  # "not ready to sign" is not a buying signal (iteration 5b)
     return _contains_any(
         t,
         frozenset(
             {
                 "ready to move forward",
+                # Iteration 5b: owner Q-H3 ("ready to sign today" with signals missing goes to the rep) needs this detected.
+                "ready to sign",
+                "ready to buy",
+                "ready to purchase",
                 "send the proposal",
                 "send a quote",
                 "purchase order",
@@ -433,6 +442,8 @@ class LeadSignals:
     sentiment_target: str = "unspecified"
     # Prospect asked whether they're talking to a human or an AI (soul.md value 6).
     identity_question: bool = False
+    # Descriptive topic labels (iteration 5b, src/signals/topic_labels.py). Evidence only: they decide nothing.
+    labels: tuple = ()
 
     def as_dict(self) -> dict[str, object]:
         return {
@@ -446,6 +457,7 @@ class LeadSignals:
             "stakeholder_signal": self.stakeholder_signal,
             "sentiment_target": self.sentiment_target,
             "identity_question": self.identity_question,
+            "labels": list(self.labels),
         }
 
 
@@ -477,4 +489,5 @@ class LeadSignalExtractor:
             stakeholder_signal=detect_stakeholder_signal(text),
             sentiment_target=detect_sentiment_target(text),
             identity_question=detect_identity_question(text),
+            labels=topic_labels(text),
         )
