@@ -626,9 +626,10 @@ def run_turn(
                 record_question(ctx.metadata, "contact", turn=turn_number)  # the relay copy asks for contact
             if outcome_event["reason"] == outcomes.R_KB_MISS and kb_result is not None:
                 base_text = outcome_copy.kb_miss_copy(kb_result["text"], has_contact=outcomes.has_contact(ctx.metadata),
-                                                      contact_closed=closed)
+                                                      contact_closed=closed, topics=outcomes.recap_topics(ctx.metadata))
             else:
-                base_text = _outcome_text(outcome_event, outcomes.has_contact(ctx.metadata), closed)
+                base_text = _outcome_text(outcome_event, outcomes.has_contact(ctx.metadata), closed,
+                                          outcomes.recap_topics(ctx.metadata))
                 kb_source = None
         agent_text = guard_against_repetition(
             ctx.metadata,
@@ -763,9 +764,11 @@ def apply_session_event(ctx: LeadContext, event: str, *, handoff_manager: Handof
     return {"recorded": True, "task": task}
 
 
-def _outcome_text(event: Dict[str, Any], has_contact: bool, contact_closed: bool = False) -> str:
+def _outcome_text(event: Dict[str, Any], has_contact: bool, contact_closed: bool = False,
+                  topics: tuple = ()) -> str:
     if event["kind"] == outcomes.KIND_RELAY:
-        return outcome_copy.relay_copy(event["reason"], has_contact=has_contact, contact_closed=contact_closed)
+        return outcome_copy.relay_copy(event["reason"], has_contact=has_contact, contact_closed=contact_closed,
+                                       topics=topics)
     if event["kind"] == outcomes.KIND_QUALIFIED:
         return outcome_copy.QUALIFIED_COPY
     return outcome_copy.DISQUALIFIED_COPY

@@ -202,21 +202,20 @@ export const NODES = {
     fallback: { text: "Even a rough picture is useful.", next: "curious.contact" },
   },
   "curious.contact": {
+    // Soul v2 CR-5 (iteration 5, step 3): a researching visitor has asked for nothing to be sent and not for a person,
+    // so there is no contact ask here. The id is kept because tiers and mappings point at it. Typing an email stays possible.
     replies: [
-      { text: "Would you like to share a work email for a specialist to follow up, or keep exploring here without leaving contact details?" },
+      { text: "Thanks, that gives me a useful picture. What else would you like to know about how it works?" },
     ],
     captureEmail: { company: "contact.saved", personal: "contact.personal" },
     choices: [
-      { id: "email", label: "Share a work email", next: "contact.ask" },
-      { id: "email-later", label: "I’ll share one later", next: "curious.close" },
       { id: "keep", label: "Keep exploring here", next: "curious.keep" },
       { id: "done", label: "That’s enough for now", next: "curious.close" },
     ],
     routes: [
-      { keywords: ["email", "follow up"], next: "contact.ask" },
       { keywords: ["later", "not yet", "keep talking", "explore"], next: "curious.keep" },
     ],
-    fallback: { text: "No pressure on contact details. We can stop here, or I can keep answering questions about how qualification works.", next: "curious.close" },
+    fallback: { text: "No problem. We can stop here, or I can keep answering questions about how qualification works.", next: "curious.close" },
   },
   "curious.keep": {
     replies: [{ text: "Happy to stay in the conversation. If you want to go deeper, I can ask about your sales process next — that’s how the agent gathers evidence, one question at a time." }],
@@ -550,11 +549,10 @@ export const NODES = {
   "buyer.handoff": {
     replies: [
       { text: "Here’s what I’ve heard: {fit_positive}. That’s enough for me to say a conversation with the Northstar team makes sense." },
-      { text: "Pricing, contract terms, and timelines are theirs to answer, and I won’t quote any. If you’d like, I can pass this conversation to the team so you don’t have to repeat yourself." },
+      { text: "Pricing, contract terms, and timelines are theirs to answer, and I won’t quote any. If you’d like, I can pass this conversation to the team so you don’t have to repeat yourself. What’s the best email or phone number for them to reach you? It’s optional, and you can skip it." },
     ],
-    captureEmail: { company: "contact.saved", personal: "contact.personal" },
+    captureContact: { saved: "contact.saved" },
     choices: [
-      { id: "email", label: "Share a work email", next: "contact.ask" },
       { id: "later", label: "Not yet", next: "buyer.later" },
       { id: "more", label: "Keep asking questions", next: "product.intro" },
     ],
@@ -578,10 +576,9 @@ export const NODES = {
     fallback: { text: "I’d still rather be straight with you than say yes. If you’d like a person to weigh in, I can note that.", next: null },
   },
   "buyer.growth": {
-    replies: [{ text: "That’s useful context. I won’t push you either way. A person could tell you roughly where this starts to pay off, and you’re welcome to come back when it’s closer." }],
-    captureEmail: { company: "contact.saved", personal: "contact.personal" },
+    replies: [{ text: "That’s useful context. I won’t push you either way. A person could tell you roughly where this starts to pay off, and you’re welcome to come back when it’s closer. If you’d like one to reach out, what’s the best email or phone number? It’s optional, and you can skip it." }],
+    captureContact: { saved: "contact.saved" },
     choices: [
-      { id: "email", label: "Share a work email", next: "contact.ask" },
       { id: "ok", label: "Okay, thanks", next: "buyer.later" },
     ],
     routes: [],
@@ -797,10 +794,9 @@ export const NODES = {
     fallback: { text: "No need to answer now. It’s a useful question to carry with you.", next: null },
   },
   "eval.pilot_next": {
-    replies: [{ text: "That’s a clear way to frame it. A person on the team can help define what a pilot would involve and what “working” would look like. I can’t scope or schedule it myself, but I can pass this conversation to the team." }],
-    captureEmail: { company: "contact.saved", personal: "contact.personal" },
+    replies: [{ text: "That’s a clear way to frame it. A person on the team can help define what a pilot would involve and what “working” would look like. I can’t scope or schedule it myself, but I can pass this conversation to the team. What’s the best email or phone number for them to reach you? It’s optional, and you can skip it." }],
+    captureContact: { saved: "contact.saved" },
     choices: [
-      { id: "email", label: "Share a work email", next: "contact.ask" },
       { id: "later", label: "Not now", next: "quiet.later" },
     ],
     routes: [],
@@ -909,9 +905,9 @@ export const RECOVERY = {
       { text: "It’s fine if it’s messy. I’ll take that as “no consistent process” unless you tell me otherwise.", next: "curious.contact" },
     ] },
     "curious.contact": { tiers: [
-      { text: "Whenever you like. If you’d want someone from the team to follow up, tell me the best way to reach you." },
-      { text: "You can share one, keep exploring here, or stop. Which would you like?" },
-      { text: "Sounds good. We can carry on without it.", next: "curious.close" },
+      { text: "Whenever you like. Ask me anything about how it works." },
+      { text: "We can keep exploring here, or stop. Which would you like?" },
+      { text: "Sounds good. We can carry on whenever you want.", next: "curious.close" },
     ] },
     "hesitant.ack": { tiers: [
       { text: "You don’t need to name it exactly. Is it closer to the agent saying something wrong, pressuring people, or what happens to the details people share?" },
@@ -950,7 +946,7 @@ export const RECOVERY = {
     ] },
     "buyer.handoff": { tiers: [
       { text: "No rush. I can pass this along whenever you say so, or we can keep talking first." },
-      { text: "Would you like to share a work email, wait a bit, or keep asking questions?" },
+      { text: "We can wait a bit, or keep asking questions. Which would you like?" },
       { text: "Let’s leave it here. The chat stays open whenever you want to pick it up." },
     ] },
     "buyer.mismatch": { tiers: [
@@ -979,7 +975,7 @@ export const RECOVERY = {
       { text: "I can’t compare other products reliably, so a person is a better source for that.", next: "intervention.explain" },
     ] },
     human: { tiers: [
-      { text: "A person is still the right next step. You can share a work email, leave a note, or stop here." },
+      { text: "A person is still the right next step. You can leave a note, or stop here." },
       { text: "Which would you like?" },
       { text: "I’ll leave a note so nothing you said is lost.", next: "intervention.noted" },
     ] },
@@ -1088,7 +1084,7 @@ export const REPAIR = {
     byNode: {
       "curious.business": "I ask so my examples suit your kind of business instead of being generic.",
       "curious.process": "It helps me see where you are today, so what I say is relevant. You can skip it.",
-      "curious.contact": "Only so someone from the team can follow up if you’d like that. You can skip it.",
+      "curious.contact": "I’m not asking you for anything here. Ask me whatever you’d like about how it works.",
       "hesitant.ack": "So I can answer the worry you actually have, rather than a generic one.",
       "promising.scale": "Volume tells me whether a conversation like this is likely to be worth your time, so I’m asking early. A rough range is plenty.",
       "promising.process": "How inquiries are handled today tells me what would help most. A single word is enough.",

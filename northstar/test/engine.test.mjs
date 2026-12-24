@@ -522,3 +522,20 @@ test("every handoff trigger points at a real node", () => {
   for (const id of Object.keys(HANDOFF.nodes)) assert.ok(NODES[id], id);
   for (const id of Object.keys(HANDOFF.topics)) assert.ok(NODES[id], id);
 });
+
+// Iteration 5, step 3 (soul v2 CR-4, CR-5): contact is asked as a chat question, never as a button, and a scripted
+// recovery tier never repeats the ask. A researching visitor is not asked at all.
+test("no scripted node offers a contact button, and the researching path does not ask for contact", () => {
+  const labels = Object.entries(NODES).flatMap(([id, n]) => (n.choices || []).map((x) => [id, x.label]));
+  const buttons = labels.filter(([, l]) => /work email|share (an )?email|leave (an )?email/i.test(l));
+  assert.deepEqual(buttons, [], `contact buttons: ${JSON.stringify(buttons)}`);
+  const researching = NODES["curious.contact"].replies.map((r) => r.text).join(" ");
+  assert.doesNotMatch(researching, /email|phone|contact details|follow up/i);
+});
+
+test("recovery tiers never repeat the contact ask", () => {
+  const texts = Object.values(RECOVERY).flatMap((r) => Object.values(r.tiers || r).flatMap((t) => (Array.isArray(t) ? t : [t])))
+    .map((t) => (typeof t === "string" ? t : t?.text || ""));
+  const asks = texts.filter((t) => /share a work email|tell me the best way to reach you/i.test(t));
+  assert.deepEqual(asks, []);
+});

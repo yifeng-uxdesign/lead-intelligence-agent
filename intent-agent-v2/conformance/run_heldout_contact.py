@@ -18,21 +18,32 @@ def run_case(c):
     import src.api as api_module
     client = TestClient(importlib.reload(api_module).app)
     outbox = 0
+    replies = []
     for m in c["messages"]:
         if m.startswith("@"):
             client.post("/session-event", json={"lead_id": "L", "event": m[1:]})
             outbox += len(client.get("/outbox/L").json()["messages"])
         else:
-            client.post("/chat", json={"lead_id": "L", "message": m})
+            replies.append(client.post("/chat", json={"lead_id": "L", "message": m}).json()["customer_message"])
     ctx = client.get("/context/L", headers={"X-Rep-Token": "t"}).json()
     trace = ctx.get("decision_trace", [])
-    asked = [t.get("response_source") for t in trace]
-    asked_contact = sum(1 for a in asked if a == "agent:ask:contact")
-    non_contact_asks = [i for i, a in enumerate(asked) if str(a).startswith("agent:ask:") and a != "agent:ask:contact"]
-    contact_i = [i for i, a in enumerate(asked) if a == "agent:ask:contact"]
+    # Iteration 5 step 3 (soul v2 CR-5): contact is asked only through the relay copy, after a recap. Count the asks
+    # by reply text (the ask sentence), and check the recap names exactly the topics the rep's facts hold.
+    ask_replies = [r for r in replies if "best email or phone" in r]
+    facts = ctx.get("facts", {})
+    stated = {k for k, v in facts.items() if v.get("status") == "stated"}
+    recap_ok = all("I'll pass on" in r for r in ask_replies)
+    if ask_replies:
+        from src.domain.outcomes import RECAP_TOPICS
+        last = ask_replies[-1]
+        topics_in_reply = {lab for _, lab in RECAP_TOPICS if lab in last}
+        expect_topics = {lab for fields, lab in RECAP_TOPICS if any(f in stated for f in fields)}
+        recap_ok = recap_ok and topics_in_reply == expect_topics
+    asked_contact = len(ask_replies)
     got = {
         "asked_contact": asked_contact,
-        "contact_asked_last": bool(contact_i) and all(i > max(non_contact_asks or [-1]) for i in contact_i),
+        "recap_matches_facts": recap_ok if ask_replies else None,
+        "asked_before_turn": min((i + 1 for i, r in enumerate(replies) if "best email or phone" in r), default=None),
         "events": [{"kind": e["kind"], "reason": e["reason"]} for e in ctx["outcome_events"]["events"]],
         "outbox": outbox,
         "rep_tasks": [e["task"] for e in ctx.get("session_events", []) if e["task"]],

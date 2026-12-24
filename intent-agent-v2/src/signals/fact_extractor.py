@@ -229,7 +229,7 @@ def _contact(s: str) -> List[Fact]:
 
 
 def _declined_contact(s: str) -> List[Fact]:
-    m = re.search(r"\b(?:don't|do not|won't|will not|would rather not|prefer not to)\s+(?:want to\s+)?"
+    m = re.search(r"\b(?:don't|do not|won't|will not|would rather not|'d rather not|prefer not to)\s+(?:want to\s+)?"
                   r"(?:leave|share|give|provide)\s+(?:you\s+)?my\s+(?:email|contact|phone|number)\b", s, re.I)
     return [Fact("contact_email", None, m.group(0), status="declined")] if m else []
 

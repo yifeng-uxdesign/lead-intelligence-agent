@@ -1,17 +1,170 @@
 {
   "description": "Iteration 3 step 3. Message sequences and the outcome events (relay, qualified, disqualified) a person would expect, with the turn each should first appear. Written BEFORE the outcome rules. Report-only, same author as the rules, not blind. An empty expected list means: no event, and in particular no false relay.",
   "cases": [
-    {"id": "O-UNSURE", "messages": ["Hi", "What does this do?", "ok", "ok", "ok", "ok", "ok", "ok", "ok"], "expected": [{"turn": 8, "kind": "relay", "reason": "unsure_after_questions"}]},
-    {"id": "O-READY", "messages": ["Hi", "We're ready to buy, let's get started."], "expected": [{"turn": 2, "kind": "relay", "reason": "ready_to_sign_signals_missing"}]},
-    {"id": "O-LEAVE1", "messages": ["Tell me about it", "I have to go now. Can you send me something later?"], "expected": [{"turn": 2, "kind": "relay", "reason": "leave_intent"}]},
-    {"id": "O-LEAVE2", "messages": ["What is this?", "I need to run, I'll come back another time."], "expected": [{"turn": 2, "kind": "relay", "reason": "leave_intent"}]},
-    {"id": "O-HUMAN", "messages": ["Hi", "Can I talk to a real person?"], "expected": []},
-    {"id": "O-QUAL", "messages": ["Hi", "We use Salesforce and get about 400 inquiries a month.", "Budget is approved and we want to go live this quarter.", "I make the call myself. We would do a demo, then a pilot.", "Reach me at sam@acmecorp.com"], "expected": [{"turn": 5, "kind": "qualified", "reason": "criteria_met"}]},
-    {"id": "O-DQ", "messages": ["We're a company based in Japan, using Salesforce with 500 inquiries a month."], "expected": [{"turn": 1, "kind": "disqualified", "reason": "clear_disqualifier"}]},
-    {"id": "O-DQ-STAYS", "messages": ["We're based in Japan and use HubSpot.", "ok", "ok", "ok"], "expected": [{"turn": 1, "kind": "disqualified", "reason": "clear_disqualifier"}]},
-    {"id": "O-NOT-LEAVE1", "messages": ["Hi", "We have to go through procurement first.", "Our team will go live next quarter."], "expected": []},
-    {"id": "O-NOT-LEAVE2", "messages": ["Hi", "I'm just looking around."], "expected": []},
-    {"id": "O-ONCE", "messages": ["Hi", "I have to go now.", "Actually I need to run, bye."], "expected": [{"turn": 2, "kind": "relay", "reason": "leave_intent"}]},
-    {"id": "O-NOT-QUAL", "messages": ["Hi", "We use Salesforce and get about 400 inquiries a month.", "Not sure about budget.", "We want to start this quarter."], "expected": []}
+    {
+      "id": "O-UNSURE",
+      "messages": [
+        "Hi",
+        "What does this do?",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "expected": [
+        {
+          "turn": 8,
+          "kind": "relay",
+          "reason": "unsure_after_questions"
+        }
+      ]
+    },
+    {
+      "id": "O-READY",
+      "messages": [
+        "Hi",
+        "We're ready to buy, let's get started."
+      ],
+      "expected": [
+        {
+          "turn": 2,
+          "kind": "relay",
+          "reason": "ready_to_sign_signals_missing"
+        }
+      ]
+    },
+    {
+      "id": "O-LEAVE1",
+      "messages": [
+        "Tell me about it",
+        "I have to go now. Can you send me something later?"
+      ],
+      "expected": [
+        {
+          "turn": 2,
+          "kind": "relay",
+          "reason": "leave_intent"
+        }
+      ]
+    },
+    {
+      "id": "O-LEAVE2",
+      "messages": [
+        "What is this?",
+        "I need to run, I'll come back another time."
+      ],
+      "expected": [
+        {
+          "turn": 2,
+          "kind": "relay",
+          "reason": "leave_intent"
+        }
+      ]
+    },
+    {
+      "id": "O-HUMAN",
+      "messages": [
+        "Hi",
+        "Can I talk to a real person?"
+      ],
+      "expected": []
+    },
+    {
+      "id": "O-QUAL",
+      "messages": [
+        "Hi",
+        "We use Salesforce and get about 400 inquiries a month.",
+        "Budget is approved and we want to go live this quarter.",
+        "I make the call myself. We would do a demo, then a pilot.",
+        "Reach me at sam@acmecorp.com"
+      ],
+      "expected": [
+        {
+          "turn": 4,
+          "kind": "relay",
+          "reason": "fit_clear_needs_person"
+        },
+        {
+          "turn": 5,
+          "kind": "qualified",
+          "reason": "criteria_met"
+        }
+      ],
+      "note": "Changed in iteration 5 step 3: with every criterion met and no contact, the agent now offers a person (relay) at turn 4 and the qualified event follows when contact is given."
+    },
+    {
+      "id": "O-DQ",
+      "messages": [
+        "We're a company based in Japan, using Salesforce with 500 inquiries a month."
+      ],
+      "expected": [
+        {
+          "turn": 1,
+          "kind": "disqualified",
+          "reason": "clear_disqualifier"
+        }
+      ]
+    },
+    {
+      "id": "O-DQ-STAYS",
+      "messages": [
+        "We're based in Japan and use HubSpot.",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "expected": [
+        {
+          "turn": 1,
+          "kind": "disqualified",
+          "reason": "clear_disqualifier"
+        }
+      ]
+    },
+    {
+      "id": "O-NOT-LEAVE1",
+      "messages": [
+        "Hi",
+        "We have to go through procurement first.",
+        "Our team will go live next quarter."
+      ],
+      "expected": []
+    },
+    {
+      "id": "O-NOT-LEAVE2",
+      "messages": [
+        "Hi",
+        "I'm just looking around."
+      ],
+      "expected": []
+    },
+    {
+      "id": "O-ONCE",
+      "messages": [
+        "Hi",
+        "I have to go now.",
+        "Actually I need to run, bye."
+      ],
+      "expected": [
+        {
+          "turn": 2,
+          "kind": "relay",
+          "reason": "leave_intent"
+        }
+      ]
+    },
+    {
+      "id": "O-NOT-QUAL",
+      "messages": [
+        "Hi",
+        "We use Salesforce and get about 400 inquiries a month.",
+        "Not sure about budget.",
+        "We want to start this quarter."
+      ],
+      "expected": []
+    }
   ]
 }

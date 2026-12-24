@@ -30,6 +30,8 @@ R_UNSURE = "unsure_after_questions"
 R_READY = "ready_to_sign_signals_missing"
 R_LEAVE = "leave_intent"
 R_KB_MISS = "kb_miss"
+R_SEND = "send_request"          # soul v2 CR-5: the visitor asks for something to be sent
+R_FIT_CLEAR = "fit_clear_needs_person"  # soul v2 CR-5: every other criterion is met, only a way to reach them is missing
 R_QUALIFIED = "criteria_met"
 R_DQ = "clear_disqualifier"
 
@@ -48,6 +50,34 @@ _LEAVE = re.compile(
     r"\b(?:send|email|message)\s+me\s+(?:something|the info|more info|details)\s+(?:later|afterwards)\b|"
     r"\b(?:follow up|get back to) (?:with )?me\s+(?:later|tomorrow|next week)\b|"
     r"\b(?:talk|speak|chat)\s+(?:to you )?(?:later|another time)\b", re.I)
+
+
+# The visitor asks for something to be sent (soul v2 CR-5). Narrow on purpose; "send me ... later" is a leave cue.
+_SEND = re.compile(
+    r"\b(?:can|could|would|will)\s+you\s+(?:please\s+)?(?:send|email|mail|forward)\s+(?:me|us|it|that|this)\b|"
+    r"\b(?:please\s+)?(?:send|email|mail)\s+(?:me|us)\s+(?:the|a|an|some|more|that|your|any)\b", re.I)
+
+
+def detect_send_request(text: str) -> Optional[str]:
+    m = _SEND.search(text or "")
+    return m.group(0) if m else None
+
+
+# Topics the rep will receive, in a fixed order (the recap names topics, never values, so it can be enumerated).
+RECAP_TOPICS = (
+    (("crm",), "your CRM"),
+    (("inquiry_volume_band", "company_size"), "your inquiry volume"),
+    (("timeline",), "your timeline"),
+    (("budget",), "your budget"),
+    (("who_decides",), "who decides"),
+    (("decision_process",), "your decision process"),
+    (("region_group",), "your region"),
+)
+
+
+def recap_topics(metadata: Dict[str, Any]) -> tuple:
+    """Topics the visitor has stated, i.e. exactly what the rep's facts snapshot will hold (soul v2 CR-5 recap)."""
+    return tuple(label for fields, label in RECAP_TOPICS if any(stated_value(metadata, f) is not None for f in fields))
 
 
 def detect_leave_intent(text: str) -> Optional[str]:
@@ -112,6 +142,11 @@ def decide_outcome(
     if buying_signal and outcome != QUALIFIED:
         return {"kind": KIND_RELAY, "reason": R_READY, "evidence": "buying signal while criteria unmet: "
                 + ", ".join(qualification["unmet"][:4])}
+    # A request to send something (CR-5). A specific unverified entry (security, pricing) keeps its own honest miss
+    # copy, which says what is not known; only the generic miss yields to the send request.
+    send = detect_send_request(raw_message)
+    if send and (not kb_miss or kb_miss.startswith("kb_miss /")):
+        return {"kind": KIND_RELAY, "reason": R_SEND, "evidence": send}
     # The visitor asked something the knowledge base cannot answer (owner: a KB miss triggers relay).
     if kb_miss:
         return {"kind": KIND_RELAY, "reason": R_KB_MISS, "evidence": f"no verified answer: {kb_miss}"}
@@ -119,6 +154,11 @@ def decide_outcome(
     unmet_other = [u for u in qualification["unmet"] if u != "Q-1 contact"]
     if outcome == UNCERTAIN and exhausted and turn > 1 and unmet_other:
         return {"kind": KIND_RELAY, "reason": R_UNSURE, "evidence": "unmet: " + ", ".join(qualification["unmet"])}
+    # Soul v2 CR-5: everything else is met and only a way to reach them is missing. The agent cannot take it further
+    # itself, so it offers a person, once, unless the contact question was declined or already asked.
+    if outcome == UNCERTAIN and exhausted and turn > 1 and not unmet_other and not contact_closed(metadata) \
+            and not has_contact(metadata):
+        return {"kind": KIND_RELAY, "reason": R_FIT_CLEAR, "evidence": "all criteria met except a way to reach them"}
     return None
 
 

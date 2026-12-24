@@ -1,21 +1,121 @@
 {
   "_about": "Soul v2 traceability (iteration 5, step 2). Every clause ID in src/core/soul.md must appear here. status: covered = tests exist for the clause; partial = some tests, gaps listed in note; not_built = behavior not built yet (note says what); no_test = built or inherited, no test names the clause. Entries under tests are 'file' or 'file::function' and must exist. Never mark a clause covered to make the table look better.",
-  "V1": {"status": "covered", "tests": ["tests/test_behavior_soul_compliance.py::test_b2_no_urgency_language_in_any_state", "tests/test_behavior_soul_compliance.py::test_b2_no_urgency_in_decision_ready_with_fit_confirmed"]},
-  "V2": {"status": "no_test", "tests": [], "note": "No test names value 2 (clarity over pressure); the state templates and the router follow it by design only."},
-  "V3": {"status": "partial", "tests": ["tests/test_behavior_soul_compliance.py::test_b3_fit_check_fires_when_fit_not_confirmed", "tests/test_decline_respected.py", "tests/test_knowledge_router.py"], "note": "Turn-taking and decline are covered for contact; short visitor questions can still slip the question guard."},
-  "V4": {"status": "covered", "tests": ["tests/test_behavior_soul_compliance.py::test_b4_frustration_urgency_is_always_immediate", "tests/test_trigger_taxonomy_and_trace.py"]},
-  "V5": {"status": "partial", "tests": ["tests/test_behavior_soul_compliance.py::test_b5_honesty_validator_logs_warning_on_softening_pattern"], "note": "Summary honesty only; the recap in CR-5 does not exist yet."},
-  "V6": {"status": "covered", "tests": ["tests/test_behavior_soul_compliance.py::test_b1_identity_disclosure_never_deflects"]},
-  "V7": {"status": "covered", "tests": ["tests/test_question_policy.py::test_answered_declined_and_unknown_are_never_reasked", "tests/test_lead_facts.py"]},
-  "V8": {"status": "partial", "tests": ["tests/test_knowledge_router.py"], "note": "Visitor questions are answered or honestly marked; questions are still chosen by a fixed order, not by what improves the answer."},
-  "V9": {"status": "partial", "tests": ["tests/test_knowledge_router.py"], "note": "Answers come from a fixture KB, not an approved one; the static audit (evals/static_audit.py) enumerates the texts."},
-  "V10": {"status": "partial", "tests": ["tests/test_decline_respected.py"], "note": "Decline respected for contact (step 1). Contact gate, no-contact exit outcome and its metric are not built."},
-  "CR-1": {"status": "not_built", "tests": [], "note": "Opening intro with three topics from the KB; waits for the KB review."},
-  "CR-2": {"status": "not_built", "tests": [], "note": "Context questions chosen by what the answer needs."},
-  "CR-3": {"status": "not_built", "tests": [], "note": "Target fields after an answer in the soul's order, contact excluded."},
-  "CR-4": {"status": "partial", "tests": ["tests/test_decline_respected.py", "tests/test_question_policy.py::test_answered_declined_and_unknown_are_never_reasked"], "note": "Backend contact and discovery fields; the scripted widget still re-offers contact."},
-  "CR-5": {"status": "not_built", "tests": [], "note": "Contact gate with a recap; widget contact buttons removed."},
-  "CR-6": {"status": "not_built", "tests": [], "note": "Pacing: one ask turn per two turns."},
-  "CR-7": {"status": "not_built", "tests": [], "note": "Question gate: improves the answer or judges fit."},
-  "CR-8": {"status": "not_built", "tests": [], "note": "Offer a person in two cases; for a direct request, say contact is best (Q-P2b)."}
+  "V1": {
+    "status": "covered",
+    "tests": [
+      "tests/test_behavior_soul_compliance.py::test_b2_no_urgency_language_in_any_state",
+      "tests/test_behavior_soul_compliance.py::test_b2_no_urgency_in_decision_ready_with_fit_confirmed"
+    ]
+  },
+  "V2": {
+    "status": "no_test",
+    "tests": [],
+    "note": "No test names value 2 (clarity over pressure); the state templates and the router follow it by design only."
+  },
+  "V3": {
+    "status": "partial",
+    "tests": [
+      "tests/test_behavior_soul_compliance.py::test_b3_fit_check_fires_when_fit_not_confirmed",
+      "tests/test_decline_respected.py",
+      "tests/test_knowledge_router.py"
+    ],
+    "note": "Turn-taking and decline are covered for contact; short visitor questions can still slip the question guard."
+  },
+  "V4": {
+    "status": "covered",
+    "tests": [
+      "tests/test_behavior_soul_compliance.py::test_b4_frustration_urgency_is_always_immediate",
+      "tests/test_trigger_taxonomy_and_trace.py"
+    ]
+  },
+  "V5": {
+    "status": "partial",
+    "tests": [
+      "tests/test_behavior_soul_compliance.py::test_b5_honesty_validator_logs_warning_on_softening_pattern"
+    ],
+    "note": "Summary honesty only; the recap in CR-5 does not exist yet."
+  },
+  "V6": {
+    "status": "covered",
+    "tests": [
+      "tests/test_behavior_soul_compliance.py::test_b1_identity_disclosure_never_deflects"
+    ]
+  },
+  "V7": {
+    "status": "covered",
+    "tests": [
+      "tests/test_question_policy.py::test_answered_declined_and_unknown_are_never_reasked",
+      "tests/test_lead_facts.py"
+    ]
+  },
+  "V8": {
+    "status": "partial",
+    "tests": [
+      "tests/test_knowledge_router.py"
+    ],
+    "note": "Visitor questions are answered or honestly marked; questions are still chosen by a fixed order, not by what improves the answer."
+  },
+  "V9": {
+    "status": "partial",
+    "tests": [
+      "tests/test_knowledge_router.py"
+    ],
+    "note": "Answers come from a fixture KB, not an approved one; the static audit (evals/static_audit.py) enumerates the texts."
+  },
+  "V10": {
+    "status": "partial",
+    "tests": [
+      "tests/test_decline_respected.py"
+    ],
+    "note": "Decline respected and contact gated (steps 1 and 3). Not built: a terminal outcome and metric for answering and leaving without sharing (step 4)."
+  },
+  "CR-1": {
+    "status": "not_built",
+    "tests": [],
+    "note": "Opening intro with three topics from the KB; waits for the KB review."
+  },
+  "CR-2": {
+    "status": "not_built",
+    "tests": [],
+    "note": "Context questions chosen by what the answer needs."
+  },
+  "CR-3": {
+    "status": "partial",
+    "tests": [
+      "tests/test_question_policy.py::test_asks_each_discovery_field_once_and_never_contact"
+    ],
+    "note": "The selector asks each unanswered target field once and never contact; the order is still the old fixed ASK_ORDER, not the soul's, and rep-only fields are still asked."
+  },
+  "CR-4": {
+    "status": "partial",
+    "tests": [
+      "tests/test_decline_respected.py",
+      "tests/test_question_policy.py::test_answered_declined_and_unknown_are_never_reasked"
+    ],
+    "note": "Backend contact and discovery fields, and the scripted widget's recovery tiers (step 3). The widget's scripted discovery nodes were not re-audited for repeats."
+  },
+  "CR-5": {
+    "status": "partial",
+    "tests": [
+      "tests/test_contact_gate.py",
+      "tests/test_decline_respected.py",
+      "../northstar/test/engine.test.mjs"
+    ],
+    "note": "Backend: contact asked only through relay copy with a topic recap (fit clear, cannot answer, leave, send request), never in a hold or after a decline. Widget: contact buttons removed, researching path not asked. Not done: the recap names topics, not values; a visitor who asks for a person during a hold is not told contact is best (R42, CR-8)."
+  },
+  "CR-6": {
+    "status": "not_built",
+    "tests": [],
+    "note": "Pacing: one ask turn per two turns."
+  },
+  "CR-7": {
+    "status": "not_built",
+    "tests": [],
+    "note": "Question gate: improves the answer or judges fit."
+  },
+  "CR-8": {
+    "status": "not_built",
+    "tests": [],
+    "note": "Offer a person in two cases; for a direct request, say contact is best (Q-P2b)."
+  }
 }
