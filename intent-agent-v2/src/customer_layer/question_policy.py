@@ -16,6 +16,9 @@ Rules (owner R4 to R6, R39, R41; soul.md values 3 and 5):
 - not used while the visitor is hesitating or objecting (those states need empathy first),
   at the decision moment, or on turn 1 (a greeting).
 
+Soul v2 clauses this module serves: value 7 and CR-4 (never re-ask a closed question). It does not yet meet
+value 8, CR-2, CR-3, CR-5, CR-6 or CR-7 (see conformance/soul_trace.json).
+
 Copy below is draft approved text for the owner to review. It is not LLM output.
 """
 

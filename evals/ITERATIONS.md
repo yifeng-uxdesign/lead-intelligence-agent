@@ -24,6 +24,12 @@ Labels: **from the run** unless marked.
 ### Plan note (2026-12-09): proposed order by trust impact
 Not a run; no row above is edited. The owner agreed in chat to order the next work by trust impact (`evals/portfolio/TRUST_MAP.md` §3): **(1) grey-area recognition** (negotiation, commitment and contract phrasing, deferred from iteration 1; new held-out set written first), **(2) approved knowledge entries and router**, **(3) memory**, **(4) follow-through**. This reorders the planned rows 2 to 4 above (handoff type in trace, qualification spine, knowledge router) and adds a trust-signals record (`evals/drafts/TRUST_SIGNALS.md`) as its own iteration. **Each iteration that changes agent source still needs the owner's go-ahead on scope** before it starts; none has it yet.
 
+### Iteration 5, step 2: soul clause IDs and a traceability test (2026-12-24)
+- **Why:** the owner wants behavior rules and features to reflect soul v2 exactly; that needs a checkable link from each clause to tests (`evals/drafts/SOUL_V2_TRACE.md`).
+- **Change:** `conformance/soul_trace.json` (18 clauses: V1 to V10, CR-1 to CR-8) with an honest status each; `tests/test_soul_traceability.py` fails when the soul and the trace disagree, a listed test does not exist, or code cites a clause the soul lacks. No behavior change.
+- **Result (from the file):** covered V1, V4, V6, V7; partial V3, V5, V8, V9, V10, CR-4; no_test V2; not built CR-1, CR-2, CR-3, CR-5, CR-6, CR-7, CR-8. The statuses are my reading, not an eval; a "covered" clause means a test names it, not that the test is sufficient.
+- **Guards:** 381 tests pass, 2 xfail (4 new). Nothing else measured: no behavior changed.
+
 ### Iteration 5, step 1: a declined or ignored contact ask is not repeated (2026-12-24)
 - **Why (from the owner's soul v2, value 3 and CR-4; from the 2026-12-20 audit):** relay copy and the idle message re-asked for contact, or repeated a conditional promise, after the visitor declined or the ask was already made. Owner go-ahead: "Follow the order above to fix all of conflicts" (2026-12-23).
 - **Tests first:** `tests/test_decline_respected.py` (5 cases). Before: 3 of 5 failed. After: 5 of 5.
