@@ -621,12 +621,14 @@ def run_turn(
             base_text = kb_result["text"]  # answered from approved text, or honestly not answered
             kb_source = f"agent:kb:{kb_result['id']}" if kb_result["kind"] == "answer" else f"agent:{kb_result['id']}"
         if outcome_event is not None:
-            if not outcomes.has_contact(ctx.metadata) and outcome_event["kind"] == outcomes.KIND_RELAY:
+            closed = outcomes.contact_closed(ctx.metadata)  # read before the relay copy records its own ask
+            if not outcomes.has_contact(ctx.metadata) and not closed and outcome_event["kind"] == outcomes.KIND_RELAY:
                 record_question(ctx.metadata, "contact", turn=turn_number)  # the relay copy asks for contact
             if outcome_event["reason"] == outcomes.R_KB_MISS and kb_result is not None:
-                base_text = outcome_copy.kb_miss_copy(kb_result["text"], has_contact=outcomes.has_contact(ctx.metadata))
+                base_text = outcome_copy.kb_miss_copy(kb_result["text"], has_contact=outcomes.has_contact(ctx.metadata),
+                                                      contact_closed=closed)
             else:
-                base_text = _outcome_text(outcome_event, outcomes.has_contact(ctx.metadata))
+                base_text = _outcome_text(outcome_event, outcomes.has_contact(ctx.metadata), closed)
                 kb_source = None
         agent_text = guard_against_repetition(
             ctx.metadata,
@@ -746,7 +748,8 @@ def apply_session_event(ctx: LeadContext, event: str, *, handoff_manager: Handof
             ctx.add_handoff_event({"trigger_type": "relay:leave_intent", "trigger_class": "outcome",
                                    "reason": "outcome_event", "rep_online": rep_online, "turn": turn})
             ctx.metadata.setdefault(KEY_OUTBOX, []).append(
-                {"draft_id": f"event-idle-{turn}", "message": outcome_copy.idle_copy(has_contact=has_contact)})
+                {"draft_id": f"event-idle-{turn}", "message": outcome_copy.idle_copy(
+                    has_contact=has_contact, contact_closed=outcomes.contact_closed(ctx.metadata))})
             task = "relay:leave_intent"
     elif event == outcomes.EVENT_CLOSE and turn >= 2 and not outcomes.close_already_told(ctx.metadata):
         handoff_manager.request_rep_handoff(ctx.lead_id, {
@@ -760,9 +763,9 @@ def apply_session_event(ctx: LeadContext, event: str, *, handoff_manager: Handof
     return {"recorded": True, "task": task}
 
 
-def _outcome_text(event: Dict[str, Any], has_contact: bool) -> str:
+def _outcome_text(event: Dict[str, Any], has_contact: bool, contact_closed: bool = False) -> str:
     if event["kind"] == outcomes.KIND_RELAY:
-        return outcome_copy.relay_copy(event["reason"], has_contact=has_contact)
+        return outcome_copy.relay_copy(event["reason"], has_contact=has_contact, contact_closed=contact_closed)
     if event["kind"] == outcomes.KIND_QUALIFIED:
         return outcome_copy.QUALIFIED_COPY
     return outcome_copy.DISQUALIFIED_COPY

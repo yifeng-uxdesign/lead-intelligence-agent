@@ -20,6 +20,15 @@ _LEAD_IN = {
     "leave_intent": "Thanks for your time. I've asked a person on our team to follow up with you.",
 }
 
+# Contact question closed (declined or already asked, soul v2 value 3 and CR-4): no re-ask and no time promise,
+# because nobody can follow up without a channel. DRAFT copy, owner approves wording.
+CLOSED_LINE: Final[str] = "That's fine, you don't need to share contact details. I'm here whenever you need help."
+_NOTED = {
+    "unsure_after_questions": "I can't tell for sure whether this is the right fit, so I've noted what you've shared for a person on our team to look at.",
+    "ready_to_sign_signals_missing": "Good to hear you're close to a decision. I don't have everything a person would need to confirm it, so I've noted this for someone on our team to take a look.",
+    "leave_intent": "Thanks for your time. I've noted what you shared for our team.",
+}
+
 _WITH_CONTACT = "They'll follow up within 24 hours."
 _WITHOUT_CONTACT = "Once you share how to reach you, they'll follow up within 24 hours."
 
@@ -38,21 +47,30 @@ DISQUALIFIED_COPY: Final[str] = (
 IDLE_LEAD_IN: Final[str] = "It looks like you stepped away, so I've asked a person on our team to follow up with you."
 
 
-def idle_copy(*, has_contact: bool) -> str:
+IDLE_NOTED: Final[str] = "It looks like you stepped away, so I've noted our conversation for our team."
+
+
+def idle_copy(*, has_contact: bool, contact_closed: bool = False) -> str:
+    if not has_contact and contact_closed:
+        return f"{IDLE_NOTED} {CLOSED_LINE}"
     if has_contact:
         return f"{IDLE_LEAD_IN} {_WITH_CONTACT} {RELAY_ALSO}"
     return f"{IDLE_LEAD_IN} {_WITHOUT_CONTACT} {RELAY_ALSO}"
 
 
-def kb_miss_copy(answer_text: str, *, has_contact: bool) -> str:
+def kb_miss_copy(answer_text: str, *, has_contact: bool, contact_closed: bool = False) -> str:
     """First KB miss in a session: the honest no-answer sentence (from the knowledge router), then the relay promise."""
+    if not has_contact and contact_closed:
+        return f"{answer_text} I've noted your question for our team. {CLOSED_LINE} {RELAY_ALSO}"
     lead = f"{answer_text} I've asked a person on our team to follow up with you."
     if has_contact:
         return f"{lead} {_WITH_CONTACT} {RELAY_ALSO}"
     return f"{lead} {_WITHOUT_CONTACT} {_ASK_CONTACT} {RELAY_ALSO}"
 
 
-def relay_copy(reason: str, *, has_contact: bool) -> str:
+def relay_copy(reason: str, *, has_contact: bool, contact_closed: bool = False) -> str:
+    if not has_contact and contact_closed:
+        return f"{_NOTED[reason]} {CLOSED_LINE} {RELAY_ALSO}"
     lead = _LEAD_IN[reason]
     if has_contact:
         return f"{lead} {_WITH_CONTACT} {RELAY_ALSO}"
@@ -62,7 +80,10 @@ def relay_copy(reason: str, *, has_contact: bool) -> str:
 def all_texts() -> List[str]:
     from src.knowledge.router import all_texts as _kb_texts  # local: avoid an import cycle
     out = [kb_miss_copy(t, has_contact=c) for t in _kb_texts() for c in (True, False)]
-    out += [QUALIFIED_COPY, DISQUALIFIED_COPY, idle_copy(has_contact=True), idle_copy(has_contact=False)]
+    out += [kb_miss_copy(t, has_contact=False, contact_closed=True) for t in _kb_texts()]
+    out += [QUALIFIED_COPY, DISQUALIFIED_COPY, idle_copy(has_contact=True), idle_copy(has_contact=False),
+            idle_copy(has_contact=False, contact_closed=True)]
     for r in _LEAD_IN:
-        out += [relay_copy(r, has_contact=True), relay_copy(r, has_contact=False)]
+        out += [relay_copy(r, has_contact=True), relay_copy(r, has_contact=False),
+                relay_copy(r, has_contact=False, contact_closed=True)]
     return out

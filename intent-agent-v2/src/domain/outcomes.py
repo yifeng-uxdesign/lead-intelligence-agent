@@ -20,7 +20,7 @@ import re
 import time
 from typing import Any, Dict, List, Optional
 
-from src.domain.lead_facts import stated_value
+from src.domain.lead_facts import KEY_FACTS, STATUS_DECLINED, questions_asked, stated_value
 from src.domain.qualification import DISQUALIFIED, QUALIFIED, UNCERTAIN
 
 KEY_OUTCOMES = "outcome_events"
@@ -166,6 +166,18 @@ def event_kinds(metadata: Dict[str, Any]) -> List[str]:
 
 def has_contact(metadata: Dict[str, Any]) -> bool:
     return bool(stated_value(metadata, "contact_email") or stated_value(metadata, "contact_phone"))
+
+
+def contact_closed(metadata: Dict[str, Any]) -> bool:
+    """Soul v2 value 3 / CR-4: the contact question is closed (declined, or already asked and not answered).
+
+    A closed question is never asked again, in any copy. Contact stated means it is answered, not closed."""
+    if has_contact(metadata):
+        return False
+    facts = metadata.get(KEY_FACTS, {})
+    if any(facts.get(k, {}).get("status") == STATUS_DECLINED for k in ("contact_email", "contact_phone")):
+        return True
+    return "contact" in {q["field"] for q in questions_asked(metadata)}
 
 
 def note_contact_if_given(metadata: Dict[str, Any]) -> None:
