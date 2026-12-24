@@ -90,5 +90,19 @@ def route(text: str) -> Optional[Dict[str, str]]:
     return {"kind": "miss", "id": "kb_miss", "text": MISS_TEXT}
 
 
+# Soul v2 CR-2 (iteration 5, step 5): an approved answer that a visitor-specific fact would sharpen may be followed by one
+# context question. Only answer entries (an unverified one already hands the visitor to a person with its own ask).
+# Draft copy and mapping, owner approves.
+CONTEXT: Dict[str, "tuple[str, str]"] = {
+    "kb_regions": ("region_group", "Which country are you in? That lets me tell you whether it applies to you."),
+}
+
+
+def context_question(entry_id: str) -> Optional["tuple[str, str]"]:
+    return CONTEXT.get(entry_id)
+
+
 def all_texts() -> List[str]:
-    return [entry_text(e) for e in ENTRIES] + [MISS_TEXT]
+    out = [entry_text(e) for e in ENTRIES] + [MISS_TEXT]
+    out += [entry_text(_BY_ID[i]) + " " + q for i, (_, q) in CONTEXT.items()]
+    return out

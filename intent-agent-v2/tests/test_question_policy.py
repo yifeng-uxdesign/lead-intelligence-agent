@@ -23,8 +23,10 @@ def test_asks_each_discovery_field_once_and_never_contact() -> None:
         if r is None:
             break
         seen.append(r[1])
-    assert seen == ["crm", "inquiry_volume_band", "timeline", "budget", "who_decides", "decision_process"]
-    assert select_discovery_reply(m, TrustState.CURIOSITY, 14) is None
+    # Iteration 5 step 5 (CR-6): an ask turn is followed by a "pace" turn, so the fields come on every other turn.
+    assert [f for f in seen if f != "pace"] == ["crm", "inquiry_volume_band", "timeline", "budget", "who_decides",
+                                                 "decision_process"]
+    assert select_discovery_reply(m, TrustState.CURIOSITY, 40) is None
 
 
 def test_selector_has_no_contact_question_in_any_state() -> None:

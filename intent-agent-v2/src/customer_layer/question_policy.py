@@ -42,6 +42,29 @@ QUESTIONS: Dict[str, str] = {
     "decision_process": "When you choose a tool like this, what does the process usually look like on your side?",
 }
 
+# Soul v2 CR-7: a question is asked only if it can be justified to the visitor in one sentence. The same sentence answers
+# "why do you ask?" for that field. Draft copy, owner approves wording. Rep-only fields (budget, who decides, decision
+# process) are still asked: whether to ask them only on request is an open owner decision.
+WHY: Dict[str, str] = {
+    "crm": "It helps me see how your inquiries are handled today, so a person can start from the right place.",
+    "inquiry_volume_band": "Volume is one of the first things a person would ask to judge whether this fits.",
+    "timeline": "It tells me whether this is something you're planning now or still exploring.",
+    "budget": "It helps a person tell whether a conversation would be a good use of your time.",
+    "who_decides": "It tells me who else a person might need to include.",
+    "decision_process": "It helps a person plan the right next step with you.",
+}
+
+# Soul v2 CR-6: at most one ask turn in two. After an ask, the next reply acknowledges and hands the turn to the visitor.
+# Five variants so a quiet visitor is never given the same line twice in a conversation (a repeat is a loop). Draft copy.
+PACE_LINES = (
+    "Is there anything you'd like to ask me?",
+    "If anything is on your mind about how this works, ask away.",
+    "Feel free to ask me anything about Northstar.",
+    "Is there anything you'd like me to explain before we go on?",
+    "I'm happy to answer questions whenever you have them.",
+)
+CUSTOMER_TURN = PACE_LINES[0]
+
 ACK_DECLINED = "No problem, we can skip that."
 ACK_GENERIC = "Thanks, that helps."
 _ACK_CRM = "Thanks, I've noted that you use {tool}."
@@ -126,6 +149,9 @@ def select_discovery_reply(
 ) -> Optional[Tuple[str, str]]:
     """Return (reply, field) or None to fall back to the state template."""
     if turn > 1 and _WHY_ASKED.search(visitor_text or ""):
+        last = [q["field"] for q in questions_asked(metadata) if q["field"] in WHY]
+        if last:
+            return (f"Fair question. {WHY[last[-1]]} You're welcome to skip it, or to ask me whatever is on your mind."), "purpose"
         return PURPOSE_EXPLANATION, "purpose"
     if turn <= 1 or trust_state not in SELECTOR_STATES:
         return None
@@ -134,6 +160,14 @@ def select_discovery_reply(
     field = next_question_field(metadata)
     if field is None:
         return None  # contact is never part of discovery (soul v2 CR-3, CR-5): it follows the contact gate
+    if any(q["turn"] == turn - 1 for q in questions_asked(metadata)):  # CR-6: not two ask turns in a row
+        ack = acknowledgement(metadata, turn)
+        if not ack and _UNKNOWN.search(visitor_text or ""):
+            ack = ACK_DECLINED
+        n = int(metadata.get("pace_count", 0))
+        metadata["pace_count"] = n + 1
+        line = PACE_LINES[n % len(PACE_LINES)]
+        return (f"{ack} {line}" if ack else line), "pace"
     record_question(metadata, field, turn=turn)
     ack = acknowledgement(metadata, turn)
     if not ack and _UNKNOWN.search(visitor_text or ""):
@@ -148,4 +182,7 @@ def all_approved_texts() -> List[str]:
     acks += [_ACK_CRM.format(tool=t) for t in _KNOWN_TOOLS.values()]
     acks += [_ACK_VOLUME.format(band=b) for b in _BAND_WORDS.values()]
     qs = list(QUESTIONS.values())
-    return [PURPOSE_EXPLANATION] + [(f"{a} {q}" if a else q) for q in qs for a in acks]
+    out = [PURPOSE_EXPLANATION] + [(f"{a} {q}" if a else q) for q in qs for a in acks]
+    out += [f"Fair question. {w} You're welcome to skip it, or to ask me whatever is on your mind." for w in WHY.values()]
+    out += [(f"{a} {line}" if a else line) for a in acks for line in PACE_LINES]
+    return out

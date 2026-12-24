@@ -72,14 +72,18 @@
     "note": "Decline respected, contact gated, and an exit without sharing is recorded as terminal `left_without_sharing` with counts_as_failure False (steps 1, 3, 4). Not done: the owner's plan documents still define success with a contact (PLAN_BEHAVIOR_LAYER.md M8, PLAN_PORTFOLIO_DEMO.md S10); they are the owner's files and were not edited; no aggregate report of exits exists yet."
   },
   "CR-1": {
-    "status": "not_built",
-    "tests": [],
-    "note": "Opening intro with three topics from the KB; waits for the KB review."
+    "status": "partial",
+    "tests": [
+      "tests/test_conversation_rules.py::test_cr1_opening_introduces_the_product_says_it_is_an_ai_and_offers_three_answerable_topics"
+    ],
+    "note": "Opening copy and three KB-answerable topics. Topics come from the fixture KB, not the owner's reviewed KB; wording is draft. 'Most common' is not measured."
   },
   "CR-2": {
-    "status": "not_built",
-    "tests": [],
-    "note": "Context questions chosen by what the answer needs."
+    "status": "partial",
+    "tests": [
+      "tests/test_conversation_rules.py::test_cr2_a_regions_answer_asks_which_country_once_when_it_improves_the_answer"
+    ],
+    "note": "One KB answer (regions) is followed by one context question. Other answers have none; the mapping is mine (proposed)."
   },
   "CR-3": {
     "status": "partial",
@@ -106,14 +110,19 @@
     "note": "Backend: contact asked only through relay copy with a topic recap (fit clear, cannot answer, leave, send request), never in a hold or after a decline. Widget: contact buttons removed, researching path not asked. Not done: the recap names topics, not values; a visitor who asks for a person during a hold is not told contact is best (R42, CR-8)."
   },
   "CR-6": {
-    "status": "not_built",
-    "tests": [],
-    "note": "Pacing: one ask turn per two turns."
+    "status": "partial",
+    "tests": [
+      "tests/test_conversation_rules.py::test_cr6_an_ask_turn_is_followed_by_a_non_ask_turn",
+      "tests/test_conversation_rules.py::test_cr6_the_pacing_reply_hands_the_turn_to_the_visitor_without_a_target_question"
+    ],
+    "note": "At most one discovery ask in two turns, enforced in the selector. Not a global counter across KB context questions and relay asks beyond a previous-turn check."
   },
   "CR-7": {
-    "status": "not_built",
-    "tests": [],
-    "note": "Question gate: improves the answer or judges fit."
+    "status": "partial",
+    "tests": [
+      "tests/test_conversation_rules.py::test_cr7_every_discovery_question_has_a_one_sentence_reason_and_why_gets_it"
+    ],
+    "note": "Every discovery question has a stated reason that answers 'why do you ask'. Rep-only fields (budget, who decides, decision process) are still asked; whether to ask them only on request is an open owner decision, so no gate removes them."
   },
   "CR-8": {
     "status": "not_built",

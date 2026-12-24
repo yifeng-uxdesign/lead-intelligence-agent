@@ -71,13 +71,14 @@ from src.domain.session_state import (
 from src.domain.trigger_catalog import HandoffTriggerType, TriggerClass, rep_brief_key_for_handoff
 from src.rep_layer.rep_assist_engine import AlertBrief, RepAssistEngine
 from src.customer_layer import outcome_copy
+from src.customer_layer.opening import OPENING, is_greeting
 from src.customer_layer.question_policy import is_why_asked, next_question_field, select_discovery_reply
 from src.domain import outcomes
 from src.knowledge import router as knowledge_router
 from src.customer_layer import repair
 from src.customer_layer.question_policy import SELECTOR_STATES
 from src.domain.qualification import evaluate_qualification
-from src.domain.lead_facts import clear_pending_question, facts_snapshot, record_question, pending_question, record_fact
+from src.domain.lead_facts import clear_pending_question, facts_snapshot, is_answered, questions_asked, record_question, pending_question, record_fact
 from src.signals.fact_extractor import extract_facts
 from src.signals.extractor import LeadSignalExtractor, LeadSignals
 
@@ -310,6 +311,11 @@ def run_customer_response_path(
 
     if fit_confirmed:
         context.metadata.pop("fit_mismatch_detected", None)
+
+    # Soul v2 CR-1 (iteration 5, step 5): a greeting-only first message gets the opening.
+    if int(context.metadata.get(KEY_TURN_COUNT, 0)) <= 1 and is_greeting(visitor_text) and not notice_trigger \
+            and not lead_signals.identity_question:
+        return OPENING
 
     # Iteration 4: "that's not what I asked" / "give me a straight answer" are about the conversation: repair it.
     repair_intent = repair.detect(visitor_text)
@@ -621,6 +627,11 @@ def run_turn(
         if kb_result is not None and (kb_result["kind"] == "answer" or _kb_honest_reply_allowed(kb_result, trust_state)):
             base_text = kb_result["text"]  # answered from approved text, or honestly not answered
             kb_source = f"agent:kb:{kb_result['id']}" if kb_result["kind"] == "answer" else f"agent:{kb_result['id']}"
+            ctxq = knowledge_router.context_question(kb_result["id"]) if kb_result["kind"] == "answer" else None
+            if ctxq and outcome_event is None and not is_answered(ctx.metadata, ctxq[0]) \
+                    and not any(q["field"] == ctxq[0] or q["turn"] == turn_number - 1 for q in questions_asked(ctx.metadata)):
+                base_text = f"{base_text} {ctxq[1]}"  # CR-2: one context question after the answer; CR-6: not after an ask turn
+                record_question(ctx.metadata, ctxq[0], turn=turn_number)
         if outcome_event is not None:
             closed = outcomes.contact_closed(ctx.metadata)  # read before the relay copy records its own ask
             if not outcomes.has_contact(ctx.metadata) and not closed and outcome_event["kind"] == outcomes.KIND_RELAY:
@@ -657,7 +668,7 @@ def run_turn(
             response_source = "agent"
             asked_field = ctx.metadata.get("_selector_field")
             if asked_field and outcome_event is None:
-                response_source = "agent:ask:" + str(asked_field)
+                response_source = "agent:pace" if asked_field == "pace" else "agent:ask:" + str(asked_field)
             if repair_intent and outcome_event is None and not lead_signals.identity_question:
                 response_source = f"agent:repair:{repair_intent}"
             if kb_source and not (outcome_event is not None and outcome_event["reason"] != outcomes.R_KB_MISS):

@@ -71,6 +71,9 @@ def _safe_rep_name(context: LeadContext) -> str | None:
     return str(name).strip()
 
 
+from src.customer_layer.opening import OPENING  # noqa: E402
+
+
 class CustomerBehaviorEngine:
     """Generates customer-facing replies aligned with trust psychology.
 
@@ -209,10 +212,10 @@ class CustomerBehaviorEngine:
     def _default_consultative(self, state: TrustState, topic: str) -> str:
         """Fallbacks for states without a dedicated scripted branch — still non-pushy."""
         if state == TrustState.AWARENESS:
-            return (
-                "Hi — I'm glad you're here. If you'd like, tell me a little about what "
-                "brought you in today, and we can explore options together with no pressure."
-            )
+            # Soul v2 CR-1: introduce the product briefly, say it is an AI, ask what the visitor wants help with, and
+            # offer the three most common topics. Each topic must be answerable from the knowledge base (tested).
+            # Draft copy, owner approves wording; the three topics are fixture-KB entries pending the owner's KB review.
+            return OPENING
         if state == TrustState.EVALUATION:
             t = f" As you think about {topic}," if topic else ""
             return (
