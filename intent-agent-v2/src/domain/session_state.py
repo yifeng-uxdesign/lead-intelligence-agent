@@ -249,6 +249,9 @@ TERMINAL_NONE = "none"                              # no terminal outcome reache
 TERMINAL_HUMAN_HANDOFF = "human_handoff_on_trigger"
 TERMINAL_QUALIFIED = "qualified_handed_to_rep"
 TERMINAL_DISQUALIFIED = "disqualified"
+# Soul v2 value 10 / will-not-do (iteration 5, step 4): the visitor engaged, then left (idle or close) and shared no contact.
+# It is a legitimate outcome, never a failure: ``counts_as_failure`` is always False so no metric can read it as one.
+TERMINAL_LEFT_WITHOUT_SHARING = "left_without_sharing"
 
 
 def update_terminal(metadata: dict[str, Any], trace: Dict[str, Any]) -> Dict[str, Any]:
@@ -271,3 +274,23 @@ def update_terminal(metadata: dict[str, Any], trace: Dict[str, Any]) -> Dict[str
 
 def terminal_record(metadata: dict[str, Any]) -> Dict[str, Any]:
     return dict(metadata.get(KEY_TERMINAL, {}))
+
+
+def record_exit(metadata: dict[str, Any], *, event: str, turn: int, shared_contact: bool) -> Dict[str, Any]:
+    """Record how an engaged session ended (idle or close). First exit wins.
+
+    Anonymous and aggregate by design: it stores counts and the event, no text. ``answered_turns`` is the number of
+    replies that came from an approved knowledge answer, so "left after being answered" can be told from "left with
+    nothing"; it is data, not a judgement of quality."""
+    t = metadata.setdefault(
+        KEY_TERMINAL,
+        {"outcome": TERMINAL_NONE, "reached_at_turn": None, "trigger": None, "fallback_count": 0, "turns": 0},
+    )
+    if turn < 2 or "exit" in t:
+        return t
+    answered = sum(1 for tr in decision_traces(metadata) if str(tr.get("response_source", "")).startswith("agent:kb:"))
+    t["exit"] = {"event": event, "turn": turn, "shared_contact": bool(shared_contact), "answered_turns": answered,
+                 "counts_as_failure": False}
+    if t["outcome"] == TERMINAL_NONE and not shared_contact:
+        t.update(outcome=TERMINAL_LEFT_WITHOUT_SHARING, reached_at_turn=turn, trigger=event)
+    return t

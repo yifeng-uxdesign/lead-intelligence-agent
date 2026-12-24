@@ -53,6 +53,7 @@ from src.domain.session_state import (
     KEY_REPEAT_STREAK,
     append_decision_trace,
     update_terminal,
+    record_exit,
     discard_relay_drafts,
     first_open_human_trigger,
     KEY_OUTBOX,
@@ -761,6 +762,7 @@ def apply_session_event(ctx: LeadContext, event: str, *, handoff_manager: Handof
             "sla_minutes": 60, "rep_online_at_trigger": rep_online, "turn": turn})
         task = outcomes.TASK_SESSION_CLOSED
     outcomes.record_session_event(ctx.metadata, event, turn=turn, task=task)
+    record_exit(ctx.metadata, event=event, turn=turn, shared_contact=outcomes.has_contact(ctx.metadata))
     return {"recorded": True, "task": task}
 
 
